@@ -69,7 +69,7 @@ enum { PRIO_LONG = 1, PRIO_LOG = 2, PRIO_HOG = 2, PRIO_CMD = 3, PRIO_STORE = 3, 
 #define STK_HOG   48
 #endif
 #ifndef STK_LONG
-#define STK_LONG  144
+#define STK_LONG  192
 #endif
 enum { T_IDLE = 0, T_BTN, T_CTRL, T_CMD, T_STORE, T_LOG, T_HOG, T_LONG, T_N };
 static const char *const TASK_NAME[T_N] = { "IDLE", "btn", "ctrl", "cmd", "store", "log", "hog", "long" };
@@ -139,7 +139,8 @@ typedef struct { uint8_t op; uint8_t arg; } long_msg_t;
 
 /* експерименти §7.2 */
 static volatile int g_starve;
-static volatile uint32_t g_ctxsw_t0, g_inv_t0, g_inv_hold;
+static volatile uint32_t g_ctxsw_t0, g_inv_t0, g_inv_hold, g_inv_wait;
+static volatile int g_inv_got;
 #define TR_N 32u
 static uint32_t g_tr_cyc[TR_N];
 static uint8_t  g_tr_id[TR_N];
@@ -489,12 +490,9 @@ static void store_task(void *arg)
       SemaphoreHandle_t l = m.buf ? invSem : invMutex;
       uint32_t req = cyc();
       int got = xSemaphoreTake(l, pdMS_TO_TICKS(2000)) == pdTRUE;
-      uint32_t wait = cyc() - req;
+      g_inv_wait = cyc() - req;
       if (got) xSemaphoreGive(l);
-      char ln[96];
-      snprintf(ln, sizeof ln, "INV lock=%s wait_us=%lu hold_us=%lu got=%d\r\n", m.buf ? "semaphore" : "mutex",
-               (unsigned long)us_of(wait), (unsigned long)us_of(g_inv_hold), got);
-      say(ln);
+      g_inv_got = got + 1;                            /* рядок INV друкує long (у store малий стек) */
       break;
     }
     }
@@ -561,6 +559,7 @@ static void spin_ms(uint32_t ms) { uint32_t t0 = cyc(); while (cyc() - t0 < ms *
 static void inv_run(int use_sem)                     /* L = long (1) тримає ресурс 30 мс роботи CPU */
 {
   SemaphoreHandle_t l = use_sem ? invSem : invMutex;
+  g_inv_got = 0;
   xSemaphoreTake(l, portMAX_DELAY);
   g_inv_t0 = cyc();
   plat_probe(PROBE_LONG, 1);
@@ -570,6 +569,11 @@ static void inv_run(int use_sem)                     /* L = long (1) трима�
   g_inv_hold = cyc() - g_inv_t0;
   plat_probe(PROBE_LONG, 0);
   xSemaphoreGive(l);
+  while (!g_inv_got) vTaskDelay(1);
+  char ln[96];
+  snprintf(ln, sizeof ln, "INV lock=%s wait_us=%lu hold_us=%lu got=%d\r\n", use_sem ? "semaphore" : "mutex",
+           (unsigned long)us_of(g_inv_wait), (unsigned long)us_of(g_inv_hold), g_inv_got - 1);
+  say(ln);
 }
 
 static void long_task(void *arg)

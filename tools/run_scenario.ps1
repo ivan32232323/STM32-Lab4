@@ -145,11 +145,11 @@ switch ($Name) {
     Cmd 'stim off'; Final }
   # ---- LR4 section 7.2: OS-specific scenarios (FreeRTOS firmware only)
   'OS' {                   # context switch cost, tick cost, task chronology during S3-like load, stacks, heap
-    Base 'mirror'; Cmd 'ctxsw' 500; Cmd 'ctxsw' 500; Cmd 'stim on'
-    Cmd 'trace on' 50; Cmd 'erase 4' 30; Flood 'ping' 300; Cmd 'trace off' 2500
+    Base 'mirror'; Cmd 'ctxsw' 2500; Cmd 'ctxsw' 2500; Cmd 'stim on'
+    Cmd 'trace on' 20; Cmd 'erase 4' 300; Cmd 'trace off' 2500
     Wait 5000; Cmd 'stim off'; Final }
   'INV' {                  # 7.2.1 priority inversion: long(1) holds the lock 30 ms, store(3) waits, hog(2) spins 100 ms
-    Base 'mirror'; for ($r = 0; $r -lt 5; $r++) { Cmd 'inv mutex' 500; Cmd 'inv sem' 500 }; Final }
+    Base 'mirror'; for ($r = 0; $r -lt 5; $r++) { Cmd 'inv mutex' 800; Cmd 'inv sem' 800 }; Final }
   'STARVE' {               # 7.2.3 starvation: hog(2) never blocks for 5 s
     Base 'mirror'; Cmd 'stim on'; Wait 2000; Cmd 'tasks reset' 100; Cmd 'starve on'; Wait 5000; Cmd 'tasks' 1500
     Cmd 'starve off'; Cmd 'tasks reset' 100; Wait 5000; Cmd 'stim off'; Final }

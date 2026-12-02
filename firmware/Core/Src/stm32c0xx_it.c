@@ -1,5 +1,6 @@
 /** stm32c0xx_it.c — обробники переривань Cortex-M0+ (ЛР3: + EXTI кнопки, USART2 RX; ЛР4: + FreeRTOS) */
 #include "main.h"
+#include <stdio.h>
 #include "platform_isr.h"
 #include "platform.h"
 #ifndef SUPERLOOP
@@ -8,7 +9,19 @@
 #endif
 
 void NMI_Handler(void)       { while (1) { } }
-void HardFault_Handler(void) { while (1) { } }
+/* ЛР4: HardFault друкує PC/LR збою (стек MSP або PSP — залежно від EXC_RETURN), щоб падіння задачі
+ * не виглядало як «тихе» зависання */
+__attribute__((used, noreturn)) void hardfault_report(uint32_t *sp)
+{
+  char l[64];
+  snprintf(l, sizeof l, "\r\nFATAL hardfault pc=0x%08lx lr=0x%08lx\r\n", (unsigned long)sp[6], (unsigned long)sp[5]);
+  plat_puts(l);
+  while (1) { }
+}
+__attribute__((naked)) void HardFault_Handler(void)
+{
+  __asm volatile ("movs r0, #4\n mov r1, lr\n tst r0, r1\n beq 1f\n mrs r0, psp\n b hardfault_report\n1: mrs r0, msp\n b hardfault_report\n");
+}
 #ifdef SUPERLOOP
 void SVC_Handler(void)       { }
 void PendSV_Handler(void)    { }
