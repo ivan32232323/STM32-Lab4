@@ -15,11 +15,17 @@ TARGET    = firmware
 BUILD_DIR = build
 OPT      ?= -Os -flto
 
+# make SUPERLOOP=1 — прошивка ЛР3 (super loop) на тих самих драйверах, для порівняння (docs/comparison.md)
+ifdef SUPERLOOP
+APP_SRC = $(filter-out App/app.c,$(wildcard App/*.c)) App_superloop/app.c
+else
+APP_SRC = $(wildcard App/*.c)
+endif
 OWN_SOURCES = \
   $(wildcard Core/Src/*.c) \
   $(wildcard Platform/*.c) \
   $(wildcard Devices/*.c) \
-  $(wildcard App/*.c)
+  $(APP_SRC)
 
 HAL_USED = adc adc_ex cortex dma dma_ex flash flash_ex gpio i2c i2c_ex pwr pwr_ex \
            rcc rcc_ex spi spi_ex tim tim_ex uart uart_ex
@@ -28,6 +34,10 @@ OS_HEAP_IMPL ?= 4
 RTOS_PORT = $(RTOS)/portable/GCC/ARM_CM0
 RTOS_SOURCES = $(RTOS)/tasks.c $(RTOS)/queue.c $(RTOS)/list.c $(RTOS)/portable/MemMang/heap_$(OS_HEAP_IMPL).c
 RTOS_PORT_SOURCES = $(RTOS_PORT)/port.c $(RTOS_PORT)/portasm.c
+ifdef SUPERLOOP
+RTOS_SOURCES =
+RTOS_PORT_SOURCES =
+endif
 VENDOR_SOURCES = Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal.c \
   $(foreach m,$(HAL_USED),Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_$(m).c) \
   $(RTOS_SOURCES) $(RTOS_PORT_SOURCES)
@@ -56,6 +66,10 @@ endif
 ifdef STACK_CHECK
 C_DEFS += -DSTACK_CHECK=$(STACK_CHECK)
 endif
+ifdef SUPERLOOP
+C_DEFS += -DSUPERLOOP
+LD_STACK = -Wl,--defsym=_Min_Stack_Size=0x1000
+endif
 ifdef OS_ASSERT
 C_DEFS += -DOS_ASSERT
 endif
@@ -83,7 +97,7 @@ CFLAGS_VENDOR = $(COMMON) -Wall -Wextra $(VENDOR_WNO)
 LDSCRIPT = STM32C031C6Tx_FLASH.ld
 LDFLAGS  = $(MCU) -specs=nano.specs -T$(LDSCRIPT) -lc -lm -lnosys \
            -Wl,-Map=$(BUILD_DIR)/$(TARGET).map,--cref -Wl,--gc-sections \
-           -Wl,--print-memory-usage $(LD_RWX)
+           -Wl,--print-memory-usage $(LD_RWX) $(LD_STACK)
 # binutils ≥ 2.39 попереджає про RWX-сегмент startup; ключ є лише там
 LD_RWX := $(shell $(PREFIX)ld --help 2>/dev/null | grep -q no-warn-rwx && echo -Wl,--no-warn-rwx-segments)
 

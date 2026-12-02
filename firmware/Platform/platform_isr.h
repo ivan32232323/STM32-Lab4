@@ -12,5 +12,6 @@ void plat_stack_paint(void);  /* першим рядком main(), до HAL_Init
 void plat_btn_isr_hook(void); /* перший фронт кнопки                       */
 void plat_rx_isr_hook(void);  /* кінець рядка / кільце RX наполовину        */
 void plat_tick_cost(uint32_t cyc);   /* тривалість обробки тіку ядра       */
+extern volatile int g_os_tick_meas;  /* 1 — міряти тік (App/app.c, команда ctxsw) */
 
 #endif

@@ -4,8 +4,10 @@
  */
 #include "platform.h"
 #include "platform_isr.h"
+#ifndef SUPERLOOP
 #include "FreeRTOS.h"
 #include "task.h"
+#endif
 #include "platform_isr.h"
 #include "board.h"
 #include <stdio.h>
@@ -15,10 +17,19 @@ uint32_t plat_millis(void)          { return HAL_GetTick(); }
 /* ЛР4: після старту ядра — блокування задачі (vTaskDelay), а не зайняте очікування HAL_Delay */
 void plat_delay_ms(uint32_t ms)
 {
+#ifdef SUPERLOOP
+  HAL_Delay(ms); return;
+#else
   if (xTaskGetSchedulerState() == taskSCHEDULER_NOT_STARTED) { HAL_Delay(ms); return; }
   TickType_t t = (TickType_t)((ms * configTICK_RATE_HZ + 999u) / 1000u);
   vTaskDelay(t ? t : 1u);
+#endif
 }
+
+#ifdef SUPERLOOP   /* у super loop переривання нікого не будять */
+void plat_btn_isr_hook(void) { }
+void plat_rx_isr_hook(void) { }
+#endif
 
 /* ЛР4: SysTick спільний для HAL і FreeRTOS (той самий період); при тіку 100 Гц HAL
  * додає до uwTick 10 мс за переривання (uwTickFreq). Викликати до vTaskStartScheduler. */
@@ -69,7 +80,7 @@ static inline void tick_read(uint32_t *ms, uint32_t *sub)
   __disable_irq();
   uint32_t m = uwTick, v = SysTick->VAL, load = SysTick->LOAD;
   uint32_t step = uwTickFreq;                     /* мс за період SysTick: 1 (1 кГц) або 10 (100 Гц, ЛР4 §7.2.6) */
-  uint32_t cpm = (load + 1u) / step;              /* тактів на мілісекунду */
+  uint32_t cpm = step == 1u ? load + 1u : (load + 1u) / step;   /* тактів на мілісекунду (без ділення при 1 кГц) */
   if ((SCB->ICSR & SCB_ICSR_PENDSTSET_Msk) && v > (load >> 1)) m += step;
   /* Захист монотонності. Виміряно в ЛР3 (docs/lab3-report.md, проблема 2): у Wokwi
    * трапляються читання, коли VAL уже перезавантажився, а uwTick ще ні і PENDSTSET
@@ -91,7 +102,8 @@ uint32_t plat_cycles(void)
 {
   uint32_t ms, sub;
   tick_read(&ms, &sub);
-  return ms * ((SysTick->LOAD + 1u) / uwTickFreq) + sub;   /* mod 2^32 — узгоджено для різниць */
+  uint32_t load = SysTick->LOAD + 1u;
+  return ms * (uwTickFreq == 1u ? load : load / uwTickFreq) + sub;   /* mod 2^32 — узгоджено для різниць */
 }
 
 uint32_t plat_tick_fixes(void) { return tick_fixes; }
@@ -256,20 +268,24 @@ void plat_uart_stats(uart_stats_t *s)
 /* ------------------------------------------------------------------ ADC */
 /* ЛР4: регістровий доступ замість HAL_ADC_Start/PollForConversion/Stop (−0.6 КБ flash,
  * ядро FreeRTOS інакше не вміщалось). Конфігурація (канал, 12 біт, 39.5 циклу) — HAL_ADC_Init у main.c.
- * АЦП лишається ввімкненим між перетвореннями (HAL_ADC_Stop щоразу вимикав його). */
+ * Послідовність та сама, що в HAL: увімкнути -> ADSTART -> EOC -> DR -> вимкнути. */
 int plat_adc_read(uint16_t *value)
 {
+  /* Очікування — лічильником ітерацій, а не plat_cycles(): у Wokwi один виклик лічильника
+   * тактів «коштує» ~39 мкс модельного часу (BENCH, docs/lab4-report.md, проблема 5). */
   ADC_TypeDef *a = hadc1.Instance;
-  uint32_t t0 = plat_cycles(), lim = 2u * (HAL_RCC_GetHCLKFreq() / 1000u);   /* 2 мс, як timeout у ЛР3 */
+  uint32_t guard = 20000u;
   if (!(a->CR & ADC_CR_ADEN)) {
     a->ISR = ADC_ISR_ADRDY;
     a->CR |= ADC_CR_ADEN;
-    while (!(a->ISR & ADC_ISR_ADRDY)) if (plat_cycles() - t0 > lim) return BUS_TIMEOUT;
+    while (!(a->ISR & ADC_ISR_ADRDY)) if (!--guard) return BUS_TIMEOUT;
   }
   a->ISR = ADC_ISR_EOC | ADC_ISR_EOS | ADC_ISR_OVR;
   a->CR |= ADC_CR_ADSTART;
-  while (!(a->ISR & ADC_ISR_EOC)) if (plat_cycles() - t0 > lim) return BUS_TIMEOUT;
+  while (!(a->ISR & ADC_ISR_EOC)) if (!--guard) return BUS_TIMEOUT;
   *value = (uint16_t)a->DR;
+  a->CR |= ADC_CR_ADDIS;                              /* як HAL_ADC_Stop: вимкнути до наступного виміру */
+  while (a->CR & ADC_CR_ADEN) if (!--guard) return BUS_TIMEOUT;
   return BUS_OK;
 }
 

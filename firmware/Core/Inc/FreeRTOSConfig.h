@@ -17,7 +17,7 @@
 #define TICK_HZ 1000
 #endif
 #ifndef OS_HEAP
-#define OS_HEAP 6144
+#define OS_HEAP 7168
 #endif
 #ifndef STACK_CHECK
 #define STACK_CHECK 2

@@ -57,13 +57,13 @@ enum { PRIO_LONG = 1, PRIO_LOG = 2, PRIO_HOG = 2, PRIO_CMD = 3, PRIO_STORE = 3, 
 #define STK_CTRL  128
 #endif
 #ifndef STK_CMD
-#define STK_CMD   256
+#define STK_CMD   320
 #endif
 #ifndef STK_STORE
 #define STK_STORE 112
 #endif
 #ifndef STK_LOG
-#define STK_LOG   144
+#define STK_LOG   232
 #endif
 #ifndef STK_HOG
 #define STK_HOG   48
@@ -140,7 +140,7 @@ typedef struct { uint8_t op; uint8_t arg; } long_msg_t;
 /* експерименти §7.2 */
 static volatile int g_starve;
 static volatile uint32_t g_ctxsw_t0, g_inv_t0, g_inv_hold;
-#define TR_N 64u
+#define TR_N 32u
 static uint32_t g_tr_cyc[TR_N];
 static uint8_t  g_tr_id[TR_N];
 static volatile uint32_t g_tr_n;
@@ -186,6 +186,7 @@ void plat_rx_isr_hook(void)
   portYIELD_FROM_ISR(woken);
 }
 
+volatile int g_os_tick_meas;
 void plat_tick_cost(uint32_t c) { perf_add(&g_s[S_TICK], c); }
 
 void trace_switch_in(uint8_t id)
@@ -214,7 +215,10 @@ void vApplicationStackOverflowHook(TaskHandle_t t, char *name)
 
 void vApplicationMallocFailedHook(void)
 {
-  plat_puts("FATAL malloc failed (OS heap)\r\n");
+  char l[64];
+  snprintf(l, sizeof l, "FATAL malloc failed (OS heap) free=%lu total=%lu\r\n",
+           (unsigned long)xPortGetFreeHeapSize(), (unsigned long)configTOTAL_HEAP_SIZE);
+  plat_puts(l);
   __asm volatile ("cpsid i");
   for (;;) { }
 }
@@ -742,6 +746,7 @@ static void handle(cli_result_t r)
     break;
   case CMD_CTXSW:                                    /* cmd (3) -> btn (5): від xTaskNotify до першої інструкції btn */
     for (int i = 0; i < 100; i++) { g_ctxsw_t0 = cyc(); xTaskNotify(hBtn, NB_CTXSW, eSetBits); }
+    g_os_tick_meas = 1; vTaskDelay(pdMS_TO_TICKS(1000)); g_os_tick_meas = 0;   /* 1000 тіків з виміром */
     break;
   case CMD_INV: if (!long_start(L_INV, (uint8_t)r.arg)) return; break;
   case CMD_STARVE:
