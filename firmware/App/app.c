@@ -69,7 +69,7 @@ enum { PRIO_LONG = 1, PRIO_LOG = 2, PRIO_HOG = 2, PRIO_CMD = 3, PRIO_STORE = 3, 
 #define STK_HOG   48
 #endif
 #ifndef STK_LONG
-#define STK_LONG  240
+#define STK_LONG  256
 #endif
 enum { T_IDLE = 0, T_BTN, T_CTRL, T_CMD, T_STORE, T_LOG, T_HOG, T_LONG, T_N };
 static const char *const TASK_NAME[T_N] = { "IDLE", "btn", "ctrl", "cmd", "store", "log", "hog", "long" };
@@ -134,7 +134,7 @@ static uint32_t g_dump_lines;
 
 enum { ST_REC_ERASE, ST_FLUSH, ST_PLAY_LOAD, ST_INV };
 typedef struct { uint8_t op, buf; uint16_t seq, n; } store_msg_t;
-enum { L_DUMP, L_ERASE, L_CHECK, L_INV };
+enum { L_DUMP, L_ERASE, L_CHECK, L_INV, L_SELFTEST };
 typedef struct { uint8_t op; uint8_t arg; } long_msg_t;
 
 /* експерименти §7.2 */
@@ -587,6 +587,15 @@ static void long_task(void *arg)
     case L_ERASE: erase_run(m.arg); break;
     case L_CHECK: rec_check(); break;
     case L_INV:   inv_run(m.arg); break;
+    case L_SELFTEST:                                 /* I²C належить ctrl — його призупинено; рядки ST — під mUart */
+      vTaskSuspend(hCtrl);
+      xSemaphoreTake(mUart, portMAX_DELAY);
+      flash_lock();
+      selftest_run(&g_st);
+      flash_unlock();
+      xSemaphoreGive(mUart);
+      vTaskResume(hCtrl);
+      break;
     }
   }
 }
@@ -714,13 +723,7 @@ static void handle(cli_result_t r)
         "      uart irq|poll | evlog on|off | i2c hw|sw | reset\r\n"
         "  LR4: tasks [reset] | trace on|off | ctxsw | inv mutex|sem | starve on|off | evflood <n>\r\n");
     break;
-  case CMD_SELFTEST:                                 /* I²C належить ctrl: на час self-test ctrl призупинено */
-    vTaskSuspend(hCtrl);
-    flash_lock();
-    selftest_run(&g_st);
-    flash_unlock();
-    vTaskResume(hCtrl);
-    break;
+  case CMD_SELFTEST: if (!long_start(L_SELFTEST, 0)) return; break;   /* у cmd стек замалий (FATAL, проблема 9) */
   case CMD_MODE: request_mode(r.arg ? (uint8_t)(r.arg - 1) : 0xFFu); break;
   case CMD_TEL: g_tel = (int)r.arg; break;
   case CMD_TELP: g_telp = (uint32_t)r.arg; break;
