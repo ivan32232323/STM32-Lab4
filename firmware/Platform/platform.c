@@ -4,12 +4,25 @@
  */
 #include "platform.h"
 #include "platform_isr.h"
+#include "FreeRTOS.h"
+#include "task.h"
+#include "platform_isr.h"
 #include "board.h"
 #include <stdio.h>
 
 /* ------------------------------------------------------------------ час */
 uint32_t plat_millis(void)          { return HAL_GetTick(); }
-void     plat_delay_ms(uint32_t ms) { HAL_Delay(ms); }
+/* ЛР4: після старту ядра — блокування задачі (vTaskDelay), а не зайняте очікування HAL_Delay */
+void plat_delay_ms(uint32_t ms)
+{
+  if (xTaskGetSchedulerState() == taskSCHEDULER_NOT_STARTED) { HAL_Delay(ms); return; }
+  TickType_t t = (TickType_t)((ms * configTICK_RATE_HZ + 999u) / 1000u);
+  vTaskDelay(t ? t : 1u);
+}
+
+/* ЛР4: SysTick спільний для HAL і FreeRTOS (той самий період); при тіку 100 Гц HAL
+ * додає до uwTick 10 мс за переривання (uwTickFreq). Викликати до vTaskStartScheduler. */
+void plat_os_tick_rate(uint32_t hz) { uwTickFreq = (HAL_TickFreqTypeDef)(1000u / hz); }
 uint32_t plat_sysclk_hz(void)       { return HAL_RCC_GetSysClockFreq(); }
 
 /* Cortex-M0+ не має блоку DWT, тож «лічильник циклів» складаємо з двох частин:
@@ -55,28 +68,30 @@ static inline void tick_read(uint32_t *ms, uint32_t *sub)
   uint32_t pm = __get_PRIMASK();
   __disable_irq();
   uint32_t m = uwTick, v = SysTick->VAL, load = SysTick->LOAD;
-  if ((SCB->ICSR & SCB_ICSR_PENDSTSET_Msk) && v > (load >> 1)) m++;
+  uint32_t step = uwTickFreq;                     /* мс за період SysTick: 1 (1 кГц) або 10 (100 Гц, ЛР4 §7.2.6) */
+  uint32_t cpm = (load + 1u) / step;              /* тактів на мілісекунду */
+  if ((SCB->ICSR & SCB_ICSR_PENDSTSET_Msk) && v > (load >> 1)) m += step;
   /* Захист монотонності. Виміряно в ЛР3 (docs/lab3-report.md, проблема 2): у Wokwi
    * трапляються читання, коли VAL уже перезавантажився, а uwTick ще ні і PENDSTSET
    * не видно, — значення «відстрибує» назад на 1 мс. Якщо нове значення менше за
    * попереднє менш ніж на період SysTick — це саме такий випадок: додаємо 1 мс. */
-  uint32_t c = m * (load + 1u) + (load - v);
+  uint32_t c = m * cpm + (load - v);
   int32_t d = (int32_t)(c - tick_last);
-  if (d < 0 && d > -(int32_t)(load + 1u)) { m++; c += load + 1u; tick_fixes++; }
+  if (d < 0 && d > -(int32_t)(load + 1u)) { m += step; c += load + 1u; tick_fixes++; }
 #ifdef DIAG_TICK
   diag_raw(m, v, (uint32_t)d, c);                  /* після виправлення: чи лишились кроки назад */
 #endif
   tick_last = c;
   __set_PRIMASK(pm);
   *ms = m;
-  *sub = load - v;                /* тактів від початку поточної мілісекунди */
+  *sub = load - v;                /* тактів від початку поточного періоду SysTick */
 }
 
 uint32_t plat_cycles(void)
 {
   uint32_t ms, sub;
   tick_read(&ms, &sub);
-  return ms * (SysTick->LOAD + 1u) + sub;   /* mod 2^32 — узгоджено для різниць */
+  return ms * ((SysTick->LOAD + 1u) / uwTickFreq) + sub;   /* mod 2^32 — узгоджено для різниць */
 }
 
 uint32_t plat_tick_fixes(void) { return tick_fixes; }
@@ -95,8 +110,8 @@ static volatile uint8_t  btn_pending;
 void HAL_GPIO_EXTI_Falling_Callback(uint16_t pin)      /* контекст ISR */
 {
   if (pin != BOARD_BTN_PIN) return;
-  if (!btn_pending) { btn_cyc = plat_cycles(); btn_pending = 1; }   /* перший фронт */
   btn_edges++;
+  if (!btn_pending) { btn_cyc = plat_cycles(); btn_pending = 1; plat_btn_isr_hook(); }   /* перший фронт: розбудити задачу btn */
 }
 
 int plat_button_event(uint32_t *cyc, uint32_t *edges)
@@ -188,7 +203,8 @@ void plat_uart_isr(void)                                  /* USART2_IRQHandler *
     rxq[rx_head] = c; rx_head = n;
     uint32_t fill = (rx_head + RXQ_SIZE - rx_tail) % RXQ_SIZE;
     if (fill > rx_max) rx_max = fill;
-    if (c == '\n' || c == '\r') eol_push(plat_cycles());
+    if (c == '\n' || c == '\r') { eol_push(plat_cycles()); plat_rx_isr_hook(); }
+    else if (fill >= RXQ_SIZE / 2u) plat_rx_isr_hook();   /* кільце наполовину: розбудити cmd, не чекаючи кінця рядка */
   }
 }
 
@@ -238,16 +254,23 @@ void plat_uart_stats(uart_stats_t *s)
 }
 
 /* ------------------------------------------------------------------ ADC */
+/* ЛР4: регістровий доступ замість HAL_ADC_Start/PollForConversion/Stop (−0.6 КБ flash,
+ * ядро FreeRTOS інакше не вміщалось). Конфігурація (канал, 12 біт, 39.5 циклу) — HAL_ADC_Init у main.c.
+ * АЦП лишається ввімкненим між перетвореннями (HAL_ADC_Stop щоразу вимикав його). */
 int plat_adc_read(uint16_t *value)
 {
-  int ok = 0;
-  if (HAL_ADC_Start(&hadc1) == HAL_OK &&
-      HAL_ADC_PollForConversion(&hadc1, 2) == HAL_OK) {
-    *value = (uint16_t)HAL_ADC_GetValue(&hadc1);
-    ok = 1;
+  ADC_TypeDef *a = hadc1.Instance;
+  uint32_t t0 = plat_cycles(), lim = 2u * (HAL_RCC_GetHCLKFreq() / 1000u);   /* 2 мс, як timeout у ЛР3 */
+  if (!(a->CR & ADC_CR_ADEN)) {
+    a->ISR = ADC_ISR_ADRDY;
+    a->CR |= ADC_CR_ADEN;
+    while (!(a->ISR & ADC_ISR_ADRDY)) if (plat_cycles() - t0 > lim) return BUS_TIMEOUT;
   }
-  HAL_ADC_Stop(&hadc1);
-  return ok ? BUS_OK : BUS_TIMEOUT;
+  a->ISR = ADC_ISR_EOC | ADC_ISR_EOS | ADC_ISR_OVR;
+  a->CR |= ADC_CR_ADSTART;
+  while (!(a->ISR & ADC_ISR_EOC)) if (plat_cycles() - t0 > lim) return BUS_TIMEOUT;
+  *value = (uint16_t)a->DR;
+  return BUS_OK;
 }
 
 /* ---------------------------------------------------------------- серво */
@@ -416,26 +439,29 @@ static void spi_select(void *ctx, int active)
 
 static int spi_transfer(void *ctx, const uint8_t *tx, uint8_t *rx, size_t n)
 {
-  /* Один виклик HAL на весь буфер: побайтові виклики давали паузу
-   * ~60 мкс між байтами (docs/captures/analysis.md §B3). */
-  SPI_HandleTypeDef *h = ctx;
-  HAL_StatusTypeDef st;
-  if (n == 0) return BUS_OK;
-  if (n > 0xFFFFu) return BUS_ARG;
-  if (tx && rx)  st = HAL_SPI_TransmitReceive(h, (uint8_t *)tx, rx, (uint16_t)n, 10);
-  else if (tx)   st = HAL_SPI_Transmit(h, (uint8_t *)tx, (uint16_t)n, 10);
-  else {
-    for (size_t i = 0; i < n; i++) rx[i] = 0xFFu;   /* фіктивні байти = 0xFF */
-    st = HAL_SPI_TransmitReceive(h, rx, rx, (uint16_t)n, 10);   /* in-place: tx-індекс завжди попереду rx */
+  /* ЛР4: регістровий обмін байтами замість HAL_SPI_TransmitReceive (−1.2 КБ flash).
+   * Налаштування SPI1 (режим 0, 8 біт, дільник) — HAL_SPI_Init у main.c. */
+  SPI_TypeDef *s = ((SPI_HandleTypeDef *)ctx)->Instance;
+  volatile uint8_t *dr = (volatile uint8_t *)&s->DR;      /* 8-бітний доступ до FIFO */
+  s->CR2 |= SPI_CR2_FRXTH;                                /* RXNE на кожен байт */
+  if (!(s->CR1 & SPI_CR1_SPE)) s->CR1 |= SPI_CR1_SPE;
+  for (size_t i = 0; i < n; i++) {
+    uint32_t guard = 100000u;
+    while (!(s->SR & SPI_SR_TXE)) if (!--guard) return BUS_TIMEOUT;
+    *dr = tx ? tx[i] : 0xFFu;                             /* фіктивні байти = 0xFF */
+    while (!(s->SR & SPI_SR_RXNE)) if (!--guard) return BUS_TIMEOUT;
+    uint8_t b = *dr;
+    if (rx) rx[i] = b;
   }
-  return st == HAL_OK ? BUS_OK : BUS_TIMEOUT;
+  while (s->SR & SPI_SR_BSY) { }
+  return BUS_OK;
 }
 
 static void spi_delay_us(void *ctx, uint32_t us)
 {
   (void)ctx;
   uint32_t ms = (us + 999u) / 1000u;   /* SysTick 1 мс — достатньо для tPP/tSE */
-  HAL_Delay(ms ? ms : 1u);
+  plat_delay_ms(ms ? ms : 1u);        /* ЛР4: задача блокується, процесор віддається іншим */
 }
 
 static const spi_dev_t flash_spi = { spi_select, spi_transfer, spi_delay_us, &hspi1 };

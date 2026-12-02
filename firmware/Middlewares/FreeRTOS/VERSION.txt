@@ -1,0 +1,3 @@
+FreeRTOS-Kernel V11.1.0
+https://github.com/FreeRTOS/FreeRTOS-Kernel tag V11.1.0, commit dbf70559b27d39c1fdb68dfb9a32140b6a6777a0
+Copied files: core sources, include/, portable/GCC/ARM_CM0 (Cortex-M0+), portable/MemMang/heap_4.c

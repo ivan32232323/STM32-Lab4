@@ -2,6 +2,220 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "LR4: FreeRTOS - all scenarios S1-S3, E1-E8 (~12 min)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\tools\\run_all.ps1",
+        "-Out",
+        "docs\\metrics\\lab4"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "LR4: super loop (same tree) - all scenarios (~12 min)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\tools\\run_all.ps1",
+        "-Out",
+        "docs\\metrics\\superloop"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "LR4: tag lab3 firmware - all scenarios (~12 min)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\tools\\run_all.ps1",
+        "-Out",
+        "docs\\metrics\\lab3tag"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "LR4: FreeRTOS - OS scenarios (OS, INV, STARVE, QFLOOD)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\tools\\run_all.ps1",
+        "-Names",
+        "OS,INV,STARVE,QFLOOD",
+        "-Out",
+        "docs\\metrics\\lab4"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "LR4: FreeRTOS - E6 long run 65 min",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\tools\\run_scenario.ps1",
+        "-Name",
+        "E6",
+        "-Out",
+        "docs\\metrics\\lab4"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "LR4: FreeRTOS - S3 (tick 100 Hz build)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\tools\\run_scenario.ps1",
+        "-Name",
+        "S3",
+        "-Out",
+        "docs\\metrics\\lab4\\tick100"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "LR4: FreeRTOS - boot of a special build (stack/heap)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\tools\\run_scenario.ps1",
+        "-Name",
+        "BOOT",
+        "-Out",
+        "docs\\metrics\\lab4\\special"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "LR4: FreeRTOS - LA capture",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\tools\\run_scenario.ps1",
+        "-Name",
+        "LA",
+        "-Out",
+        "docs\\metrics\\lab4"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "LR4: FreeRTOS - P playback",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\tools\\run_scenario.ps1",
+        "-Name",
+        "P",
+        "-Out",
+        "docs\\metrics\\lab4"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "LR4: FreeRTOS - E7B sensor not ready (start BEFORE simulator)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\tools\\run_scenario.ps1",
+        "-Name",
+        "E7B",
+        "-Out",
+        "docs\\metrics\\lab4"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
       "label": "LR3: all scenarios (S1-S3, E1-E8, ~12 min)",
       "type": "shell",
       "command": "powershell",

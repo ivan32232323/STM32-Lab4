@@ -33,6 +33,7 @@ uint32_t plat_cycles(void);
 uint32_t plat_us(void);
 /* Скільки разів спрацював захист монотонності лічильника (діагностика) */
 uint32_t plat_tick_fixes(void);
+void     plat_os_tick_rate(uint32_t hz);   /* ЛР4: узгодити HAL uwTick з configTICK_RATE_HZ */
 
 /* UART (VCP) */
 void plat_puts(const char *s);

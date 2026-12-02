@@ -55,8 +55,8 @@ ENTRY(Reset_Handler)
 /* Highest address of the user mode stack */
 _estack = ORIGIN(RAM) + LENGTH(RAM);    /* end of RAM */
 /* Generate a link error if heap and stack don't fit into RAM */
-_Min_Heap_Size = 0x200;      /* required amount of heap  */
-_Min_Stack_Size = 0x1000; /* ЛР3: 0x400 виявився замалим (stack painting: used == reserved) */
+_Min_Heap_Size = 0x100;      /* ЛР4: newlib malloc не використовується; heap ОС — configTOTAL_HEAP_SIZE у .bss */
+_Min_Stack_Size = 0x600;  /* ЛР4: MSP — лише main() до старту ядра (self-test, ЛР3: 1288 Б) і ISR; стеки задач — у heap ОС */
 
 /* Specify the memory areas */
 MEMORY

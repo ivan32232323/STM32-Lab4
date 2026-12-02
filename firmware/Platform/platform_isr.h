@@ -8,4 +8,9 @@
 void plat_uart_isr(void);     /* з USART2_IRQHandler                      */
 void plat_stack_paint(void);  /* першим рядком main(), до HAL_Init()       */
 
+/* ЛР4: реалізовані в App/app.c — ISR будить свою задачу (FromISR + portYIELD_FROM_ISR) */
+void plat_btn_isr_hook(void); /* перший фронт кнопки                       */
+void plat_rx_isr_hook(void);  /* кінець рядка / кільце RX наполовину        */
+void plat_tick_cost(uint32_t cyc);   /* тривалість обробки тіку ядра       */
+
 #endif

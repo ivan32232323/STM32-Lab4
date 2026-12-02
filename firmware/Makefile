@@ -1,5 +1,5 @@
 ##########################################################################
-# firmware/Makefile — STM32C031C6 (Nucleo-C031C6 / Wokwi), ЛР3
+# firmware/Makefile — STM32C031C6 (Nucleo-C031C6 / Wokwi), ЛР4: + FreeRTOS-Kernel V11.1.0 (Middlewares/FreeRTOS)
 #
 # Шари (docs/architecture.md):
 #   Core/      CubeMX: init периферії, IRQ, main -> app_main()
@@ -23,8 +23,14 @@ OWN_SOURCES = \
 
 HAL_USED = adc adc_ex cortex dma dma_ex flash flash_ex gpio i2c i2c_ex pwr pwr_ex \
            rcc rcc_ex spi spi_ex tim tim_ex uart uart_ex
+RTOS = Middlewares/FreeRTOS
+OS_HEAP_IMPL ?= 4
+RTOS_PORT = $(RTOS)/portable/GCC/ARM_CM0
+RTOS_SOURCES = $(RTOS)/tasks.c $(RTOS)/queue.c $(RTOS)/list.c $(RTOS)/portable/MemMang/heap_$(OS_HEAP_IMPL).c
+RTOS_PORT_SOURCES = $(RTOS_PORT)/port.c $(RTOS_PORT)/portasm.c
 VENDOR_SOURCES = Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal.c \
-  $(foreach m,$(HAL_USED),Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_$(m).c)
+  $(foreach m,$(HAL_USED),Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_$(m).c) \
+  $(RTOS_SOURCES) $(RTOS_PORT_SOURCES)
 
 ASM_SOURCES = startup_stm32c031xx.s
 
@@ -40,6 +46,22 @@ C_DEFS = -DUSE_HAL_DRIVER -DSTM32C031xx -DFW_GIT=\"$(FW_GIT)\"
 ifdef DIAG_TICK
 C_DEFS += -DDIAG_TICK
 endif
+# ЛР4, варіанти для сценаріїв §7.2: make TICK_HZ=100 | OS_HEAP=2048 | STACK_CHECK=0 | STK_LOG=40 …
+ifdef TICK_HZ
+C_DEFS += -DTICK_HZ=$(TICK_HZ)
+endif
+ifdef OS_HEAP
+C_DEFS += -DOS_HEAP=$(OS_HEAP)
+endif
+ifdef STACK_CHECK
+C_DEFS += -DSTACK_CHECK=$(STACK_CHECK)
+endif
+ifdef OS_ASSERT
+C_DEFS += -DOS_ASSERT
+endif
+ifdef STK_LOG
+C_DEFS += -DSTK_LOG=$(STK_LOG)
+endif
 ifdef BOARD_I2C_HAL
 C_DEFS += -DBOARD_I2C_HAL=$(BOARD_I2C_HAL)
 endif
@@ -48,7 +70,8 @@ OWN_INC = -ICore/Inc -IPlatform -IDevices -IApp
 SYS_INC = -isystem Drivers/STM32C0xx_HAL_Driver/Inc \
           -isystem Drivers/STM32C0xx_HAL_Driver/Inc/Legacy \
           -isystem Drivers/CMSIS/Device/ST/STM32C0xx/Include \
-          -isystem Drivers/CMSIS/Include
+          -isystem Drivers/CMSIS/Include \
+          -isystem $(RTOS)/include -isystem $(RTOS_PORT)
 
 COMMON = $(MCU) $(C_DEFS) $(OWN_INC) $(SYS_INC) $(OPT) -g -std=gnu11 \
          -fdata-sections -ffunction-sections -ffile-prefix-map=$(CURDIR)=.
@@ -73,6 +96,9 @@ OBJECTS    = $(OWN_OBJ) $(VENDOR_OBJ) $(ASM_OBJ)
 # компілюємо їх без LTO, інакше лінкер «губить» _sbrk.
 NO_LTO_OBJ = $(BUILD_DIR)/obj/Core/Src/syscalls.o $(BUILD_DIR)/obj/Core/Src/sysmem.o
 $(NO_LTO_OBJ): CFLAGS_OWN += -fno-lto
+# Порт ядра (naked-обробники SVC/PendSV на асемблері) — без LTO
+RTOS_PORT_OBJ = $(addprefix $(BUILD_DIR)/obj/,$(RTOS_PORT_SOURCES:.c=.o))
+$(RTOS_PORT_OBJ): CFLAGS_VENDOR += -fno-lto -DSysTick_Handler=xPortSysTickHandler   # тік ядра викликається з нашого SysTick_Handler
 
 all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin
 

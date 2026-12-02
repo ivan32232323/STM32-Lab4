@@ -6,7 +6,7 @@ static const char *const NAMES[EV_COUNT] = {
   "imu_fail", "imu_lost", "imu_back", "imu_found",
   "rec_start", "rec_page", "rec_done", "play_wrap",
   "dump_start", "dump_done", "erase_start", "erase_done",
-  "fault_sda", "stim", "rate", "uart_rx_mode",
+  "fault_sda", "stim", "rate", "uart_rx_mode", "flood",
 };
 
 void evlog_init(evlog_t *l) { l->head = l->tail = 0; l->dropped = l->total = 0; }

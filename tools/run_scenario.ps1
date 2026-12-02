@@ -11,11 +11,12 @@
    powershell -ExecutionPolicy Bypass -File tools\run_scenario.ps1 -Name S1
  Form A (real board): replace the TCP client with System.IO.Ports.SerialPort (COMx).
 #>
-param([Parameter(Mandatory = $true)][string]$Name, [int]$Port = 4000, [string]$HostName = '127.0.0.1')
+param([Parameter(Mandatory = $true)][string]$Name, [int]$Port = 4000, [string]$HostName = '127.0.0.1',
+      [string]$Out = 'docs\metrics')   # LR4: docs\metrics\lab4 | docs\metrics\superloop | docs\metrics\lab3tag
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$logDir = Join-Path $root 'docs\metrics'
+$logDir = Join-Path $root $Out
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 $logPath = Join-Path $logDir ("run_{0}.log" -f $Name)
 $log = New-Object System.IO.StreamWriter($logPath, $false, (New-Object System.Text.UTF8Encoding($false)))
@@ -84,9 +85,9 @@ function Base([string]$mode) {        # same starting conditions for every scena
   Cmd 'evlog on'; Cmd 'stim off'; Cmd 'fault off'; Cmd 'uart irq'; Cmd 'btn test'; Cmd 'rate 50'
   Cmd 'tel on'; Cmd 'telp 1000'; Cmd ("mode {0}" -f $mode) 800
   Pump 1500
-  Cmd 'stats reset'
+  Cmd 'stats reset'; Cmd 'tasks reset' 100      # LR4: tasks - FreeRTOS only (LR3 answers ERR, harmless)
 }
-function Final() { Cmd 'stats' 1500; Cmd 'rec check' 500 }
+function Final() { Cmd 'stats' 1500; Cmd 'tasks' 1500; Cmd 'rec check' 500 }
 
 Pump 500
 Cmd 'stats' 1500          # CFG line = firmware git hash of this run
@@ -142,6 +143,20 @@ switch ($Name) {
     Base 'mirror'; Cmd 'mode record' 300; Wait 31000; Cmd 'mode mirror'; Cmd 'stats reset'; Cmd 'stim on'
     Cmd 'erase 8' 1000; Cmd 'dump' 2500; Cmd 'erase 8 sm' 1000; Wait 2000; Cmd 'fault on'; Wait 1000; Cmd 'fault off'; Wait 2000
     Cmd 'stim off'; Final }
+  # ---- LR4 section 7.2: OS-specific scenarios (FreeRTOS firmware only)
+  'OS' {                   # context switch cost, tick cost, task chronology during S3-like load, stacks, heap
+    Base 'mirror'; Cmd 'ctxsw' 500; Cmd 'ctxsw' 500; Cmd 'stim on'
+    Cmd 'trace on' 50; Cmd 'erase 4' 30; Flood 'ping' 300; Cmd 'trace off' 2500
+    Wait 5000; Cmd 'stim off'; Final }
+  'INV' {                  # 7.2.1 priority inversion: long(1) holds the lock 30 ms, store(3) waits, hog(2) spins 100 ms
+    Base 'mirror'; for ($r = 0; $r -lt 5; $r++) { Cmd 'inv mutex' 500; Cmd 'inv sem' 500 }; Final }
+  'STARVE' {               # 7.2.3 starvation: hog(2) never blocks for 5 s
+    Base 'mirror'; Cmd 'stim on'; Wait 2000; Cmd 'tasks reset' 100; Cmd 'starve on'; Wait 5000; Cmd 'tasks' 1500
+    Cmd 'starve off'; Cmd 'tasks reset' 100; Wait 5000; Cmd 'stim off'; Final }
+  'QFLOOD' {               # 7.2.4 queue exhaustion: 200 events at once into qEv (32), consumer log(2) ~4 ms each
+    Base 'mirror'; Cmd 'evflood 20' 1500; Cmd 'evflood 200' 3000; Cmd 'evlog off'; Cmd 'evflood 200' 1500; Cmd 'evlog on'; Final }
+  'BOOT' {                 # 7.2.2 / 7.2.5: special builds (stack overflow, OS heap too small) - just record the boot
+    Pump 8000; Cmd 'stats' 1500; Cmd 'tasks' 1500; Wait 3000 }
   default { Note "unknown scenario $Name" }
 }
 Note ("done lines={0}" -f $script:lines)

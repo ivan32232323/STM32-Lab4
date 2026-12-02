@@ -41,15 +41,18 @@ static int onoff(const char *t)
 typedef struct { const char *w; cli_cmd_t cmd; } simple_t;
 static const simple_t SIMPLE[] = {
   { "help", CMD_HELP }, { "st", CMD_SELFTEST }, { "ping", CMD_PING }, { "reset", CMD_RESET },
+  { "ctxsw", CMD_CTXSW },
 };
 typedef struct { const char *w; cli_cmd_t cmd; } onoff_t;
 static const onoff_t ONOFF[] = {
   { "tel", CMD_TEL }, { "fault", CMD_FAULT }, { "stim", CMD_STIM }, { "evlog", CMD_EVLOG },
+  { "trace", CMD_TRACE }, { "starve", CMD_STARVE },
 };
 /* команда з двома словами-варіантами: arg 0 / arg 1 */
 typedef struct { const char *w, *a0, *a1; cli_cmd_t cmd; } pair_t;
 static const pair_t PAIRS[] = {
   { "btn", "mode", "test", CMD_BTN }, { "uart", "poll", "irq", CMD_UART }, { "i2c", "hw", "sw", CMD_I2C },
+  { "inv", "mutex", "sem", CMD_INV },
 };
 static const char *const MODES[] = { "manual", "mirror", "record", "play" };
 
@@ -106,6 +109,15 @@ cli_result_t cli_parse(const char *line)
       if (at_end(rest)) { r.cmd = CMD_ERASE; r.arg = v; }
       else if (at_end(word(rest, "sm"))) { r.cmd = CMD_ERASE; r.arg = v | CLI_SM_FLAG; }
     }
+    return r;
+  }
+  if ((t = word(line, "tasks")) != NULL) {
+    if (at_end(t)) { r.cmd = CMD_TASKS; return r; }
+    if (at_end(word(t, "reset"))) { r.cmd = CMD_TASKS; r.arg = 1; }
+    return r;
+  }
+  if ((t = word(line, "evflood")) != NULL) {
+    if (parse_uint(t, &v, &rest) && at_end(rest) && v >= 1 && v <= 1000) { r.cmd = CMD_EVFLOOD; r.arg = v; }
     return r;
   }
   if ((t = word(line, "rec")) != NULL) {

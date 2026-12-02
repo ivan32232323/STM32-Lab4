@@ -41,7 +41,14 @@ typedef enum {
   CMD_UART,       /* arg 0 = poll, 1 = irq */
   CMD_EVLOG,      /* arg 0/1 */
   CMD_I2C,        /* arg 0 = hw, 1 = sw */
-  CMD_RESET
+  CMD_RESET,
+  /* ЛР4 — нові команди (старі не змінено) */
+  CMD_TASKS,      /* arg 0 = вивести, 1 = знімок для нового вікна */
+  CMD_TRACE,      /* arg 1 = почати запис перемикань, 0 = зупинити і вивести */
+  CMD_CTXSW,      /* виміряти перемикання контексту cmd -> btn (100 разів) */
+  CMD_INV,        /* arg 0 = м'ютекс, 1 = двійковий семафор (інверсія пріоритетів) */
+  CMD_STARVE,     /* arg 0/1 — hog не блокується */
+  CMD_EVFLOOD     /* arg = кількість подій у чергу EVT */
 } cli_cmd_t;
 
 #define CLI_SM_FLAG 0x100

@@ -60,29 +60,41 @@ static void test_rate_limit(void)
 
 static void test_accel_angles(void)
 {
-  float p, r;
+  int32_t p, r;                                          /* ЛР4: мілліградуси (цілочисельно) */
   attitude_from_accel(0, 0, 1000, &p, &r);
-  TEST_ASSERT_FLOAT_WITHIN(0.01f, 0.0f, p);
-  TEST_ASSERT_FLOAT_WITHIN(0.01f, 0.0f, r);
+  TEST_ASSERT_INT_WITHIN(10, 0, p);
+  TEST_ASSERT_INT_WITHIN(10, 0, r);
   attitude_from_accel(-500, 0, 866, &p, &r);            /* нахил по Y на +30° */
-  TEST_ASSERT_FLOAT_WITHIN(0.1f, 30.0f, p);
+  TEST_ASSERT_INT_WITHIN(100, 30000, p);
   attitude_from_accel(0, 707, 707, &p, &r);             /* крен 45° */
-  TEST_ASSERT_FLOAT_WITHIN(0.1f, 45.0f, r);
+  TEST_ASSERT_INT_WITHIN(100, 45000, r);
   attitude_from_accel(0, 1000, 0, &p, &r);              /* крен 90° */
-  TEST_ASSERT_FLOAT_WITHIN(0.1f, 90.0f, r);
+  TEST_ASSERT_INT_WITHIN(100, 90000, r);
+  attitude_from_accel(0, -500, -866, &p, &r);           /* крен −150° (третя чверть) */
+  TEST_ASSERT_INT_WITHIN(100, -150000, r);
+}
+
+/* ЛР4: цілочисельний atan2 проти еталонних значень, похибка ≤ 0.1° у всіх чвертях */
+static void test_iatan2_accuracy(void)
+{
+  static const struct { int32_t y, x, md; } v[] = {
+    { 1, 1000, 57 }, { 268, 1000, 15002 }, { 577, 1000, 29990 }, { 1000, 1000, 45000 }, { 1000, 577, 60010 },
+    { 1000, 0, 90000 }, { 1000, -1000, 135000 }, { 0, -1000, 180000 }, { -1000, -1000, -135000 }, { -577, 1000, -29990 },
+  };
+  for (unsigned i = 0; i < sizeof v / sizeof v[0]; i++) TEST_ASSERT_INT_WITHIN(100, v[i].md, iatan2_md(v[i].y, v[i].x));
 }
 
 /* FR-01: фільтр сходиться до кута акселерометра і не дрейфує без гіроскопа */
 static void test_complementary_filter_converges(void)
 {
   attitude_t a;
-  attitude_init(&a, 0.98f);
+  attitude_init(&a, 980);
   attitude_update(&a, 0, 0, 1000, 0, 0, 20);           /* ініціалізація з accel */
   for (int i = 0; i < 400; i++) attitude_update(&a, -500, 0, 866, 0, 0, 20);   /* 8 с */
-  TEST_ASSERT_FLOAT_WITHIN(1.0f, 30.0f, a.pitch_deg);
+  TEST_ASSERT_INT_WITHIN(1, 30, a.pitch_deg);
   /* гіроскоп 10 °/с протягом 1 с при статичному accel: відхилення обмежене */
   for (int i = 0; i < 50; i++) attitude_update(&a, -500, 0, 866, 0, 10000, 20);
-  TEST_ASSERT_FLOAT_WITHIN(15.0f, 30.0f, a.pitch_deg);
+  TEST_ASSERT_INT_WITHIN(15, 30, a.pitch_deg);
 }
 
 static void test_isqrt(void)
@@ -151,6 +163,7 @@ int main(void)
   RUN_TEST(test_deadband_ignores_tremor);
   RUN_TEST(test_rate_limit);
   RUN_TEST(test_accel_angles);
+  RUN_TEST(test_iatan2_accuracy);
   RUN_TEST(test_complementary_filter_converges);
   RUN_TEST(test_isqrt);
   RUN_TEST(test_cli_parse);
