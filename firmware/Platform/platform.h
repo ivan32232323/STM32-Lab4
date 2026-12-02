@@ -37,6 +37,7 @@ void     plat_os_tick_rate(uint32_t hz);   /* ЛР4: узгодити HAL uwTick
 
 /* UART (VCP) */
 void plat_puts(const char *s);
+void plat_puts_raw(const char *s);   /* ЛР4: аварійний вивід без HAL (FATAL) */
 int  plat_getc(void);                 /* -1, якщо байта немає */
 void plat_uart_rx_irq(int on);        /* 1 = RXNE-переривання + кільцевий буфер, 0 = опитування */
 /* Мітка часу (такти) кінця рядка, зафіксована в ISR; 1 — є мітка */

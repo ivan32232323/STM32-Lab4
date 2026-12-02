@@ -147,7 +147,7 @@ switch ($Name) {
   'OS' {                   # context switch cost, tick cost, task chronology during S3-like load, stacks, heap
     Base 'mirror'; Cmd 'ctxsw' 2500; Cmd 'ctxsw' 2500; Cmd 'stim on'
     Cmd 'trace on' 20; Cmd 'erase 4' 300; Cmd 'trace off' 2500
-    Wait 5000; Cmd 'stim off'; Final }
+    Wait 5000; Cmd 'stim off'; Cmd 'st' 2500; Final }
   'INV' {                  # 7.2.1 priority inversion: long(1) holds the lock 30 ms, store(3) waits, hog(2) spins 100 ms
     Base 'mirror'; for ($r = 0; $r -lt 5; $r++) { Cmd 'inv mutex' 800; Cmd 'inv sem' 800 }; Final }
   'STARVE' {               # 7.2.3 starvation: hog(2) never blocks for 5 s

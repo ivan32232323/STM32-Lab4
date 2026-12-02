@@ -177,6 +177,14 @@ void plat_heap(uint32_t *arena, uint32_t *used, uint32_t *free_b)
 void plat_reset(void) { NVIC_SystemReset(); }
 
 /* ----------------------------------------------------------------- UART */
+/* ЛР4: аварійний вивід (FATAL у хуках ОС / HardFault) — напряму в TDR, минаючи HAL і м'ютекс:
+ * якщо збій стався, поки інша задача була всередині HAL_UART_Transmit, HAL відповів би BUSY */
+void plat_puts_raw(const char *s)
+{
+  while (*s) { while (!(USART2->ISR & USART_ISR_TXE_TXFNF)) { } USART2->TDR = (uint8_t)*s++; }
+  while (!(USART2->ISR & USART_ISR_TC)) { }
+}
+
 void plat_puts(const char *s)
 {
   const char *e = s;
@@ -385,6 +393,12 @@ static int sw_bus_free(void)
   sda_input(1);
   while (!SDA_R()) {
     if (HAL_GetTick() - t0 >= SW_BUSY_TIMEOUT_MS) { sda_input(0); return 0; }
+#ifndef SUPERLOOP
+    /* ЛР4, проблема «голодування»: у ЛР3 це очікування крутилось у циклі; у задачі ctrl
+     * (пріоритет 4) воно забирало ВЕСЬ процесор (25 мс зайнятості при періоді 20 мс) —
+     * cmd не міг виконати навіть «fault off». Тепер задача блокується на 1 тік між перевірками. */
+    if (xTaskGetSchedulerState() == taskSCHEDULER_RUNNING) vTaskDelay(1);
+#endif
   }
   sda_input(0);
   return 1;

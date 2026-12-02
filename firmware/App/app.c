@@ -69,7 +69,7 @@ enum { PRIO_LONG = 1, PRIO_LOG = 2, PRIO_HOG = 2, PRIO_CMD = 3, PRIO_STORE = 3, 
 #define STK_HOG   48
 #endif
 #ifndef STK_LONG
-#define STK_LONG  192
+#define STK_LONG  240
 #endif
 enum { T_IDLE = 0, T_BTN, T_CTRL, T_CMD, T_STORE, T_LOG, T_HOG, T_LONG, T_N };
 static const char *const TASK_NAME[T_N] = { "IDLE", "btn", "ctrl", "cmd", "store", "log", "hog", "long" };
@@ -199,7 +199,7 @@ void app_assert_failed(int line)
 {
   char l[40];
   snprintf(l, sizeof l, "FATAL assert line=%d\r\n", line);
-  plat_puts(l);
+  plat_puts_raw(l);
   __asm volatile ("cpsid i");
   for (;;) { }
 }
@@ -209,7 +209,7 @@ void vApplicationStackOverflowHook(TaskHandle_t t, char *name)
   (void)t;
   char l[48];
   snprintf(l, sizeof l, "FATAL stack overflow in %s\r\n", name);
-  plat_puts(l);
+  plat_puts_raw(l);
   __asm volatile ("cpsid i");
   for (;;) { }
 }
@@ -219,7 +219,7 @@ void vApplicationMallocFailedHook(void)
   char l[64];
   snprintf(l, sizeof l, "FATAL malloc failed (OS heap) free=%lu total=%lu\r\n",
            (unsigned long)xPortGetFreeHeapSize(), (unsigned long)configTOTAL_HEAP_SIZE);
-  plat_puts(l);
+  plat_puts_raw(l);
   __asm volatile ("cpsid i");
   for (;;) { }
 }

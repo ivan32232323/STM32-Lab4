@@ -15,7 +15,7 @@ __attribute__((used, noreturn)) void hardfault_report(uint32_t *sp)
 {
   char l[64];
   snprintf(l, sizeof l, "\r\nFATAL hardfault pc=0x%08lx lr=0x%08lx\r\n", (unsigned long)sp[6], (unsigned long)sp[5]);
-  plat_puts(l);
+  plat_puts_raw(l);
   while (1) { }
 }
 __attribute__((naked)) void HardFault_Handler(void)
