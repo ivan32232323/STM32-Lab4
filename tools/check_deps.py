@@ -6,6 +6,8 @@
     Platform -> Devices(bus.h), HAL           (не App)
     Devices  -> лише bus.h, власні .h, libc   (не HAL, не Platform, не App)
     App      -> Devices, Platform/platform.h, libc  (не HAL, не board.h)
+ЛР4: + RTOS (Middlewares/FreeRTOS/include) — дозволено Core, Platform і App; Devices — ні
+     (драйвери не знають про ОС). App_superloop/ (make SUPERLOOP=1) — правила App.
 Будь-яке #include, що порушує матрицю, — помилка; код повернення 1 (для CI).
 Запуск: python3 tools/check_deps.py [корінь firmware/]
 """
@@ -14,16 +16,17 @@ import re
 import sys
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', 'firmware')
-LAYERS = ['Core', 'Platform', 'Devices', 'App']
+LAYERS = ['Core', 'Platform', 'Devices', 'App', 'App_superloop']
 LIBC = {'stdint.h', 'stddef.h', 'stdbool.h', 'string.h', 'stdio.h', 'stdlib.h', 'math.h',
         'errno.h', 'malloc.h', 'limits.h', 'stdarg.h', 'sys/stat.h', 'sys/times.h', 'time.h', 'signal.h'}
 
 # Що кожен шар має право включати. 'HAL' = заголовки ST (stm32*, *_hal*, cmsis, core_cm*)
 ALLOWED = {
-    'Core':     {'Core', 'Platform', 'App:app.h', 'HAL', 'libc'},
-    'Platform': {'Platform', 'Devices:bus.h', 'HAL', 'libc'},
+    'Core':     {'Core', 'Platform', 'App:app.h', 'HAL', 'libc', 'RTOS'},
+    'Platform': {'Platform', 'Devices:bus.h', 'HAL', 'libc', 'RTOS'},
     'Devices':  {'Devices', 'libc'},
-    'App':      {'App', 'Devices', 'Platform:platform.h', 'libc'},
+    'App':      {'App', 'Devices', 'Platform:platform.h', 'libc', 'RTOS'},
+    'App_superloop': {'App', 'Devices', 'Platform:platform.h', 'libc'},
 }
 
 INC = re.compile(r'^\s*#\s*include\s*[<"]([^">]+)[">]')
@@ -36,6 +39,11 @@ def index_headers():
             for f in fs:
                 if f.endswith('.h'):
                     owner[f] = layer
+    for dp, _, fs in os.walk(os.path.join(ROOT, 'Middlewares', 'FreeRTOS')):
+        for f in fs:
+            if f.endswith('.h'):
+                owner.setdefault(f, 'RTOS')
+    owner['FreeRTOSConfig.h'] = 'RTOS'
     return owner
 
 

@@ -22,6 +22,28 @@
       }
     },
     {
+      "label": "LR4: FreeRTOS - E3..E8 (rerun)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\tools\\run_all.ps1",
+        "-Names",
+        "E3,E4,E5,E7,E8",
+        "-Out",
+        "docs\\metrics\\lab4"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
       "label": "LR4: super loop (same tree) - all scenarios (~12 min)",
       "type": "shell",
       "command": "powershell",

@@ -33,6 +33,7 @@ image:
 
 build:
 	$(RUN) make -C firmware all
+	$(RUN) make -C firmware SUPERLOOP=1 BUILD_DIR=build-superloop all   # ЛР4: super loop на тих самих драйверах
 
 test:
 	$(RUN) make -C tests run

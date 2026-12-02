@@ -772,7 +772,8 @@ static void cmd_task(void *arg)
   (void)arg;
   cli_line_t line = { {0}, 0 };
   for (;;) {
-    ulTaskNotifyTake(pdTRUE, g_rx_poll ? 1 : portMAX_DELAY);   /* «uart poll»: опитування раз на тік */
+    if (g_rx_poll) taskYIELD();                      /* «uart poll» (E3): опитування RDR без блокування, як цикл ЛР3 */
+    else ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
     int c;
     while ((c = plat_getc()) >= 0) {
       if (!cli_feed(&line, c)) continue;
