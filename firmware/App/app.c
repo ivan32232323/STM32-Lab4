@@ -394,8 +394,7 @@ static void ctrl_task(void *arg)
   (void)arg;
   TickType_t last = xTaskGetTickCount();
   for (;;) {
-    if (xTaskDelayUntil(&last, pdMS_TO_TICKS(g_period_ms)) == pdFALSE)
-      last = xTaskGetTickCount();                    /* відстали: без «догоняння», як у ЛР3 */
+    xTaskDelayUntil(&last, pdMS_TO_TICKS(g_period_ms));
     uint32_t t0 = cyc();
     if (g_rate_req) {                                /* rate / stats reset — застосовуємо тут, щоб jit мав одного власника */
       g_period_ms = 1000u / g_rate_req; g_rate_req = 0;
@@ -411,6 +410,10 @@ static void ctrl_task(void *arg)
     ctrl_step();
     plat_probe(PROBE_CTRL, 0);
     perf_add(&g_s[S_CTRL], cyc() - t0);
+    /* Перевищення періоду (E5: 500 Гц, тіло 2.6 мс > 2 мс): без «догоняння» і з гарантованою паузою
+     * в один період — інакше задача з пріоритетом 4 ніколи не блокується і всі нижчі (cmd, log, IDLE)
+     * голодують назавжди: не виконується навіть «rate 50» (проблема 7 у звіті). */
+    if ((TickType_t)(xTaskGetTickCount() - last) >= pdMS_TO_TICKS(g_period_ms)) last = xTaskGetTickCount();
   }
 }
 
