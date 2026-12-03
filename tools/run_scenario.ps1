@@ -157,6 +157,8 @@ switch ($Name) {
     Base 'mirror'; Cmd 'evflood 20' 1500; Cmd 'evflood 200' 3000; Cmd 'evlog off'; Cmd 'evflood 200' 1500; Cmd 'evlog on'; Final }
   'BOOT' {                 # 7.2.2 / 7.2.5: special builds (stack overflow, OS heap too small) - just record the boot
     Pump 8000; Cmd 'stats' 1500; Cmd 'tasks' 1500; Wait 3000 }
+  'BTNDBG' {               # debug: does a task-level notify revive btn after it stops reacting?
+    Base 'manual'; Cmd 'stim on'; Wait 45000; Cmd 'stats' 1500; Cmd 'tasks' 1500; Cmd 'ctxsw' 2500; Wait 5000; Cmd 'stats' 1500; Cmd 'tasks' 1500 }
   default { Note "unknown scenario $Name" }
 }
 Note ("done lines={0}" -f $script:lines)

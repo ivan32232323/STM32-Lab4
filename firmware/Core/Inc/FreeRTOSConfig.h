@@ -117,6 +117,22 @@ void     trace_switch_in(uint8_t id);
 #define portGET_RUN_TIME_COUNTER_VALUE()         plat_cycles()
 
 /* Хронологія перемикань контексту: номер задачі + такти в кільці (команда trace) */
-#define traceTASK_SWITCHED_IN()                  trace_switch_in((uint8_t)pxCurrentTCB->uxTaskNumber)
+/* ЛР4, проблема «btn завис»: у моделі Wokwi переривання (EXTI/USART/SysTick) зрідка виконується
+ * всередині vTaskSwitchContext, хоча PendSV викликає її під cpsid i (PRIMASK=1 перевірено).
+ * Тоді вибір задачі перезаписує uxTopReadyPriority меншим значенням, ніж у щойно розбудженої
+ * задачі, — і задача btn (пріор. 5) лишається «Ready», але не виконується ніколи.
+ * Самовідновлення: після вибору перевірити старші списки готовності; якщо непорожній —
+ * виправити uxTopReadyPriority, повторно запросити PendSV і порахувати випадок (CNT os_heal=). */
+extern volatile uint32_t g_os_heal;
+#define traceTASK_SWITCHED_IN()                                                              \
+  do {                                                                                     \
+    for (UBaseType_t _p = configMAX_PRIORITIES - 1u; _p > uxTopReadyPriority; _p--)        \
+      if (listCURRENT_LIST_LENGTH(&pxReadyTasksLists[_p]) != 0u) {                          \
+        uxTopReadyPriority = _p; g_os_heal++;                                               \
+        *(volatile uint32_t *)0xE000ED04u = (1uL << 28);  /* ICSR.PENDSVSET */              \
+        break;                                                                              \
+      }                                                                                     \
+    trace_switch_in((uint8_t)pxCurrentTCB->uxTaskNumber);                                   \
+  } while (0)
 
 #endif

@@ -171,6 +171,7 @@ static void flash_lock(void)   { if (os_running()) xSemaphoreTake(mFlash, portMA
 static void flash_unlock(void) { if (os_running()) xSemaphoreGive(mFlash); }
 
 /* ------------------------------------------------------------ ISR -> задачі (виклик з Platform/) */
+volatile uint32_t g_os_heal;
 void plat_btn_isr_hook(void)
 {
   if (!os_running() || !hBtn) return;
@@ -628,11 +629,11 @@ static void print_stats(void)
   snprintf(l, sizeof l, "LOAD pct=%lu.%lu max_pct=%lu.%lu\r\n", (unsigned long)(g_load_x10 / 10), (unsigned long)(g_load_x10 % 10),
            (unsigned long)(g_load_max_x10 / 10), (unsigned long)(g_load_max_x10 % 10));
   say(l);
-  snprintf(l, sizeof l, "CNT btn=%lu btn_bounce=%lu i2c_err=%lu imu_bad=%lu flash_err=%lu rx=%lu ore=%lu ring_ovf=%lu ring_max=%lu ev=%lu ev_drop=%lu tick_fix=%lu\r\n",
+  snprintf(l, sizeof l, "CNT btn=%lu btn_bounce=%lu i2c_err=%lu imu_bad=%lu flash_err=%lu rx=%lu ore=%lu ring_ovf=%lu ring_max=%lu ev=%lu ev_drop=%lu tick_fix=%lu os_heal=%lu\r\n",
            (unsigned long)g_btn_count, (unsigned long)g_btn_bounce, (unsigned long)g_i2c_err, (unsigned long)g_imu_bad,
            (unsigned long)g_flash_err, (unsigned long)u.rx_bytes, (unsigned long)u.ore, (unsigned long)u.ring_ovf,
            (unsigned long)u.ring_max, (unsigned long)g_ev_total, (unsigned long)g_ev_drop,
-           (unsigned long)plat_tick_fixes());
+           (unsigned long)plat_tick_fixes(), (unsigned long)g_os_heal);
   say(l);
   uint32_t a, b, c;
   plat_heap(&a, &b, &c);
