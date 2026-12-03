@@ -24,7 +24,7 @@
       }
     },
     {
-      "label": "LR4: FreeRTOS - E7, E8 (reset scenarios)",
+      "label": "LR4: FreeRTOS - E7, E8 + OS scenarios",
       "type": "shell",
       "command": "powershell",
       "args": [
@@ -34,7 +34,7 @@
         "-File",
         "${workspaceFolder}\\tools\\run_all.ps1",
         "-Names",
-        "E7,E8",
+        "E7,E8,OS,INV,STARVE,QFLOOD",
         "-Out",
         "docs\\metrics\\lab4"
       ],
