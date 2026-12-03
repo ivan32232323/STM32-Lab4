@@ -174,7 +174,16 @@ void plat_heap(uint32_t *arena, uint32_t *used, uint32_t *free_b)
   *arena = sysmem_heap_arena(); *used = *arena; *free_b = 0;
 }
 
-void plat_reset(void) { NVIC_SystemReset(); }
+/* ЛР4: скид викликається із задачі (стек PSP). Модель Wokwi після NVIC_SystemReset лишала CONTROL.SPSEL = 1
+ * і не стартувала знову (сценарії E7/E8, проблема 10), тож перед скидом — назад на MSP, SysTick і переривання вимкнено. */
+void plat_reset(void)
+{
+  __disable_irq();
+  SysTick->CTRL = 0;
+  __set_CONTROL(0);
+  __ISB();
+  NVIC_SystemReset();
+}
 
 /* ----------------------------------------------------------------- UART */
 /* ЛР4: аварійний вивід (FATAL у хуках ОС / HardFault) — напряму в TDR, минаючи HAL і м'ютекс:
