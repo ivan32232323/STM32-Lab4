@@ -118,10 +118,12 @@ uint32_t plat_us(void)
 /* ------------------------------------------------- кнопка (EXTI10, спад) */
 static volatile uint32_t btn_cyc, btn_edges;
 static volatile uint8_t  btn_pending;
+volatile uint32_t plat_isr_masked;
 
 void HAL_GPIO_EXTI_Falling_Callback(uint16_t pin)      /* контекст ISR */
 {
   if (pin != BOARD_BTN_PIN) return;
+  if (__get_PRIMASK()) plat_isr_masked++;          /* ЛР4: ISR увійшов при PRIMASK=1 — так не буває на реальному M0+ */
   btn_edges++;
   if (!btn_pending) { btn_cyc = plat_cycles(); btn_pending = 1; plat_btn_isr_hook(); }   /* перший фронт: розбудити задачу btn */
 }
