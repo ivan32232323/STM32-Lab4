@@ -171,11 +171,12 @@ static void flash_lock(void)   { if (os_running()) xSemaphoreTake(mFlash, portMA
 static void flash_unlock(void) { if (os_running()) xSemaphoreGive(mFlash); }
 
 /* ------------------------------------------------------------ ISR -> задачі (виклик з Platform/) */
+static inline uint32_t primask(void) { uint32_t r; __asm volatile ("mrs %0, primask" : "=r"(r)); return r; }
 volatile uint32_t g_os_heal;
 extern volatile uint32_t plat_isr_masked;
 void plat_btn_isr_hook(void)
 {
-  if (!os_running() || !hBtn) return;
+  if (!os_running() || !hBtn || primask()) return;   /* PRIMASK=1: вхід посеред критичної секції (Wokwi), задача сама опитає за ≤ 10 мс */
   BaseType_t woken = pdFALSE;
   xTaskNotifyFromISR(hBtn, NB_BTN, eSetBits, &woken);
   portYIELD_FROM_ISR(woken);
@@ -183,7 +184,7 @@ void plat_btn_isr_hook(void)
 
 void plat_rx_isr_hook(void)
 {
-  if (!os_running() || !hCmd) return;
+  if (!os_running() || !hCmd || primask()) return;   /* PRIMASK=1: вхід посеред критичної секції (Wokwi), задача сама опитає за ≤ 10 мс */
   BaseType_t woken = pdFALSE;
   vTaskNotifyGiveFromISR(hCmd, &woken);
   portYIELD_FROM_ISR(woken);
@@ -725,10 +726,10 @@ static void handle(cli_result_t r)
   switch (r.cmd) {
   case CMD_NONE: break;
   case CMD_HELP:
-    say("cmds: st | mode [manual|mirror|record|play] | tel on|off | telp <ms> | rate <hz> | stats [reset] | ping\r\n"
-        "      dump [sm] | erase <n> [sm] | rec check | fault on|off | stim on|off | btn mode|test\r\n"
+    say("cmds: st|mode [manual|mirror|record|play]|tel on|off|telp <ms>|rate <hz>|stats [reset]|ping\r\n"
+        "  dump [sm]|erase <n> [sm]|rec check|fault on|off|stim on|off|btn mode|test\r\n"
         "      uart irq|poll | evlog on|off | i2c hw|sw | reset\r\n"
-        "  LR4: tasks [reset] | trace on|off | ctxsw | inv mutex|sem | starve on|off | evflood <n>\r\n");
+        "  LR4: tasks [reset]|trace on|off|ctxsw|inv mutex|sem|starve on|off|evflood <n>\r\n");
     break;
   case CMD_SELFTEST: if (!long_start(L_SELFTEST, 0)) return; break;   /* у cmd стек замалий (FATAL, проблема 9) */
   case CMD_MODE: request_mode(r.arg ? (uint8_t)(r.arg - 1) : 0xFFu); break;
@@ -783,7 +784,7 @@ static void cmd_task(void *arg)
   cli_line_t line = { {0}, 0 };
   for (;;) {
     if (g_rx_poll) taskYIELD();                      /* «uart poll» (E3): опитування RDR без блокування, як цикл ЛР3 */
-    else ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+    else ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(10));   /* тайм-аут: страховка від втраченого сповіщення */
     int c;
     while ((c = plat_getc()) >= 0) {
       if (!cli_feed(&line, c)) continue;
