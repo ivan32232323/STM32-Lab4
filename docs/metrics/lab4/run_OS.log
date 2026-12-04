@@ -1,0 +1,189 @@
+# host_ms=4 scenario=OS started=2026-12-03T21:13:34 port=4000
+TEL;39;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+# host_ms=561 cmd: stats
+STAT name=ctrl n=1961 min_us=193.4 avg_us=2262.7 max_us=2824.3
+STAT name=imu_read n=1654 min_us=2055.8 avg_us=2057.6 max_us=2057.7
+STAT name=fusion n=1654 min_us=314.5 avg_us=358.2 max_us=358.5
+STAT name=adc n=1963 min_us=51.4 avg_us=51.6 max_us=51.7
+STAT name=cli n=4 min_us=784.4 avg_us=1725.1 max_us=4275.4
+STAT name=tel n=39 min_us=9101.8 avg_us=9383.5 max_us=9467.3
+STAT name=evlog n=34 min_us=3668.5 avg_us=4746.3 max_us=7757.2
+STAT name=cmd_latency n=5 min_us=263.0 avg_us=288.0 max_us=317.0
+STAT name=rec_erase n=1 min_us=92021.9 avg_us=92021.9 max_us=92021.9
+STAT name=rec_flush n=25 min_us=8034.6 avg_us=8145.5 max_us=8151.1
+STAT name=perf_cost n=64 min_us=37.3 avg_us=37.7 max_us=37.8
+JIT name=ctrl n=1966 period_us=20000 min_us=-17.8 max_us=17.9 missed=0 over_tol=0 p99_le_us=50
+HIST name=ctrl le50=1967 le100=0 le250=0 le500=0 le1000=0 le2000=0 le5000=0 le10000=0 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=15.1 max_pct=34.0
+CNT btn=0 btn_bounce=0 i2c_err=0 imu_bad=0 flash_err=0 rx=55 ore=0 ring_ovf=0 ring_max=13 ev=34 ev_drop=0 tick_fix=0 os_heal=0
+STACK used=936 reserved=1536
+HEAP arena=0 used=0 free=0
+OSHEAP free=176 min_ever_free=176 total=7168
+CFG fw=lab3-10-g08b691f mode=RECORD rate_hz=50 telp=1000 btn=mode evlog=1 rtos=FreeRTOS-V11.1.0 tick_hz=1000
+TEL;40;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=32.1
+# host_ms=2073 cmd: evlog on
+OK
+TEL;41;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+# host_ms=2397 cmd: stim off
+OK
+EVT t_us=41429197 name=stim arg=0
+# host_ms=2708 cmd: fault off
+OK
+EVT t_us=41735374 name=fault_sda arg=0
+# host_ms=3016 cmd: uart irq
+OK
+EVT t_us=42051354 name=uart_rx_mode arg=1
+# host_ms=3324 cmd: btn test
+OK
+TEL;42;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=17.0
+# host_ms=3635 cmd: rate 50
+OK
+EVT t_us=42665686 name=rate arg=50
+# host_ms=3944 cmd: tel on
+OK
+# host_ms=4254 cmd: telp 1000
+OK
+TEL;43;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.9
+# host_ms=4567 cmd: mode mirror
+OK
+MODE;MIRROR
+EVT t_us=43602202 name=mode arg=1
+TEL;44;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.8
+TEL;45;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+# host_ms=6875 cmd: stats reset
+# host_ms=7186 cmd: tasks reset
+# host_ms=7300 cmd: ctxsw
+TEL;46;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.9
+TEL;47;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=19.8
+OK
+TEL;48;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.2
+# host_ms=9829 cmd: ctxsw
+TEL;49;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=19.0
+OK
+TEL;50;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.1
+# host_ms=12337 cmd: stim on
+TEL;51;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+OK
+EVT t_us=51385387 name=stim arg=1
+# host_ms=12646 cmd: trace on
+# host_ms=12677 cmd: erase 4
+OK
+OK
+EVT t_us=51708436 name=erase_start arg=4
+EVT t_us=51897318 name=erase_done arg=183
+# host_ms=12991 cmd: trace off
+TRACE n=32
+TR;0;IDLE
+TR;7115;ctrl
+TR;9999;IDLE
+TR;27115;ctrl
+TR;29990;IDLE
+TR;32207;cmd
+TR;33380;long
+TR;33622;log
+TR;38605;long
+TR;39054;IDLE
+TR;39209;long
+TR;39428;IDLE
+TR;40122;long
+TR;40342;IDLE
+TR;41122;long
+TR;41342;IDLE
+TR;42122;long
+TR;42342;IDLE
+TR;43122;long
+TR;43342;IDLE
+TR;44122;long
+TR;44342;IDLE
+TR;45122;long
+TR;45342;IDLE
+TR;46122;long
+TR;46343;IDLE
+TR;47130;ctrl
+TR;50005;long
+TR;50242;IDLE
+TR;51122;long
+TR;51342;IDLE
+TR;52122;long
+OK
+TEL;52;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=25.9
+TEL;53;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+TEL;54;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+# host_ms=15507 wait 5000 ms
+TEL;55;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+TEL;56;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+TEL;57;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+TEL;58;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+TEL;59;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+# host_ms=20514 cmd: stim off
+OK
+EVT t_us=59541712 name=stim arg=0
+# host_ms=20827 cmd: st
+OK
+ST;BEGIN;lab3;INFO;sysclk=48000000;fmt=v1
+ST;I2C1;bus;INFO;soft-i2c;BOARD_I2C_HAL=0
+ST;MPU6050;who_am_i;PASS;0x68;0x68
+ST;MPU6050;init;PASS;ok;ok
+ST;MPU6050;burst14;PASS;ok;ok
+ST;MPU6050;accel_mg;INFO;-500,0,865;
+ST;MPU6050;accel_norm_mg;PASS;999;1000+-5%
+ST;MPU6050;temp_c;PASS;24.00;15..35
+ST;MPU6050;gyro_mdps;PASS;0,0,0;|w|<5dps
+ST;W25Q64;jedec_id;PASS;0xEF4017;0xEF4017
+ST;W25Q64;sector_erase;PASS;ok;ok
+ST;W25Q64;blank_check;PASS;all_FF;all_FF
+ST;W25Q64;page_program;PASS;ok;ok
+ST;W25Q64;readback;PASS;0/16_diff;0_diff
+ST;POT;adc_two_reads;PASS;2050,2050;|d|<=8LSB
+ST;SERVO_PAN;ccr_1000;PASS;1000;1000us
+ST;SERVO_PAN;ccr_2000;PASS;2000;2000us
+ST;BTN;idle_level;PASS;released;released
+ST;SUMMARY;all;PASS;pass=15 fail=0 warn=0;
+TEL;60;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=22.1
+TEL;61;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+# host_ms=23344 cmd: stats
+TEL;62;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+STAT name=ctrl n=810 min_us=1658.3 avg_us=2671.1 max_us=3803.7
+STAT name=imu_read n=810 min_us=1059.9 avg_us=2078.2 max_us=2236.6
+STAT name=fusion n=811 min_us=358.0 avg_us=359.1 max_us=471.7
+STAT name=adc n=811 min_us=46.4 avg_us=51.9 max_us=53.9
+STAT name=cli n=10 min_us=509.6 avg_us=215544.2 max_us=1037514.6
+STAT name=tel n=17 min_us=9426.3 avg_us=11734.3 max_us=46975.3
+STAT name=evlog n=4 min_us=3996.4 avg_us=5103.6 max_us=7726.9
+STAT name=cmd_latency n=10 min_us=219.5 avg_us=568.6 max_us=2804.6
+STAT name=erase_sector n=4 min_us=45504.2 avg_us=45841.9 max_us=46099.6
+STAT name=os_tick n=2000 min_us=47.8 avg_us=51.5 max_us=89.5
+STAT name=ctxsw n=200 min_us=134.0 avg_us=151.1 max_us=3086.5
+JIT name=ctrl n=814 period_us=20000 min_us=-1090.5 max_us=269794.9 missed=13 over_tol=6 p99_le_us=100
+HIST name=ctrl le50=806 le100=3 le250=0 le500=0 le1000=0 le2000=4 le5000=1 le10000=0 le20000=0 le50000=0 le100000=0 inf=1
+LOAD pct=15.1 max_pct=25.9
+CNT btn=0 btn_bounce=0 i2c_err=0 imu_bad=0 flash_err=0 rx=247 ore=0 ring_ovf=0 ring_max=13 ev=43 ev_drop=0 tick_fix=3819 os_heal=0
+STACK used=936 reserved=1536
+HEAP arena=0 used=0 free=0
+OSHEAP free=176 min_ever_free=176 total=7168
+CFG fw=lab3-10-g08b691f mode=MIRROR rate_hz=50 telp=1000 btn=test evlog=1 rtos=FreeRTOS-V11.1.0 tick_hz=1000
+TEL;63;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=32.2
+# host_ms=24859 cmd: tasks
+TASK name=cmd prio=3 state=X run_us=269076 pct=1.5
+STACK task=cmd free_min_words=44 size_words=320
+TASK name=IDLE prio=0 state=R run_us=14558313 pct=82.3
+STACK task=IDLE free_min_words=43 size_words=64
+TASK name=ctrl prio=4 state=B run_us=2481649 pct=14.0
+STACK task=ctrl free_min_words=59 size_words=128
+TASK name=log prio=2 state=B run_us=198150 pct=1.1
+STACK task=log free_min_words=52 size_words=232
+TASK name=hog prio=2 state=B run_us=0 pct=0.0
+STACK task=hog free_min_words=21 size_words=48
+TASK name=store prio=3 state=B run_us=0 pct=0.0
+STACK task=store free_min_words=53 size_words=112
+TASK name=btn prio=5 state=B run_us=32993 pct=0.1
+STACK task=btn free_min_words=62 size_words=96
+TASK name=long prio=1 state=B run_us=132447 pct=0.7
+STACK task=long free_min_words=18 size_words=256
+TASKS n=8 window_ms=17672
+TEL;64;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=24.7
+# host_ms=26365 cmd: rec check
+TEL;65;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+OK
+REC pages=25 samples=1500 end=erased_end seconds_x10=300
+# host_ms=26877 done lines=163

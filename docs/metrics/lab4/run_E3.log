@@ -1,0 +1,5626 @@
+# host_ms=6 scenario=E3 started=2026-12-03T21:09:02 port=4000
+TEL;361;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+# host_ms=610 cmd: stats
+STAT name=ctrl n=1933 min_us=2635.5 avg_us=2636.7 max_us=2771.7
+STAT name=imu_read n=1933 min_us=2057.5 avg_us=2058.0 max_us=2192.7
+STAT name=fusion n=1934 min_us=358.0 avg_us=358.3 max_us=365.9
+STAT name=adc n=1934 min_us=51.5 avg_us=51.7 max_us=56.4
+STAT name=cli n=16 min_us=703.9 avg_us=19743.4 max_us=189261.3
+STAT name=tel n=39 min_us=9550.1 avg_us=9902.6 max_us=11119.8
+STAT name=evlog n=22 min_us=4130.5 avg_us=5735.3 max_us=7843.5
+STAT name=cmd_latency n=16 min_us=252.5 avg_us=651.3 max_us=3023.3
+STAT name=dump n=5 min_us=4048425.4 avg_us=4049989.9 max_us=4052039.4
+STAT name=erase_sector n=80 min_us=45402.9 avg_us=46539.7 max_us=48676.1
+JIT name=ctrl n=1937 period_us=20000 min_us=-18.3 max_us=15.0 missed=0 over_tol=0 p99_le_us=50
+HIST name=ctrl le50=1938 le100=0 le250=0 le500=0 le1000=0 le2000=0 le5000=0 le10000=0 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=15.1 max_pct=100.0
+CNT btn=115 btn_bounce=344 i2c_err=0 imu_bad=0 flash_err=0 rx=99347 ore=0 ring_ovf=49820 ring_max=127 ev=282 ev_drop=0 tick_fix=1259 os_heal=4
+STACK used=936 reserved=1536
+HEAP arena=0 used=0 free=0
+OSHEAP free=176 min_ever_free=176 total=7168
+CFG fw=lab3-10-g08b691f mode=MIRROR rate_hz=50 telp=1000 btn=test evlog=1 rtos=FreeRTOS-V11.1.0 tick_hz=1000
+TEL;362;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=31.6
+# host_ms=2145 cmd: evlog on
+OK
+# host_ms=2477 cmd: stim off
+OK
+EVT t_us=363697198 name=stim arg=0
+TEL;363;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.8
+# host_ms=2785 cmd: fault off
+OK
+EVT t_us=364003476 name=fault_sda arg=0
+# host_ms=3097 cmd: uart irq
+OK
+EVT t_us=364324750 name=uart_rx_mode arg=1
+# host_ms=3408 cmd: btn test
+OK
+TEL;364;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.5
+# host_ms=3719 cmd: rate 50
+OK
+EVT t_us=364935944 name=rate arg=50
+# host_ms=4029 cmd: tel on
+OK
+# host_ms=4338 cmd: telp 1000
+OK
+TEL;365;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.9
+# host_ms=4645 cmd: mode mirror
+OK
+MODE;MIRROR
+EVT t_us=365880201 name=mode arg=1
+TEL;366;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.8
+TEL;367;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+# host_ms=6966 cmd: stats reset
+# host_ms=7274 cmd: tasks reset
+# host_ms=7384 cmd: mode record
+OK
+MODE;RECORD
+EVT t_us=368620247 name=mode arg=2
+EVT t_us=368715298 name=rec_start arg=92063
+TEL;368;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=18.6
+# host_ms=7699 wait 31000 ms
+TEL;369;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.2
+EVT t_us=369951227 name=rec_page arg=0
+TEL;370;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.5
+EVT t_us=371191228 name=rec_page arg=1
+TEL;371;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.4
+EVT t_us=372431228 name=rec_page arg=2
+TEL;372;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.4
+EVT t_us=373671227 name=rec_page arg=3
+TEL;373;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.4
+TEL;374;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.2
+EVT t_us=374911228 name=rec_page arg=4
+TEL;375;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.4
+EVT t_us=376151227 name=rec_page arg=5
+TEL;376;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.4
+EVT t_us=377391227 name=rec_page arg=6
+TEL;377;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.4
+EVT t_us=378631227 name=rec_page arg=7
+TEL;378;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.4
+TEL;379;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.2
+EVT t_us=379871228 name=rec_page arg=8
+TEL;380;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.4
+EVT t_us=381111227 name=rec_page arg=9
+TEL;381;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.5
+EVT t_us=382351227 name=rec_page arg=10
+TEL;382;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.5
+EVT t_us=383591227 name=rec_page arg=11
+TEL;383;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.5
+TEL;384;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.2
+EVT t_us=384831228 name=rec_page arg=12
+TEL;385;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.5
+EVT t_us=386071227 name=rec_page arg=13
+TEL;386;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.5
+EVT t_us=387311228 name=rec_page arg=14
+TEL;387;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.5
+EVT t_us=388551228 name=rec_page arg=15
+TEL;388;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.5
+TEL;389;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.2
+EVT t_us=389791228 name=rec_page arg=16
+TEL;390;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.5
+EVT t_us=391031228 name=rec_page arg=17
+TEL;391;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.5
+EVT t_us=392271228 name=rec_page arg=18
+TEL;392;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.5
+EVT t_us=393511228 name=rec_page arg=19
+TEL;393;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.5
+TEL;394;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.2
+EVT t_us=394751228 name=rec_page arg=20
+TEL;395;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.5
+EVT t_us=395991228 name=rec_page arg=21
+TEL;396;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.5
+EVT t_us=397231228 name=rec_page arg=22
+TEL;397;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.5
+EVT t_us=398471228 name=rec_page arg=23
+EVT t_us=398702809 name=rec_done arg=1500
+EVT t_us=398711228 name=rec_page arg=24
+TEL;398;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=18.3
+TEL;399;mode=RECORD;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+# host_ms=38702 cmd: mode mirror
+OK
+MODE;MIRROR
+EVT t_us=399820202 name=mode arg=1
+# host_ms=39012 cmd: stats reset
+# host_ms=39323 cmd: dump
+OK
+EVT t_us=400427944 name=dump_start arg=0
+# host_ms=39388 flood 'ping' for 3000 ms
+D;0;1500;1667
+D;1;1500;1667
+D;2;1500;1667
+D;3;1500;1667
+D;4;1500;1667
+D;5;1500;1667
+D;6;1500;1667
+D;7;1500;1667
+D;8;1500;1667
+D;9;1500;1667
+D;10;1500;1667
+D;11;1500;1667
+D;12;1500;1667
+D;13;1500;1667
+D;14;1500;1667
+D;15;1500;1667
+D;16;1500;1667
+D;17;1500;1667
+D;18;1500;1667
+D;19;1500;1667
+D;20;1500;1667
+D;21;1500;1667
+D;22;1500;1667
+D;23;1500;1667
+D;24;1500;1667
+D;25;1500;1667
+D;26;1500;1667
+D;27;1500;1667
+D;28;1500;1667
+D;29;1500;1667
+D;30;1500;1667
+D;31;1500;1667
+D;32;1500;1667
+D;33;1500;1667
+D;34;1500;1667
+PONG t_us=400523295
+D;35;1500;1667
+D;36;1500;1667
+D;37;1500;1667
+D;38;1500;1667
+D;39;1500;1667
+PONG t_us=400537808
+PONG t_us=400544358
+PONG t_us=400547074
+PONG t_us=400549994
+PONG t_us=400553285
+PONG t_us=400556028
+PONG t_us=400558712
+PONG t_us=400564357
+PONG t_us=400567462
+PONG t_us=400570429
+PONG t_us=400573135
+PONG t_us=400575819
+PONG t_us=400578823
+PONG t_us=400584435
+PONG t_us=400587143
+PONG t_us=400590268
+PONG t_us=400592999
+PONG t_us=400596175
+PONG t_us=400598872
+PONG t_us=400604451
+PONG t_us=400607157
+PONG t_us=400609866
+PONG t_us=400612574
+PONG t_us=400615435
+PONG t_us=400618511
+PONG t_us=400624682
+PONG t_us=400627436
+PONG t_us=400630144
+PONG t_us=400632828
+PONG t_us=400635525
+PONG t_us=400638251
+PONG t_us=400643962
+PONG t_us=400646893
+PONG t_us=400649613
+PONG t_us=400652302
+PONG t_us=400655254
+PONG t_us=400658099
+PONG t_us=400663695
+PONG t_us=400666392
+PONG t_us=400669083
+PONG t_us=400673018
+PONG t_us=400674870
+PONG t_us=400677593
+PONG t_us=400683239
+PONG t_us=400685909
+PONG t_us=400688853
+ERR;unknown command, try 'help'
+PONG t_us=400695843
+PONG t_us=400698549
+PONG t_us=400704292
+PONG t_us=400707576
+PONG t_us=400710339
+PONG t_us=400713045
+PONG t_us=400715727
+PONG t_us=400718419
+PONG t_us=400724771
+PONG t_us=400727498
+PONG t_us=400730221
+PONG t_us=400732896
+PONG t_us=400735601
+PONG t_us=400738300
+PONG t_us=400744142
+PONG t_us=400747343
+PONG t_us=400750051
+PONG t_us=400752737
+PONG t_us=400755429
+PONG t_us=400758120
+PONG t_us=400763672
+PONG t_us=400766658
+PONG t_us=400769882
+PONG t_us=400772638
+PONG t_us=400775451
+PONG t_us=400778104
+PONG t_us=400783672
+PONG t_us=400786365
+PONG t_us=400789060
+ERR;unknown command, try 'help'
+PONG t_us=400795772
+PONG t_us=400798476
+PONG t_us=400804076
+PONG t_us=400806773
+PONG t_us=400809462
+PONG t_us=400812154
+PONG t_us=400814824
+PONG t_us=400818982
+PONG t_us=400824207
+PONG t_us=400826893
+PONG t_us=400829615
+PONG t_us=400832326
+PONG t_us=400834999
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=400848641
+PONG t_us=400851344
+PONG t_us=400854038
+PONG t_us=400856709
+PONG t_us=400859417
+PONG t_us=400864983
+PONG t_us=400868331
+PONG t_us=400871409
+PONG t_us=400874115
+PONG t_us=400876800
+PONG t_us=400879510
+PONG t_us=400885130
+PONG t_us=400888025
+PONG t_us=400891331
+ERR;unknown command, try 'help'
+PONG t_us=400897837
+PONG t_us=400903412
+PONG t_us=400906345
+PONG t_us=400909341
+ERR;unknown command, try 'help'
+PONG t_us=400915779
+PONG t_us=400918500
+PONG t_us=400924060
+PONG t_us=400926731
+PONG t_us=400929422
+PONG t_us=400932315
+PONG t_us=400935432
+ERR;unknown command, try 'help'
+PONG t_us=400945094
+PONG t_us=400948102
+PONG t_us=400950804
+PONG t_us=400953521
+PONG t_us=400956248
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=400970139
+PONG t_us=400972871
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=400985861
+PONG t_us=400988876
+PONG t_us=400991639
+PONG t_us=400995523
+PONG t_us=400997403
+PONG t_us=401003041
+PONG t_us=401005777
+PONG t_us=401008496
+PONG t_us=401011218
+PONG t_us=401013889
+PONG t_us=401016576
+PONG t_us=401019283
+PONG t_us=401025685
+PONG t_us=401028708
+PONG t_us=401031431
+PONG t_us=401034262
+PONG t_us=401036966
+ERR;unknown command, try 'help'
+PONG t_us=401046476
+PONG t_us=401049200
+PONG t_us=401051896
+PONG t_us=401054812
+PONG t_us=401057984
+PONG t_us=401063595
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=401073894
+PONG t_us=401076785
+PONG t_us=401079870
+PONG t_us=401085683
+PONG t_us=401089612
+PONG t_us=401091353
+PONG t_us=401094072
+PONG t_us=401096756
+ERR;unknown command, try 'help'
+PONG t_us=401106740
+ERR;unknown command, try 'help'
+PONG t_us=401113189
+PONG t_us=401116096
+ERR;unknown command, try 'help'
+PONG t_us=401125694
+PONG t_us=401128406
+PONG t_us=401131111
+PONG t_us=401134090
+PONG t_us=401136926
+PONG t_us=401139633
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=401152824
+PONG t_us=401155527
+PONG t_us=401158252
+PONG t_us=401164525
+PONG t_us=401167262
+PONG t_us=401169956
+PONG t_us=401173888
+PONG t_us=401175749
+PONG t_us=401178456
+ERR;unknown command, try 'help'
+PONG t_us=401187711
+PONG t_us=401190415
+PONG t_us=401194139
+ERR;unknown command, try 'help'
+PONG t_us=401202978
+PONG t_us=401205704
+PONG t_us=401208414
+ERR;unknown command, try 'help'
+PONG t_us=401214823
+PONG t_us=401217516
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=401232029
+PONG t_us=401234711
+PONG t_us=401237429
+ERR;unknown command, try 'help'
+PONG t_us=401246718
+PONG t_us=401249414
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=401266872
+PONG t_us=401269592
+PONG t_us=401272306
+PONG t_us=401274985
+PONG t_us=401277695
+PONG t_us=401283314
+PONG t_us=401285988
+PONG t_us=401288952
+PONG t_us=401292279
+PONG t_us=401295090
+PONG t_us=401297780
+PONG t_us=401303410
+PONG t_us=401306108
+PONG t_us=401308787
+PONG t_us=401311485
+PONG t_us=401314194
+PONG t_us=401317216
+PONG t_us=401323455
+PONG t_us=401326332
+PONG t_us=401329038
+ERR;unknown command, try 'help'
+PONG t_us=401335445
+PONG t_us=401338155
+PONG t_us=401343677
+PONG t_us=401346389
+PONG t_us=401349289
+PONG t_us=401352748
+PONG t_us=401355476
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=401368487
+PONG t_us=401371197
+PONG t_us=401373883
+PONG t_us=401376578
+PONG t_us=401379286
+PONG t_us=401385909
+PONG t_us=401389049
+PONG t_us=401391796
+ERR;unknown command, try 'help'
+PONG t_us=401398186
+PONG t_us=401403778
+PONG t_us=401406485
+PONG t_us=401409199
+PONG t_us=401411879
+PONG t_us=401414577
+PONG t_us=401417547
+PONG t_us=401423774
+PONG t_us=401426615
+PONG t_us=401429335
+PONG t_us=401432038
+PONG t_us=401434708
+PONG t_us=401437414
+PONG t_us=401443048
+PONG t_us=401446378
+PONG t_us=401449347
+PONG t_us=401452345
+PONG t_us=401455095
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=401468063
+PONG t_us=401470733
+PONG t_us=401474149
+PONG t_us=401476932
+PONG t_us=401479805
+PONG t_us=401485438
+PONG t_us=401488145
+PONG t_us=401490815
+ERR;unknown command, try 'help'
+PONG t_us=401497153
+PONG t_us=401503836
+PONG t_us=401506658
+PONG t_us=401509576
+PONG t_us=401512432
+PONG t_us=401515136
+PONG t_us=401517818
+ERR;unknown command, try 'help'
+PONG t_us=401527260
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=401537778
+PONG t_us=401543409
+PONG t_us=401546101
+PONG t_us=401548786
+PONG t_us=401551486
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=401569030
+PONG t_us=401571713
+PONG t_us=401574419
+PONG t_us=401577322
+PONG t_us=401583509
+PONG t_us=401586283
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=401606982
+PONG t_us=401609705
+PONG t_us=401612397
+PONG t_us=401615091
+PONG t_us=401617763
+PONG t_us=401624357
+PONG t_us=401627383
+PONG t_us=401630127
+PONG t_us=401632811
+PONG t_us=401635525
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=401649337
+PONG t_us=401652040
+PONG t_us=401654712
+PONG t_us=401657419
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=401671568
+PONG t_us=401674288
+ERR;unknown command, try 'help'
+PONG t_us=401684415
+PONG t_us=401687247
+PONG t_us=401690091
+PONG t_us=401692777
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=401705718
+PONG t_us=401708414
+PONG t_us=401711108
+PONG t_us=401713790
+PONG t_us=401716554
+PONG t_us=401719273
+PONG t_us=401724788
+PONG t_us=401727488
+PONG t_us=401730198
+PONG t_us=401732883
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=401745817
+PONG t_us=401748505
+PONG t_us=401751365
+PONG t_us=401754060
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=401766969
+PONG t_us=401769674
+TEL;401;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=71.6
+PONG t_us=401783566
+PONG t_us=401789426
+PONG t_us=401792134
+PONG t_us=401794813
+PONG t_us=401797512
+PONG t_us=401803140
+PONG t_us=401805810
+PONG t_us=401808508
+PONG t_us=401811217
+PONG t_us=401813884
+PONG t_us=401816891
+PONG t_us=401824774
+PONG t_us=401827629
+PONG t_us=401830334
+PONG t_us=401833041
+PONG t_us=401835710
+PONG t_us=401838417
+PONG t_us=401843961
+PONG t_us=401846667
+PONG t_us=401849569
+PONG t_us=401852982
+PONG t_us=401855792
+PONG t_us=401858654
+PONG t_us=401864261
+PONG t_us=401866964
+PONG t_us=401869677
+PONG t_us=401872367
+PONG t_us=401875059
+PONG t_us=401877730
+PONG t_us=401884217
+PONG t_us=401888452
+PONG t_us=401890343
+PONG t_us=401893216
+ERR;unknown command, try 'help'
+PONG t_us=401899616
+PONG t_us=401905249
+PONG t_us=401907920
+PONG t_us=401910613
+PONG t_us=401913321
+PONG t_us=401916275
+PONG t_us=401919476
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=401932771
+PONG t_us=401935461
+PONG t_us=401938156
+PONG t_us=401943677
+PONG t_us=401946368
+PONG t_us=401949265
+PONG t_us=401952551
+PONG t_us=401955596
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=401972328
+PONG t_us=401974999
+PONG t_us=401977697
+PONG t_us=401984308
+PONG t_us=401987339
+PONG t_us=401991154
+PONG t_us=401993088
+ERR;unknown command, try 'help'
+PONG t_us=401999447
+ERR;unknown command, try 'help'
+PONG t_us=402008628
+PONG t_us=402011322
+PONG t_us=402013996
+PONG t_us=402017043
+PONG t_us=402023286
+PONG t_us=402026265
+PONG t_us=402029018
+PONG t_us=402031709
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402044704
+PONG t_us=402047414
+PONG t_us=402050457
+PONG t_us=402053661
+PONG t_us=402056618
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402073379
+PONG t_us=402076083
+PONG t_us=402078762
+PONG t_us=402085422
+PONG t_us=402088272
+PONG t_us=402091248
+PONG t_us=402093988
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402107132
+PONG t_us=402109800
+PONG t_us=402112508
+PONG t_us=402115401
+PONG t_us=402119711
+PONG t_us=402124840
+PONG t_us=402127621
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402137646
+ERR;unknown command, try 'help'
+PONG t_us=402146859
+PONG t_us=402149915
+PONG t_us=402153053
+PONG t_us=402155831
+PONG t_us=402158860
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402172107
+PONG t_us=402174789
+PONG t_us=402177484
+PONG t_us=402184088
+PONG t_us=402187239
+PONG t_us=402190115
+PONG t_us=402192898
+PONG t_us=402195614
+ERR;unknown command, try 'help'
+PONG t_us=402204883
+PONG t_us=402207578
+PONG t_us=402210287
+PONG t_us=402212975
+PONG t_us=402215881
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402233791
+PONG t_us=402236486
+PONG t_us=402239196
+PONG t_us=402246333
+PONG t_us=402248466
+PONG t_us=402251434
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402268106
+PONG t_us=402270973
+PONG t_us=402274229
+PONG t_us=402277199
+PONG t_us=402282929
+PONG t_us=402285636
+PONG t_us=402288343
+PONG t_us=402291037
+PONG t_us=402293709
+ERR;unknown command, try 'help'
+PONG t_us=402302992
+PONG t_us=402306029
+PONG t_us=402309205
+PONG t_us=402312188
+PONG t_us=402314923
+PONG t_us=402317630
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402330575
+PONG t_us=402333727
+PONG t_us=402336830
+PONG t_us=402339648
+PONG t_us=402345476
+PONG t_us=402348201
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402358636
+ERR;unknown command, try 'help'
+PONG t_us=402368123
+PONG t_us=402370807
+PONG t_us=402373514
+PONG t_us=402376398
+PONG t_us=402379609
+PONG t_us=402385301
+ERR;unknown command, try 'help'
+PONG t_us=402391829
+PONG t_us=402394474
+PONG t_us=402397183
+PONG t_us=402403752
+PONG t_us=402406459
+PONG t_us=402409168
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402419300
+PONG t_us=402426109
+PONG t_us=402428931
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402438987
+PONG t_us=402445082
+PONG t_us=402447862
+PONG t_us=402450720
+ERR;unknown command, try 'help'
+PONG t_us=402457270
+PONG t_us=402459951
+PONG t_us=402465579
+PONG t_us=402468286
+PONG t_us=402471236
+PONG t_us=402474532
+PONG t_us=402477653
+PONG t_us=402483320
+PONG t_us=402486022
+PONG t_us=402488710
+PONG t_us=402491418
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402505136
+PONG t_us=402507990
+PONG t_us=402510711
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402527606
+PONG t_us=402530740
+PONG t_us=402533554
+PONG t_us=402536416
+PONG t_us=402539120
+PONG t_us=402544709
+PONG t_us=402547420
+PONG t_us=402550500
+ERR;unknown command, try 'help'
+PONG t_us=402557355
+ERR;unknown command, try 'help'
+PONG t_us=402566653
+PONG t_us=402569356
+PONG t_us=402572066
+PONG t_us=402574735
+PONG t_us=402577800
+PONG t_us=402583994
+PONG t_us=402586774
+PONG t_us=402589495
+PONG t_us=402592217
+PONG t_us=402594885
+PONG t_us=402597577
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402611597
+PONG t_us=402614429
+PONG t_us=402617136
+PONG t_us=402619819
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402636460
+PONG t_us=402639501
+PONG t_us=402645955
+PONG t_us=402648711
+PONG t_us=402651428
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402664432
+PONG t_us=402667125
+PONG t_us=402669798
+PONG t_us=402672921
+PONG t_us=402676242
+ERR;unknown command, try 'help'
+PONG t_us=402685843
+ERR;unknown command, try 'help'
+PONG t_us=402692254
+PONG t_us=402694877
+PONG t_us=402697576
+PONG t_us=402703237
+PONG t_us=402706351
+PONG t_us=402709486
+PONG t_us=402712277
+PONG t_us=402714984
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402727946
+PONG t_us=402730640
+PONG t_us=402733331
+PONG t_us=402736023
+PONG t_us=402738925
+PONG t_us=402745650
+PONG t_us=402748354
+PONG t_us=402751072
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402771709
+PONG t_us=402774734
+PONG t_us=402777473
+PONG t_us=402783122
+PONG t_us=402785809
+PONG t_us=402788508
+ERR;unknown command, try 'help'
+PONG t_us=402795363
+PONG t_us=402798467
+PONG t_us=402804230
+PONG t_us=402806917
+PONG t_us=402809625
+PONG t_us=402812322
+PONG t_us=402814999
+PONG t_us=402817696
+ERR;unknown command, try 'help'
+PONG t_us=402828509
+PONG t_us=402831373
+PONG t_us=402834095
+PONG t_us=402836797
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402854414
+PONG t_us=402857257
+PONG t_us=402863027
+PONG t_us=402865714
+PONG t_us=402868429
+PONG t_us=402871321
+PONG t_us=402874446
+PONG t_us=402877303
+PONG t_us=402883073
+PONG t_us=402885756
+PONG t_us=402888464
+PONG t_us=402891177
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402908464
+PONG t_us=402911189
+PONG t_us=402913878
+PONG t_us=402916886
+PONG t_us=402919956
+PONG t_us=402925735
+PONG t_us=402928444
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402938987
+PONG t_us=402944626
+PONG t_us=402947338
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=402958083
+PONG t_us=402963676
+PONG t_us=402966599
+PONG t_us=402969587
+PONG t_us=402972352
+ERR;unknown command, try 'help'
+PONG t_us=402978746
+PONG t_us=402985097
+PONG t_us=402987809
+PONG t_us=402990523
+PONG t_us=402993258
+ERR;unknown command, try 'help'
+PONG t_us=402999939
+PONG t_us=403005986
+PONG t_us=403008708
+PONG t_us=403011659
+ERR;unknown command, try 'help'
+PONG t_us=403018190
+PONG t_us=403023790
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=403037948
+PONG t_us=403043955
+ERR;unknown command, try 'help'
+PONG t_us=403050632
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=403063586
+PONG t_us=403066522
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=403076987
+PONG t_us=403079700
+PONG t_us=403085321
+PONG t_us=403087995
+ERR;unknown command, try 'help'
+PONG t_us=403094665
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=403108409
+ERR;unknown command, try 'help'
+PONG t_us=403114813
+PONG t_us=403117507
+PONG t_us=403123148
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=403134087
+PONG t_us=403136817
+PONG t_us=403139522
+PONG t_us=403145167
+PONG t_us=403147805
+PONG t_us=403150507
+PONG t_us=403153217
+PONG t_us=403155887
+# host_ms=42430 flood sent=1640
+# host_ms=42432 cmd: dump
+# host_ms=42493 flood 'ping' for 3000 ms
+PONG t_us=403158598
+PONG t_us=403165595
+PONG t_us=403168314
+PONG t_us=403171023
+ERR;unknown command, try 'help'
+PONG t_us=403177388
+PONG t_us=403182999
+PONG t_us=403185696
+PONG t_us=403188391
+PONG t_us=403191088
+PONG t_us=403194098
+PONG t_us=403197553
+PONG t_us=403203425
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=403213537
+PONG t_us=403216245
+PONG t_us=403218912
+PONG t_us=403225771
+PONG t_us=403228767
+PONG t_us=403231531
+PONG t_us=403234261
+ERR;unknown command, try 'help'
+PONG t_us=403243488
+PONG t_us=403246198
+PONG t_us=403249152
+PONG t_us=403252469
+PONG t_us=403255316
+PONG t_us=403258164
+PONG t_us=403263686
+PONG t_us=403266404
+PONG t_us=403269099
+PONG t_us=403271784
+ERR;unknown command, try 'help'
+PONG t_us=403278198
+PONG t_us=403284909
+PONG t_us=403288039
+PONG t_us=403290780
+PONG t_us=403293498
+PONG t_us=403296219
+ERR;unknown command, try 'help'
+PONG t_us=403305438
+PONG t_us=403308131
+PONG t_us=403310800
+PONG t_us=403313508
+PONG t_us=403316535
+PONG t_us=403319876
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=403336763
+PONG t_us=403339456
+PONG t_us=403346536
+PONG t_us=403348564
+PONG t_us=403352381
+PONG t_us=403354261
+PONG t_us=403356964
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=403370028
+PONG t_us=403373170
+PONG t_us=403376142
+PONG t_us=403378934
+PONG t_us=403384523
+PONG t_us=403387258
+PONG t_us=403389950
+PONG t_us=403392644
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=403406751
+PONG t_us=403409529
+PONG t_us=403412261
+PONG t_us=403414966
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=403432675
+PONG t_us=403435435
+PONG t_us=403438145
+PONG t_us=403443686
+PONG t_us=403446395
+PONG t_us=403449328
+ERR;unknown command, try 'help'
+PONG t_us=403456370
+PONG t_us=403459173
+PONG t_us=403464710
+PONG t_us=403467431
+PONG t_us=403470123
+PONG t_us=403472792
+PONG t_us=403475487
+PONG t_us=403478718
+PONG t_us=403484685
+PONG t_us=403487408
+PONG t_us=403490114
+PONG t_us=403492802
+PONG t_us=403495509
+PONG t_us=403498219
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=403511991
+PONG t_us=403514711
+PONG t_us=403517429
+PONG t_us=403523050
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=403536719
+PONG t_us=403539934
+PONG t_us=403546277
+PONG t_us=403548964
+PONG t_us=403551684
+PONG t_us=403554397
+ERR;unknown command, try 'help'
+PONG t_us=403563683
+PONG t_us=403566390
+PONG t_us=403569083
+PONG t_us=403571863
+PONG t_us=403574569
+PONG t_us=403577275
+ERR;unknown command, try 'help'
+PONG t_us=403586547
+PONG t_us=403589255
+PONG t_us=403591925
+PONG t_us=403594618
+PONG t_us=403597321
+PONG t_us=403599995
+PONG t_us=403605611
+PONG t_us=403608319
+PONG t_us=403610997
+ERR;unknown command, try 'help'
+OK
+TEL;403;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=100.0
+D;40;1500;1667
+D;41;1500;1667
+D;42;1500;1667
+PONG t_us=403637682
+PONG t_us=403643503
+PONG t_us=403646229
+D;43;1500;1667
+D;44;1500;1667
+D;45;1500;1667
+D;46;1500;1667
+D;47;1500;1667
+D;48;1500;1667
+D;49;1500;1667
+D;50;1500;1667
+D;51;1500;1667
+PONG t_us=403671198
+PONG t_us=403674399
+PONG t_us=403677781
+PONG t_us=403683903
+PONG t_us=403686616
+PONG t_us=403689338
+PONG t_us=403692035
+PONG t_us=403694705
+PONG t_us=403697416
+PONG t_us=403703046
+PONG t_us=403706110
+PONG t_us=403709558
+PONG t_us=403712762
+PONG t_us=403715501
+PONG t_us=403718221
+PONG t_us=403723779
+PONG t_us=403726484
+PONG t_us=403729191
+PONG t_us=403731876
+PONG t_us=403734578
+PONG t_us=403737464
+PONG t_us=403744121
+PONG t_us=403746941
+PONG t_us=403749648
+PONG t_us=403752353
+PONG t_us=403755060
+PONG t_us=403757731
+PONG t_us=403763313
+PONG t_us=403765984
+PONG t_us=403768692
+PONG t_us=403771728
+PONG t_us=403775127
+PONG t_us=403778125
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=403791223
+PONG t_us=403793897
+PONG t_us=403796600
+PONG t_us=403799298
+PONG t_us=403805156
+PONG t_us=403808470
+PONG t_us=403811305
+PONG t_us=403814304
+PONG t_us=403816946
+ERR;unknown command, try 'help'
+PONG t_us=403826212
+PONG t_us=403828899
+PONG t_us=403831603
+PONG t_us=403834298
+PONG t_us=403836976
+PONG t_us=403843549
+PONG t_us=403846339
+PONG t_us=403849046
+PONG t_us=403851730
+ERR;unknown command, try 'help'
+PONG t_us=403858058
+PONG t_us=403863593
+PONG t_us=403866298
+PONG t_us=403868975
+PONG t_us=403871987
+PONG t_us=403875306
+PONG t_us=403878218
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=403895120
+PONG t_us=403897789
+PONG t_us=403903398
+PONG t_us=403906707
+PONG t_us=403909590
+PONG t_us=403912538
+PONG t_us=403915350
+PONG t_us=403918074
+ERR;unknown command, try 'help'
+PONG t_us=403927332
+PONG t_us=403930023
+PONG t_us=403932697
+PONG t_us=403935390
+PONG t_us=403938331
+PONG t_us=403944831
+PONG t_us=403947706
+PONG t_us=403950627
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=403963739
+ERR;unknown command, try 'help'
+PONG t_us=403970095
+PONG t_us=403972894
+PONG t_us=403975603
+PONG t_us=403978300
+PONG t_us=403983858
+PONG t_us=403986552
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=403996496
+ERR;unknown command, try 'help'
+PONG t_us=404006105
+PONG t_us=404009409
+PONG t_us=404012468
+PONG t_us=404015234
+PONG t_us=404017919
+PONG t_us=404023500
+PONG t_us=404026212
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=404036273
+ERR;unknown command, try 'help'
+PONG t_us=404046680
+PONG t_us=404049432
+PONG t_us=404052142
+PONG t_us=404054826
+PONG t_us=404057521
+PONG t_us=404063186
+PONG t_us=404065875
+PONG t_us=404068580
+PONG t_us=404071487
+PONG t_us=404075840
+PONG t_us=404077615
+PONG t_us=404083240
+ERR;unknown command, try 'help'
+PONG t_us=404089624
+PONG t_us=404092272
+PONG t_us=404094953
+PONG t_us=404097647
+PONG t_us=404103225
+PONG t_us=404106303
+PONG t_us=404109569
+PONG t_us=404112422
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=404125734
+PONG t_us=404128442
+PONG t_us=404131152
+PONG t_us=404133823
+PONG t_us=404136517
+PONG t_us=404139244
+PONG t_us=404144788
+ERR;unknown command, try 'help'
+PONG t_us=404151179
+PONG t_us=404153856
+PONG t_us=404156549
+PONG t_us=404159260
+PONG t_us=404164790
+PONG t_us=404167485
+PONG t_us=404170195
+PONG t_us=404173327
+PONG t_us=404176591
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=404193858
+PONG t_us=404196550
+PONG t_us=404199258
+PONG t_us=404205072
+PONG t_us=404208385
+PONG t_us=404211482
+PONG t_us=404214339
+PONG t_us=404217048
+PONG t_us=404219733
+PONG t_us=404225361
+PONG t_us=404228058
+PONG t_us=404230729
+PONG t_us=404233423
+PONG t_us=404236120
+PONG t_us=404239154
+PONG t_us=404245864
+PONG t_us=404248624
+PONG t_us=404251335
+PONG t_us=404254042
+PONG t_us=404256720
+PONG t_us=404259418
+PONG t_us=404264984
+PONG t_us=404267695
+PONG t_us=404270407
+PONG t_us=404273857
+PONG t_us=404276984
+PONG t_us=404279781
+PONG t_us=404285636
+PONG t_us=404288344
+PONG t_us=404291050
+PONG t_us=404293724
+PONG t_us=404296418
+PONG t_us=404299111
+PONG t_us=404304975
+PONG t_us=404308382
+PONG t_us=404311236
+ERR;unknown command, try 'help'
+PONG t_us=404317919
+PONG t_us=404323502
+PONG t_us=404326228
+PONG t_us=404328904
+PONG t_us=404331604
+PONG t_us=404334298
+PONG t_us=404337028
+PONG t_us=404343687
+PONG t_us=404346491
+PONG t_us=404349510
+ERR;unknown command, try 'help'
+PONG t_us=404356417
+PONG t_us=404359293
+PONG t_us=404364905
+PONG t_us=404367615
+PONG t_us=404370360
+PONG t_us=404373430
+PONG t_us=404376142
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=404392879
+PONG t_us=404395581
+PONG t_us=404398291
+PONG t_us=404404024
+PONG t_us=404407477
+PONG t_us=404410748
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=404431714
+ERR;unknown command, try 'help'
+PONG t_us=404438843
+PONG t_us=404444592
+PONG t_us=404447316
+PONG t_us=404450028
+PONG t_us=404452700
+PONG t_us=404455414
+PONG t_us=404458110
+PONG t_us=404465715
+PONG t_us=404467753
+PONG t_us=404470524
+PONG t_us=404473260
+PONG t_us=404475965
+PONG t_us=404478669
+PONG t_us=404484257
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=404498468
+PONG t_us=404504073
+PONG t_us=404506742
+PONG t_us=404509435
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=404519442
+PONG t_us=404526606
+PONG t_us=404529391
+PONG t_us=404532262
+PONG t_us=404534965
+PONG t_us=404537687
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=404554688
+PONG t_us=404558078
+PONG t_us=404563980
+PONG t_us=404566687
+PONG t_us=404569406
+ERR;unknown command, try 'help'
+PONG t_us=404575683
+PONG t_us=404578393
+PONG t_us=404584988
+PONG t_us=404587804
+PONG t_us=404590521
+PONG t_us=404593259
+PONG t_us=404595949
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=404608882
+PONG t_us=404611580
+PONG t_us=404614288
+PONG t_us=404617443
+PONG t_us=404623591
+PONG t_us=404626315
+PONG t_us=404629024
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=404639109
+PONG t_us=404644697
+PONG t_us=404647391
+PONG t_us=404650403
+PONG t_us=404653758
+PONG t_us=404656642
+PONG t_us=404659449
+PONG t_us=404664994
+PONG t_us=404667708
+PONG t_us=404670418
+PONG t_us=404673113
+PONG t_us=404675785
+PONG t_us=404679081
+PONG t_us=404685120
+PONG t_us=404687831
+PONG t_us=404690539
+PONG t_us=404693260
+PONG t_us=404695953
+PONG t_us=404698646
+PONG t_us=404704247
+PONG t_us=404706919
+PONG t_us=404709694
+PONG t_us=404713149
+PONG t_us=404716240
+PONG t_us=404718964
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=404735601
+PONG t_us=404738302
+PONG t_us=404744407
+PONG t_us=404747625
+PONG t_us=404750542
+PONG t_us=404753385
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=404766398
+PONG t_us=404769095
+PONG t_us=404771765
+PONG t_us=404774460
+PONG t_us=404777467
+PONG t_us=404783729
+PONG t_us=404786549
+PONG t_us=404789274
+PONG t_us=404791964
+ERR;unknown command, try 'help'
+PONG t_us=404798311
+PONG t_us=404803861
+PONG t_us=404806553
+PONG t_us=404809442
+PONG t_us=404812790
+PONG t_us=404815892
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=404832985
+PONG t_us=404835708
+PONG t_us=404838721
+PONG t_us=404844663
+PONG t_us=404847372
+PONG t_us=404850096
+PONG t_us=404852778
+PONG t_us=404855487
+PONG t_us=404858149
+ERR;unknown command, try 'help'
+PONG t_us=404868423
+PONG t_us=404871208
+PONG t_us=404873895
+PONG t_us=404876615
+PONG t_us=404879321
+PONG t_us=404884908
+PONG t_us=404887792
+PONG t_us=404891089
+PONG t_us=404893820
+ERR;unknown command, try 'help'
+PONG t_us=404903084
+ERR;unknown command, try 'help'
+PONG t_us=404909639
+PONG t_us=404912790
+PONG t_us=404915621
+PONG t_us=404918476
+ERR;unknown command, try 'help'
+PONG t_us=404927740
+PONG t_us=404930438
+PONG t_us=404933149
+PONG t_us=404935818
+PONG t_us=404938842
+ERR;unknown command, try 'help'
+PONG t_us=404948743
+PONG t_us=404951452
+PONG t_us=404954154
+PONG t_us=404956826
+PONG t_us=404959521
+PONG t_us=404965155
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=404976093
+PONG t_us=404978869
+PONG t_us=404984436
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=404998153
+PONG t_us=405003725
+PONG t_us=405007199
+PONG t_us=405009970
+PONG t_us=405012994
+PONG t_us=405015729
+ERR;unknown command, try 'help'
+PONG t_us=405024989
+PONG t_us=405027697
+PONG t_us=405030390
+PONG t_us=405033087
+PONG t_us=405035767
+PONG t_us=405038782
+PONG t_us=405045226
+PONG t_us=405047998
+ERR;unknown command, try 'help'
+PONG t_us=405054373
+PONG t_us=405057045
+PONG t_us=405059713
+PONG t_us=405065335
+PONG t_us=405068029
+PONG t_us=405070897
+PONG t_us=405074231
+PONG t_us=405077072
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=405093788
+PONG t_us=405096484
+PONG t_us=405099191
+PONG t_us=405105119
+PONG t_us=405108313
+PONG t_us=405111175
+PONG t_us=405113870
+ERR;unknown command, try 'help'
+PONG t_us=405123184
+PONG t_us=405125811
+PONG t_us=405128507
+PONG t_us=405131215
+PONG t_us=405134483
+PONG t_us=405137589
+PONG t_us=405143238
+PONG t_us=405145923
+PONG t_us=405148627
+ERR;unknown command, try 'help'
+PONG t_us=405155037
+PONG t_us=405157708
+PONG t_us=405163299
+PONG t_us=405166293
+PONG t_us=405169509
+PONG t_us=405172481
+PONG t_us=405175263
+ERR;unknown command, try 'help'
+PONG t_us=405184524
+PONG t_us=405187250
+PONG t_us=405189920
+PONG t_us=405192614
+PONG t_us=405195324
+PONG t_us=405198134
+PONG t_us=405204950
+PONG t_us=405207814
+ERR;unknown command, try 'help'
+PONG t_us=405214223
+PONG t_us=405216901
+PONG t_us=405219605
+PONG t_us=405225248
+PONG t_us=405228382
+PONG t_us=405231482
+PONG t_us=405234450
+PONG t_us=405237234
+PONG t_us=405239974
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=405252853
+PONG t_us=405255878
+PONG t_us=405258849
+PONG t_us=405264645
+PONG t_us=405267350
+PONG t_us=405270075
+PONG t_us=405272766
+PONG t_us=405275464
+PONG t_us=405278175
+PONG t_us=405285097
+PONG t_us=405287875
+PONG t_us=405290735
+PONG t_us=405293444
+PONG t_us=405296169
+PONG t_us=405298859
+PONG t_us=405304419
+PONG t_us=405307111
+ERR;unknown command, try 'help'
+PONG t_us=405314279
+PONG t_us=405317079
+PONG t_us=405319909
+PONG t_us=405325546
+PONG t_us=405328269
+PONG t_us=405330913
+ERR;unknown command, try 'help'
+PONG t_us=405337411
+PONG t_us=405343499
+PONG t_us=405346361
+PONG t_us=405349075
+PONG t_us=405351777
+PONG t_us=405354487
+# host_ms=45572 flood sent=1690
+# host_ms=45574 cmd: dump
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=405368668
+PONG t_us=405371377
+PONG t_us=405374090
+PONG t_us=405376763
+PONG t_us=405379457
+PONG t_us=405386078
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=405399978
+PONG t_us=405405605
+PONG t_us=405408300
+PONG t_us=405411401
+ERR;unknown command, try 'help'
+PONG t_us=405418527
+PONG t_us=405424167
+PONG t_us=405426858
+PONG t_us=405429573
+PONG t_us=405432286
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=405446196
+PONG t_us=405448894
+PONG t_us=405451616
+PONG t_us=405454325
+ERR;unknown command, try 'help'
+PONG t_us=405463593
+PONG t_us=405466299
+PONG t_us=405468977
+PONG t_us=405472027
+PONG t_us=405476256
+PONG t_us=405478261
+PONG t_us=405483873
+ERR;unknown command, try 'help'
+PONG t_us=405490218
+ERR;unknown command, try 'help'
+PONG t_us=405496579
+PONG t_us=405499291
+PONG t_us=405505246
+PONG t_us=405508363
+PONG t_us=405511406
+PONG t_us=405514277
+ERR;unknown command, try 'help'
+PONG t_us=405523689
+PONG t_us=405526405
+PONG t_us=405529096
+PONG t_us=405531766
+PONG t_us=405534460
+PONG t_us=405537352
+PONG t_us=405544806
+PONG t_us=405546556
+ERR;unknown command, try 'help'
+PONG t_us=405552914
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=405565827
+PONG t_us=405568522
+PONG t_us=405571478
+PONG t_us=405574778
+PONG t_us=405577576
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=405590978
+PONG t_us=405593689
+PONG t_us=405596392
+PONG t_us=405599086
+PONG t_us=405605962
+PONG t_us=405609263
+PONG t_us=405611222
+ERR;unknown command, try 'help'
+PONG t_us=405617962
+PONG t_us=405623598
+PONG t_us=405626313
+PONG t_us=405628991
+PONG t_us=405631697
+PONG t_us=405634393
+PONG t_us=405637289
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=405651243
+PONG t_us=405653927
+PONG t_us=405656623
+PONG t_us=405659321
+PONG t_us=405664896
+# host_ms=45634 flood 'ping' for 3000 ms
+PONG t_us=405667600
+PONG t_us=405670490
+PONG t_us=405674820
+PONG t_us=405676950
+ERR;unknown command, try 'help'
+PONG t_us=405686375
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=405696375
+PONG t_us=405699083
+PONG t_us=405705829
+PONG t_us=405708040
+PONG t_us=405710937
+PONG t_us=405713727
+PONG t_us=405716434
+PONG t_us=405719090
+ERR;unknown command, try 'help'
+PONG t_us=405728247
+PONG t_us=405730919
+PONG t_us=405733613
+PONG t_us=405736322
+PONG t_us=405739600
+PONG t_us=405745748
+PONG t_us=405748458
+PONG t_us=405751185
+PONG t_us=405753861
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=405766856
+PONG t_us=405769548
+PONG t_us=405772733
+PONG t_us=405775934
+PONG t_us=405778895
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=405792044
+ERR;unknown command, try 'help'
+PONG t_us=405798345
+PONG t_us=405804211
+PONG t_us=405807332
+PONG t_us=405810150
+PONG t_us=405814172
+PONG t_us=405815900
+PONG t_us=405818613
+PONG t_us=405824262
+PONG t_us=405826899
+PONG t_us=405829603
+PONG t_us=405832298
+PONG t_us=405834974
+PONG t_us=405837982
+PONG t_us=405844529
+PONG t_us=405847371
+PONG t_us=405850236
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=405863183
+PONG t_us=405865807
+PONG t_us=405868512
+PONG t_us=405871472
+PONG t_us=405874693
+PONG t_us=405877522
+ERR;unknown command, try 'help'
+PONG t_us=405887084
+PONG t_us=405889767
+PONG t_us=405892462
+PONG t_us=405895175
+PONG t_us=405897858
+PONG t_us=405903604
+PONG t_us=405907875
+PONG t_us=405909976
+PONG t_us=405912943
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=405926126
+PONG t_us=405928803
+PONG t_us=405931511
+PONG t_us=405934224
+PONG t_us=405937118
+PONG t_us=405943406
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=405957511
+PONG t_us=405963152
+PONG t_us=405965826
+PONG t_us=405968522
+PONG t_us=405971534
+PONG t_us=405974747
+PONG t_us=405977522
+PONG t_us=405983183
+PONG t_us=405985873
+ERR;unknown command, try 'help'
+PONG t_us=405992197
+ERR;unknown command, try 'help'
+PONG t_us=405998532
+PONG t_us=406004421
+PONG t_us=406007732
+PONG t_us=406010646
+PONG t_us=406013503
+PONG t_us=406016230
+PONG t_us=406018914
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406031826
+PONG t_us=406034524
+PONG t_us=406037494
+PONG t_us=406043889
+PONG t_us=406046898
+PONG t_us=406049662
+PONG t_us=406052371
+ERR;unknown command, try 'help'
+PONG t_us=406058717
+PONG t_us=406064336
+PONG t_us=406067032
+PONG t_us=406069706
+PONG t_us=406073168
+PONG t_us=406076213
+PONG t_us=406079078
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406099466
+PONG t_us=406105443
+PONG t_us=406108258
+PONG t_us=406111283
+PONG t_us=406114035
+PONG t_us=406116722
+PONG t_us=406119434
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406135997
+PONG t_us=406140235
+PONG t_us=406145370
+PONG t_us=406148094
+PONG t_us=406150797
+PONG t_us=406153512
+PONG t_us=406156224
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406177160
+PONG t_us=406183177
+PONG t_us=406185869
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406196115
+PONG t_us=406198740
+PONG t_us=406204725
+PONG t_us=406207872
+PONG t_us=406210705
+PONG t_us=406213702
+PONG t_us=406216473
+PONG t_us=406219201
+ERR;unknown command, try 'help'
+PONG t_us=406228487
+PONG t_us=406231201
+PONG t_us=406233880
+PONG t_us=406236655
+PONG t_us=406243251
+PONG t_us=406246036
+PONG t_us=406248894
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406258907
+PONG t_us=406264519
+PONG t_us=406267248
+PONG t_us=406269996
+PONG t_us=406273425
+PONG t_us=406276246
+PONG t_us=406280199
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406303277
+PONG t_us=406307064
+PONG t_us=406308913
+PONG t_us=406311626
+PONG t_us=406314341
+PONG t_us=406317056
+PONG t_us=406319732
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406333739
+PONG t_us=406336499
+PONG t_us=406339219
+PONG t_us=406344804
+PONG t_us=406347510
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406358411
+ERR;unknown command, try 'help'
+PONG t_us=406367825
+PONG t_us=406370536
+PONG t_us=406373259
+ERR;unknown command, try 'help'
+PONG t_us=406379576
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406393799
+PONG t_us=406396523
+PONG t_us=406399258
+PONG t_us=406404793
+PONG t_us=406407486
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406428518
+PONG t_us=406431228
+PONG t_us=406433897
+PONG t_us=406436604
+PONG t_us=406439302
+PONG t_us=406445907
+ERR;unknown command, try 'help'
+PONG t_us=406452824
+PONG t_us=406455529
+PONG t_us=406458250
+PONG t_us=406463766
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406473761
+PONG t_us=406476751
+PONG t_us=406479972
+PONG t_us=406486061
+PONG t_us=406488801
+PONG t_us=406491522
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406504522
+PONG t_us=406507246
+PONG t_us=406510259
+PONG t_us=406513446
+PONG t_us=406516260
+PONG t_us=406519212
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406532166
+PONG t_us=406534783
+PONG t_us=406537485
+PONG t_us=406543884
+PONG t_us=406547056
+PONG t_us=406549891
+PONG t_us=406552613
+PONG t_us=406555336
+PONG t_us=406558031
+ERR;unknown command, try 'help'
+PONG t_us=406567244
+PONG t_us=406569914
+PONG t_us=406572606
+PONG t_us=406575487
+PONG t_us=406578954
+PONG t_us=406584929
+PONG t_us=406587635
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406604529
+PONG t_us=406607704
+PONG t_us=406610674
+PONG t_us=406613423
+PONG t_us=406616132
+PONG t_us=406618816
+ERR;unknown command, try 'help'
+PONG t_us=406628247
+PONG t_us=406631111
+PONG t_us=406634511
+PONG t_us=406637340
+PONG t_us=406643146
+PONG t_us=406645833
+PONG t_us=406648540
+PONG t_us=406651251
+PONG t_us=406653921
+ERR;unknown command, try 'help'
+PONG t_us=406664278
+PONG t_us=406667080
+PONG t_us=406669915
+PONG t_us=406672623
+ERR;unknown command, try 'help'
+OK
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406691721
+PONG t_us=406693638
+PONG t_us=406696498
+PONG t_us=406699221
+PONG t_us=406704801
+PONG t_us=406707513
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406725535
+PONG t_us=406728326
+PONG t_us=406731200
+PONG t_us=406733896
+PONG t_us=406736616
+PONG t_us=406739327
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406756912
+PONG t_us=406759686
+PONG t_us=406765333
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406786747
+PONG t_us=406789624
+PONG t_us=406792336
+PONG t_us=406795042
+PONG t_us=406797716
+PONG t_us=406803302
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406813440
+PONG t_us=406816539
+PONG t_us=406819666
+PONG t_us=406825524
+PONG t_us=406828262
+PONG t_us=406830965
+ERR;unknown command, try 'help'
+PONG t_us=406837421
+PONG t_us=406843045
+PONG t_us=406845717
+PONG t_us=406849611
+PONG t_us=406853055
+PONG t_us=406854777
+PONG t_us=406857447
+ERR;unknown command, try 'help'
+PONG t_us=406866740
+PONG t_us=406869436
+PONG t_us=406872149
+PONG t_us=406874822
+PONG t_us=406877520
+PONG t_us=406884687
+PONG t_us=406887665
+PONG t_us=406890492
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406903686
+PONG t_us=406906396
+PONG t_us=406909093
+PONG t_us=406911783
+PONG t_us=406914638
+PONG t_us=406918115
+PONG t_us=406923868
+ERR;unknown command, try 'help'
+PONG t_us=406930281
+PONG t_us=406932978
+PONG t_us=406935689
+PONG t_us=406938390
+PONG t_us=406943954
+PONG t_us=406946668
+PONG t_us=406949798
+PONG t_us=406953039
+PONG t_us=406955869
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=406972510
+PONG t_us=406975225
+PONG t_us=406977900
+PONG t_us=406984890
+PONG t_us=406987819
+PONG t_us=406990695
+PONG t_us=406993404
+PONG t_us=406996113
+PONG t_us=406998842
+PONG t_us=407004417
+PONG t_us=407007112
+PONG t_us=407010087
+PONG t_us=407013379
+PONG t_us=407016218
+PONG t_us=407019212
+PONG t_us=407024804
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=407034902
+PONG t_us=407037850
+PONG t_us=407045103
+PONG t_us=407046829
+PONG t_us=407049536
+PONG t_us=407052258
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=407068908
+PONG t_us=407071978
+PONG t_us=407075204
+PONG t_us=407078095
+PONG t_us=407083781
+PONG t_us=407086499
+PONG t_us=407089223
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=407100713
+PONG t_us=407105884
+PONG t_us=407108752
+PONG t_us=407111461
+PONG t_us=407114186
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=407127569
+PONG t_us=407130643
+PONG t_us=407133525
+PONG t_us=407136258
+PONG t_us=407138964
+PONG t_us=407144519
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=407154865
+PONG t_us=407157999
+PONG t_us=407163657
+PONG t_us=407166363
+PONG t_us=407169073
+PONG t_us=407171742
+PONG t_us=407174435
+ERR;unknown command, try 'help'
+PONG t_us=407184562
+PONG t_us=407187284
+PONG t_us=407189979
+PONG t_us=407192673
+PONG t_us=407195368
+PONG t_us=407198305
+PONG t_us=407204676
+ERR;unknown command, try 'help'
+PONG t_us=407211075
+PONG t_us=407213765
+PONG t_us=407216460
+PONG t_us=407219155
+PONG t_us=407224707
+PONG t_us=407227861
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=407238380
+PONG t_us=407243963
+PONG t_us=407246670
+PONG t_us=407249365
+PONG t_us=407252059
+ERR;unknown command, try 'help'
+PONG t_us=407259039
+PONG t_us=407264618
+PONG t_us=407267339
+PONG t_us=407270036
+PONG t_us=407272709
+PONG t_us=407275415
+ERR;unknown command, try 'help'
+PONG t_us=407284605
+PONG t_us=407287566
+PONG t_us=407291922
+PONG t_us=407293894
+PONG t_us=407296656
+PONG t_us=407299361
+PONG t_us=407304895
+ERR;unknown command, try 'help'
+PONG t_us=407311219
+PONG t_us=407313890
+PONG t_us=407316601
+PONG t_us=407319299
+PONG t_us=407326461
+PONG t_us=407329454
+PONG t_us=407332275
+ERR;unknown command, try 'help'
+PONG t_us=407338618
+PONG t_us=407344261
+PONG t_us=407346949
+PONG t_us=407349648
+PONG t_us=407352341
+PONG t_us=407355445
+PONG t_us=407358586
+PONG t_us=407364385
+PONG t_us=407367096
+ERR;unknown command, try 'help'
+PONG t_us=407373428
+PONG t_us=407376123
+PONG t_us=407378793
+PONG t_us=407384332
+PONG t_us=407387281
+PONG t_us=407390521
+PONG t_us=407393342
+PONG t_us=407396049
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=407408900
+PONG t_us=407411652
+PONG t_us=407414347
+PONG t_us=407417060
+PONG t_us=407419918
+PONG t_us=407427206
+PONG t_us=407430168
+PONG t_us=407432910
+PONG t_us=407435620
+ERR;unknown command, try 'help'
+PONG t_us=407444911
+PONG t_us=407447607
+PONG t_us=407450321
+PONG t_us=407453194
+PONG t_us=407456523
+PONG t_us=407459549
+ERR;unknown command, try 'help'
+PONG t_us=407469111
+PONG t_us=407471852
+PONG t_us=407474552
+PONG t_us=407477264
+PONG t_us=407479952
+PONG t_us=407485580
+PONG t_us=407488644
+PONG t_us=407491793
+PONG t_us=407495806
+PONG t_us=407497588
+ERR;unknown command, try 'help'
+PONG t_us=407506847
+PONG t_us=407509549
+PONG t_us=407512262
+PONG t_us=407514952
+PONG t_us=407517649
+PONG t_us=407525578
+PONG t_us=407527393
+PONG t_us=407530275
+PONG t_us=407532983
+PONG t_us=407535657
+PONG t_us=407538455
+PONG t_us=407544074
+PONG t_us=407546765
+PONG t_us=407549482
+PONG t_us=407552197
+PONG t_us=407555244
+PONG t_us=407558511
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=407571731
+PONG t_us=407574425
+PONG t_us=407577119
+PONG t_us=407579792
+PONG t_us=407585416
+PONG t_us=407588457
+ERR;unknown command, try 'help'
+PONG t_us=407595746
+PONG t_us=407598455
+PONG t_us=407604079
+PONG t_us=407606769
+PONG t_us=407609463
+PONG t_us=407612176
+PONG t_us=407614858
+PONG t_us=407617555
+PONG t_us=407624631
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=407635075
+PONG t_us=407637776
+PONG t_us=407643406
+PONG t_us=407646102
+PONG t_us=407648785
+PONG t_us=407651485
+PONG t_us=407654504
+PONG t_us=407657775
+ERR;unknown command, try 'help'
+PONG t_us=407667314
+ERR;unknown command, try 'help'
+PONG t_us=407673699
+PONG t_us=407676394
+PONG t_us=407679090
+PONG t_us=407684610
+PONG t_us=407687570
+PONG t_us=407690856
+PONG t_us=407693709
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=407710454
+PONG t_us=407713154
+PONG t_us=407715825
+PONG t_us=407718522
+PONG t_us=407725694
+PONG t_us=407728631
+PONG t_us=407731430
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=407744428
+PONG t_us=407747123
+PONG t_us=407749796
+PONG t_us=407752507
+PONG t_us=407756663
+PONG t_us=407758780
+PONG t_us=407764625
+PONG t_us=407767338
+ERR;unknown command, try 'help'
+PONG t_us=407773655
+PONG t_us=407776349
+PONG t_us=407779059
+PONG t_us=407784607
+PONG t_us=407787504
+PONG t_us=407790779
+PONG t_us=407793597
+PONG t_us=407796614
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=407809561
+ERR;unknown command, try 'help'
+PONG t_us=407815906
+PONG t_us=407818602
+PONG t_us=407825251
+PONG t_us=407828019
+PONG t_us=407830710
+PONG t_us=407833432
+PONG t_us=407836130
+ERR;unknown command, try 'help'
+PONG t_us=407845360
+PONG t_us=407848060
+PONG t_us=407850733
+PONG t_us=407853571
+PONG t_us=407856593
+PONG t_us=407859313
+PONG t_us=407864895
+PONG t_us=407867603
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=407877824
+PONG t_us=407883394
+PONG t_us=407886088
+PONG t_us=407889318
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=407903238
+PONG t_us=407905928
+PONG t_us=407908627
+PONG t_us=407911326
+PONG t_us=407914022
+PONG t_us=407916697
+PONG t_us=407919411
+PONG t_us=407926734
+PONG t_us=407929610
+PONG t_us=407932334
+PONG t_us=407935046
+PONG t_us=407937725
+PONG t_us=407943316
+PONG t_us=407945997
+PONG t_us=407948695
+PONG t_us=407951411
+PONG t_us=407954349
+PONG t_us=407957794
+PONG t_us=407963619
+ERR;unknown command, try 'help'
+PONG t_us=407970073
+PONG t_us=407972757
+PONG t_us=407975452
+PONG t_us=407978151
+PONG t_us=407983674
+PONG t_us=407986480
+PONG t_us=407989843
+PONG t_us=407992986
+PONG t_us=407996779
+ERR;unknown command, try 'help'
+PONG t_us=408005189
+PONG t_us=408007872
+PONG t_us=408010580
+PONG t_us=408013288
+PONG t_us=408015976
+PONG t_us=408018671
+PONG t_us=408025415
+PONG t_us=408028457
+PONG t_us=408031205
+ERR;unknown command, try 'help'
+PONG t_us=408037561
+PONG t_us=408043209
+PONG t_us=408045882
+PONG t_us=408048577
+PONG t_us=408051286
+PONG t_us=408054229
+PONG t_us=408057588
+PONG t_us=408063352
+PONG t_us=408066075
+PONG t_us=408068827
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408078833
+PONG t_us=408084420
+PONG t_us=408087371
+PONG t_us=408090619
+PONG t_us=408093616
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408114117
+PONG t_us=408116790
+PONG t_us=408119502
+PONG t_us=408126239
+PONG t_us=408129231
+PONG t_us=408131988
+PONG t_us=408134707
+PONG t_us=408137431
+ERR;unknown command, try 'help'
+PONG t_us=408146734
+PONG t_us=408149430
+PONG t_us=408152127
+PONG t_us=408155114
+PONG t_us=408158242
+# host_ms=48644 flood sent=1720
+# host_ms=48647 cmd: stats
+PONG t_us=408163876
+PONG t_us=408166591
+ERR;unknown command, try 'help'
+PONG t_us=408172959
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408190075
+PONG t_us=408192851
+PONG t_us=408195707
+PONG t_us=408198430
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408211509
+PONG t_us=408214222
+PONG t_us=408216899
+PONG t_us=408219691
+PONG t_us=408227164
+PONG t_us=408229949
+PONG t_us=408232809
+PONG t_us=408235524
+ERR;unknown command, try 'help'
+PONG t_us=408244803
+PONG t_us=408247508
+PONG t_us=408250224
+PONG t_us=408253079
+PONG t_us=408256407
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408273513
+PONG t_us=408276224
+PONG t_us=408278899
+PONG t_us=408284516
+PONG t_us=408287479
+PONG t_us=408290848
+PONG t_us=408293618
+PONG t_us=408296338
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408309449
+PONG t_us=408312156
+PONG t_us=408314830
+PONG t_us=408317530
+PONG t_us=408324843
+PONG t_us=408327689
+PONG t_us=408330536
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408343514
+PONG t_us=408346241
+PONG t_us=408349265
+PONG t_us=408352389
+PONG t_us=408355184
+PONG t_us=408358040
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408370997
+PONG t_us=408373696
+PONG t_us=408376395
+PONG t_us=408379087
+PONG t_us=408385948
+PONG t_us=408388905
+PONG t_us=408391715
+PONG t_us=408394432
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408411418
+PONG t_us=408414431
+PONG t_us=408417242
+PONG t_us=408423030
+PONG t_us=408425717
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408439889
+PONG t_us=408445803
+PONG t_us=408448525
+PONG t_us=408451258
+PONG t_us=408453953
+PONG t_us=408456648
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408470124
+ERR;unknown command, try 'help'
+PONG t_us=408476569
+PONG t_us=408479293
+PONG t_us=408484899
+PONG t_us=408487603
+ERR;unknown command, try 'help'
+PONG t_us=408494377
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408511169
+PONG t_us=408513974
+PONG t_us=408517266
+PONG t_us=408523223
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408533334
+PONG t_us=408536031
+PONG t_us=408540072
+PONG t_us=408544970
+PONG t_us=408547686
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408557766
+PONG t_us=408564220
+PONG t_us=408566969
+PONG t_us=408569686
+PONG t_us=408572408
+ERR;unknown command, try 'help'
+PONG t_us=408578810
+PONG t_us=408585451
+PONG t_us=408588165
+PONG t_us=408590866
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408603954
+PONG t_us=408606669
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408617231
+PONG t_us=408623293
+PONG t_us=408625987
+PONG t_us=408628709
+PONG t_us=408631419
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408644418
+PONG t_us=408647113
+PONG t_us=408650472
+PONG t_us=408653605
+ERR;unknown command, try 'help'
+PONG t_us=408663133
+PONG t_us=408665819
+PONG t_us=408668528
+PONG t_us=408671244
+PONG t_us=408673920
+PONG t_us=408676615
+PONG t_us=408679323
+PONG t_us=408686318
+PONG t_us=408689363
+PONG t_us=408692123
+PONG t_us=408694811
+PONG t_us=408697522
+PONG t_us=408703172
+PONG t_us=408705859
+PONG t_us=408708554
+PONG t_us=408711267
+PONG t_us=408714067
+PONG t_us=408718397
+PONG t_us=408723425
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408737199
+PONG t_us=408739879
+PONG t_us=408745510
+PONG t_us=408748478
+PONG t_us=408751910
+PONG t_us=408754709
+ERR;unknown command, try 'help'
+PONG t_us=408764270
+PONG t_us=408766919
+PONG t_us=408769619
+PONG t_us=408772321
+PONG t_us=408775051
+PONG t_us=408778504
+PONG t_us=408784404
+PONG t_us=408787216
+PONG t_us=408789900
+PONG t_us=408792616
+ERR;unknown command, try 'help'
+PONG t_us=408798953
+PONG t_us=408805030
+PONG t_us=408808055
+PONG t_us=408810979
+PONG t_us=408813801
+PONG t_us=408816521
+PONG t_us=408819261
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408832873
+PONG t_us=408835591
+PONG t_us=408838315
+PONG t_us=408843861
+PONG t_us=408846574
+PONG t_us=408849692
+PONG t_us=408852743
+ERR;unknown command, try 'help'
+PONG t_us=408859174
+ERR;unknown command, try 'help'
+PONG t_us=408868359
+PONG t_us=408871356
+PONG t_us=408874197
+PONG t_us=408877039
+PONG t_us=408879727
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408892962
+PONG t_us=408896149
+PONG t_us=408898989
+PONG t_us=408904616
+ERR;unknown command, try 'help'
+PONG t_us=408910994
+ERR;unknown command, try 'help'
+PONG t_us=408917363
+PONG t_us=408924106
+PONG t_us=408926857
+PONG t_us=408929724
+PONG t_us=408932435
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=408946325
+PONG t_us=408950355
+PONG t_us=408952072
+ERR;unknown command, try 'help'
+PONG t_us=408958616
+PONG t_us=408964454
+PONG t_us=408967673
+PONG t_us=408970626
+PONG t_us=408973430
+ERR;unknown command, try 'help'
+PONG t_us=408979827
+PONG t_us=408986051
+PONG t_us=408988734
+PONG t_us=408991442
+PONG t_us=408994612
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=409008072
+PONG t_us=409010756
+PONG t_us=409013456
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=409027315
+PONG t_us=409030022
+PONG t_us=409032709
+PONG t_us=409035418
+PONG t_us=409038421
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=409051537
+PONG t_us=409054260
+PONG t_us=409056950
+ERR;unknown command, try 'help'
+PONG t_us=409067282
+PONG t_us=409069986
+ERR;unknown command, try 'help'
+PONG t_us=409076415
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=409089613
+PONG t_us=409092609
+PONG t_us=409095368
+PONG t_us=409098076
+ERR;unknown command, try 'help'
+PONG t_us=409107442
+PONG t_us=409110154
+PONG t_us=409112827
+PONG t_us=409115523
+ERR;unknown command, try 'help'
+PONG t_us=409126309
+PONG t_us=409129119
+PONG t_us=409131804
+PONG t_us=409134524
+PONG t_us=409137244
+ERR;unknown command, try 'help'
+PONG t_us=409146490
+PONG t_us=409149202
+PONG t_us=409151881
+PONG t_us=409154879
+PONG t_us=409158179
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=409174948
+PONG t_us=409177647
+PONG t_us=409183224
+PONG t_us=409185900
+PONG t_us=409189226
+PONG t_us=409192336
+PONG t_us=409195200
+ERR;unknown command, try 'help'
+PONG t_us=409204379
+PONG t_us=409207141
+PONG t_us=409209814
+PONG t_us=409212510
+PONG t_us=409215223
+PONG t_us=409217900
+PONG t_us=409225044
+PONG t_us=409227996
+PONG t_us=409230796
+ERR;unknown command, try 'help'
+PONG t_us=409237225
+PONG t_us=409239902
+PONG t_us=409245539
+PONG t_us=409248250
+PONG t_us=409250924
+PONG t_us=409253925
+PONG t_us=409257153
+PONG t_us=409263185
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=409273337
+PONG t_us=409276032
+PONG t_us=409278705
+PONG t_us=409284342
+PONG t_us=409287361
+PONG t_us=409290566
+PONG t_us=409293453
+ERR;unknown command, try 'help'
+PONG t_us=409302930
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=409312996
+PONG t_us=409315941
+PONG t_us=409318965
+PONG t_us=409324790
+PONG t_us=409327521
+PONG t_us=409330262
+PONG t_us=409332952
+PONG t_us=409335649
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=409349187
+PONG t_us=409351890
+PONG t_us=409354607
+PONG t_us=409357318
+PONG t_us=409363662
+PONG t_us=409366429
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=409387912
+PONG t_us=409390642
+PONG t_us=409393354
+PONG t_us=409396024
+ERR;unknown command, try 'help'
+PONG t_us=409407061
+PONG t_us=409409063
+PONG t_us=409411785
+PONG t_us=409414500
+ERR;unknown command, try 'help'
+PONG t_us=409423723
+PONG t_us=409426682
+PONG t_us=409429710
+PONG t_us=409432524
+PONG t_us=409435262
+ERR;unknown command, try 'help'
+PONG t_us=409444610
+PONG t_us=409447499
+PONG t_us=409451707
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=409467524
+PONG t_us=409470491
+PONG t_us=409473406
+PONG t_us=409476117
+PONG t_us=409478795
+PONG t_us=409484421
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=409494439
+PONG t_us=409497154
+PONG t_us=409499832
+PONG t_us=409506240
+PONG t_us=409509261
+ERR;unknown command, try 'help'
+PONG t_us=409515744
+PONG t_us=409518457
+PONG t_us=409524077
+PONG t_us=409526767
+PONG t_us=409529483
+PONG t_us=409532198
+ERR;unknown command, try 'help'
+PONG t_us=409538935
+PONG t_us=409545138
+PONG t_us=409547898
+ERR;unknown command, try 'help'
+PONG t_us=409554260
+PONG t_us=409556965
+PONG t_us=409559669
+PONG t_us=409565320
+PONG t_us=409568019
+PONG t_us=409570988
+PONG t_us=409574285
+PONG t_us=409577085
+PONG t_us=409579935
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=409593021
+PONG t_us=409595699
+PONG t_us=409598417
+PONG t_us=409604429
+PONG t_us=409607505
+PONG t_us=409610223
+PONG t_us=409612905
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=409625913
+PONG t_us=409628605
+PONG t_us=409631299
+PONG t_us=409633975
+PONG t_us=409636938
+PONG t_us=409643786
+PONG t_us=409646577
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=409663691
+PONG t_us=409666536
+PONG t_us=409669260
+PONG t_us=409671951
+PONG t_us=409674641
+PONG t_us=409677330
+ERR;unknown command, try 'help'
+PONG t_us=409686638
+PONG t_us=409689330
+PONG t_us=409692020
+PONG t_us=409694693
+PONG t_us=409697395
+PONG t_us=409702990
+PONG t_us=409705696
+PONG t_us=409708394
+PONG t_us=409711085
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=409727760
+ERR;unknown command, try 'help'
+TEL;409;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=100.0
+D;52;1500;1667
+D;53;1500;1667
+D;54;1500;1667
+D;55;1500;1667
+D;56;1500;1667
+D;57;1500;1667
+D;58;1500;1667
+D;59;1500;1667
+D;60;1500;1667
+D;61;1500;1667
+D;62;1500;1667
+D;63;1500;1667
+D;64;1500;1667
+D;65;1500;1667
+D;66;1500;1667
+D;67;1500;1667
+D;68;1500;1667
+D;69;1500;1667
+D;70;1500;1667
+D;71;1500;1667
+D;72;1500;1667
+D;73;1500;1667
+D;74;1500;1667
+D;75;1500;1667
+D;76;1500;1667
+D;77;1500;1667
+D;78;1500;1667
+D;79;1500;1667
+D;80;1500;1667
+D;81;1500;1667
+D;82;1500;1667
+D;83;1500;1667
+D;84;1500;1667
+D;85;1500;1667
+D;86;1500;1667
+D;87;1500;1667
+D;88;1500;1667
+D;89;1500;1667
+D;90;1500;1667
+D;91;1500;1667
+D;92;1500;1667
+D;93;1500;1667
+D;94;1500;1667
+D;95;1500;1667
+D;96;1500;1667
+D;97;1500;1667
+D;98;1500;1667
+D;99;1500;1667
+D;100;1500;1667
+D;101;1500;1667
+D;102;1500;1667
+D;103;1500;1667
+D;104;1500;1667
+D;105;1500;1667
+D;106;1500;1667
+D;107;1500;1667
+D;108;1500;1667
+D;109;1500;1667
+D;110;1500;1667
+D;111;1500;1667
+D;112;1500;1667
+D;113;1500;1667
+D;114;1500;1667
+D;115;1500;1667
+D;116;1500;1667
+D;117;1500;1667
+D;118;1500;1667
+D;119;1500;1667
+D;120;1500;1667
+D;121;1500;1667
+D;122;1500;1667
+D;123;1500;1667
+D;124;1500;1667
+D;125;1500;1667
+D;126;1500;1667
+D;127;1500;1667
+D;128;1500;1667
+D;129;1500;1667
+D;130;1500;1667
+D;131;1500;1667
+D;132;1500;1667
+D;133;1500;1667
+D;134;1500;1667
+D;135;1500;1667
+D;136;1500;1667
+D;137;1500;1667
+D;138;1500;1667
+D;139;1500;1667
+D;140;1500;1667
+D;141;1500;1667
+D;142;1500;1667
+D;143;1500;1667
+D;144;1500;1667
+D;145;1500;1667
+D;146;1500;1667
+D;147;1500;1667
+D;148;1500;1667
+D;149;1500;1667
+D;150;1500;1667
+D;151;1500;1667
+D;152;1500;1667
+D;153;1500;1667
+D;154;1500;1667
+D;155;1500;1667
+D;156;1500;1667
+D;157;1500;1667
+D;158;1500;1667
+D;159;1500;1667
+D;160;1500;1667
+D;161;1500;1667
+D;162;1500;1667
+D;163;1500;1667
+D;164;1500;1667
+D;165;1500;1667
+D;166;1500;1667
+D;167;1500;1667
+D;168;1500;1667
+D;169;1500;1667
+D;170;1500;1667
+D;171;1500;1667
+D;172;1500;1667
+D;173;1500;1667
+D;174;1500;1667
+D;175;1500;1667
+D;176;1500;1667
+D;177;1500;1667
+D;178;1500;1667
+D;179;1500;1667
+D;180;1500;1667
+D;181;1500;1667
+D;182;1500;1667
+D;183;1500;1667
+D;184;1500;1667
+D;185;1500;1667
+D;186;1500;1667
+D;187;1500;1667
+D;188;1500;1667
+D;189;1500;1667
+D;190;1500;1667
+D;191;1500;1667
+D;192;1500;1667
+D;193;1500;1667
+D;194;1500;1667
+D;195;1500;1667
+D;196;1500;1667
+D;197;1500;1667
+D;198;1500;1667
+D;199;1500;1667
+D;200;1500;1667
+D;201;1500;1667
+D;202;1500;1667
+D;203;1500;1667
+D;204;1500;1667
+D;205;1500;1667
+D;206;1500;1667
+D;207;1500;1667
+D;208;1500;1667
+D;209;1500;1667
+D;210;1500;1667
+D;211;1500;1667
+D;212;1500;1667
+D;213;1500;1667
+D;214;1500;1667
+D;215;1500;1667
+D;216;1500;1667
+D;217;1500;1667
+D;218;1500;1667
+D;219;1500;1667
+D;220;1500;1667
+D;221;1500;1667
+D;222;1500;1667
+D;223;1500;1667
+D;224;1500;1667
+D;225;1500;1667
+D;226;1500;1667
+D;227;1500;1667
+D;228;1500;1667
+D;229;1500;1667
+D;230;1500;1667
+D;231;1500;1667
+D;232;1500;1667
+D;233;1500;1667
+D;234;1500;1667
+D;235;1500;1667
+D;236;1500;1667
+D;237;1500;1667
+D;238;1500;1667
+D;239;1500;1667
+D;240;1500;1667
+D;241;1500;1667
+D;242;1500;1667
+D;243;1500;1667
+D;244;1500;1667
+D;245;1500;1667
+D;246;1500;1667
+D;247;1500;1667
+D;248;1500;1667
+D;249;1500;1667
+D;250;1500;1667
+D;251;1500;1667
+D;252;1500;1667
+D;253;1500;1667
+D;254;1500;1667
+D;255;1500;1667
+D;256;1500;1667
+D;257;1500;1667
+D;258;1500;1667
+D;259;1500;1667
+D;260;1500;1667
+D;261;1500;1667
+D;262;1500;1667
+D;263;1500;1667
+D;264;1500;1667
+D;265;1500;1667
+D;266;1500;1667
+D;267;1500;1667
+D;268;1500;1667
+D;269;1500;1667
+D;270;1500;1667
+D;271;1500;1667
+D;272;1500;1667
+D;273;1500;1667
+D;274;1500;1667
+D;275;1500;1667
+D;276;1500;1667
+D;277;1500;1667
+D;278;1500;1667
+D;279;1500;1667
+D;280;1500;1667
+D;281;1500;1667
+D;282;1500;1667
+D;283;1500;1667
+D;284;1500;1667
+D;285;1500;1667
+D;286;1500;1667
+D;287;1500;1667
+D;288;1500;1667
+D;289;1500;1667
+D;290;1500;1667
+D;291;1500;1667
+D;292;1500;1667
+D;293;1500;1667
+D;294;1500;1667
+D;295;1500;1667
+D;296;1500;1667
+D;297;1500;1667
+D;298;1500;1667
+D;299;1500;1667
+D;300;1500;1667
+D;301;1500;1667
+D;302;1500;1667
+D;303;1500;1667
+D;304;1500;1667
+D;305;1500;1667
+D;306;1500;1667
+D;307;1500;1667
+D;308;1500;1667
+D;309;1500;1667
+D;310;1500;1667
+D;311;1500;1667
+D;312;1500;1667
+D;313;1500;1667
+D;314;1500;1667
+D;315;1500;1667
+D;316;1500;1667
+D;317;1500;1667
+D;318;1500;1667
+D;319;1500;1667
+D;320;1500;1667
+D;321;1500;1667
+D;322;1500;1667
+D;323;1500;1667
+# host_ms=50151 cmd: tasks
+D;324;1500;1667
+D;325;1500;1667
+D;326;1500;1667
+D;327;1500;1667
+D;328;1500;1667
+D;329;1500;1667
+D;330;1500;1667
+D;331;1500;1667
+D;332;1500;1667
+D;333;1500;1667
+D;334;1500;1667
+D;335;1500;1667
+D;336;1500;1667
+D;337;1500;1667
+D;338;1500;1667
+D;339;1500;1667
+ERR;unknown command, try 'help'
+D;340;1500;1667
+D;341;1500;1667
+D;342;1500;1667
+D;343;1500;1667
+D;344;1500;1667
+D;345;1500;1667
+D;346;1500;1667
+D;347;1500;1667
+D;348;1500;1667
+D;349;1500;1667
+D;350;1500;1667
+D;351;1500;1667
+D;352;1500;1667
+D;353;1500;1667
+D;354;1500;1667
+D;355;1500;1667
+D;356;1500;1667
+D;357;1500;1667
+D;358;1500;1667
+D;359;1500;1667
+D;360;1500;1667
+D;361;1500;1667
+D;362;1500;1667
+D;363;1500;1667
+D;364;1500;1667
+D;365;1500;1667
+D;366;1500;1667
+D;367;1500;1667
+D;368;1500;1667
+D;369;1500;1667
+D;370;1500;1667
+D;371;1500;1667
+D;372;1500;1667
+D;373;1500;1667
+D;374;1500;1667
+D;375;1500;1667
+D;376;1500;1667
+D;377;1500;1667
+D;378;1500;1667
+D;379;1500;1667
+D;380;1500;1667
+D;381;1500;1667
+D;382;1500;1667
+D;383;1500;1667
+D;384;1500;1667
+D;385;1500;1667
+D;386;1500;1667
+D;387;1500;1667
+D;388;1500;1667
+D;389;1500;1667
+D;390;1500;1667
+D;391;1500;1667
+D;392;1500;1667
+D;393;1500;1667
+D;394;1500;1667
+D;395;1500;1667
+D;396;1500;1667
+D;397;1500;1667
+D;398;1500;1667
+D;399;1500;1667
+D;400;1500;1667
+D;401;1500;1667
+D;402;1500;1667
+D;403;1500;1667
+D;404;1500;1667
+D;405;1500;1667
+D;406;1500;1667
+D;407;1500;1667
+D;408;1500;1667
+D;409;1500;1667
+D;410;1500;1667
+D;411;1500;1667
+D;412;1500;1667
+D;413;1500;1667
+D;414;1500;1667
+D;415;1500;1667
+D;416;1500;1667
+D;417;1500;1667
+D;418;1500;1667
+D;419;1500;1667
+D;420;1500;1667
+D;421;1500;1667
+D;422;1500;1667
+D;423;1500;1667
+D;424;1500;1667
+D;425;1500;1667
+D;426;1500;1667
+D;427;1500;1667
+D;428;1500;1667
+D;429;1500;1667
+TEL;410;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=100.0
+D;430;1500;1667
+D;431;1500;1667
+D;432;1500;1667
+D;433;1500;1667
+D;434;1500;1667
+D;435;1500;1667
+D;436;1500;1667
+D;437;1500;1667
+D;438;1500;1667
+D;439;1500;1667
+D;440;1500;1667
+D;441;1500;1667
+D;442;1500;1667
+D;443;1500;1667
+D;444;1500;1667
+D;445;1500;1667
+D;446;1500;1667
+D;447;1500;1667
+D;448;1500;1667
+D;449;1500;1667
+D;450;1500;1667
+D;451;1500;1667
+D;452;1500;1667
+D;453;1500;1667
+D;454;1500;1667
+D;455;1500;1667
+D;456;1500;1667
+D;457;1500;1667
+D;458;1500;1667
+D;459;1500;1667
+D;460;1500;1667
+D;461;1500;1667
+D;462;1500;1667
+D;463;1500;1667
+D;464;1500;1667
+D;465;1500;1667
+D;466;1500;1667
+D;467;1500;1667
+D;468;1500;1667
+D;469;1500;1667
+D;470;1500;1667
+D;471;1500;1667
+D;472;1500;1667
+D;473;1500;1667
+D;474;1500;1667
+D;475;1500;1667
+D;476;1500;1667
+D;477;1500;1667
+D;478;1500;1667
+D;479;1500;1667
+D;480;1500;1667
+D;481;1500;1667
+D;482;1500;1667
+D;483;1500;1667
+D;484;1500;1667
+D;485;1500;1667
+D;486;1500;1667
+D;487;1500;1667
+D;488;1500;1667
+D;489;1500;1667
+D;490;1500;1667
+D;491;1500;1667
+D;492;1500;1667
+D;493;1500;1667
+D;494;1500;1667
+D;495;1500;1667
+D;496;1500;1667
+D;497;1500;1667
+D;498;1500;1667
+D;499;1500;1667
+D;500;1500;1667
+D;501;1500;1667
+D;502;1500;1667
+D;503;1500;1667
+D;504;1500;1667
+D;505;1500;1667
+D;506;1500;1667
+D;507;1500;1667
+D;508;1500;1667
+D;509;1500;1667
+D;510;1500;1667
+D;511;1500;1667
+D;512;1500;1667
+D;513;1500;1667
+D;514;1500;1667
+D;515;1500;1667
+D;516;1500;1667
+D;517;1500;1667
+D;518;1500;1667
+D;519;1500;1667
+D;520;1500;1667
+D;521;1500;1667
+D;522;1500;1667
+D;523;1500;1667
+D;524;1500;1667
+D;525;1500;1667
+D;526;1500;1667
+D;527;1500;1667
+D;528;1500;1667
+D;529;1500;1667
+D;530;1500;1667
+D;531;1500;1667
+D;532;1500;1667
+D;533;1500;1667
+D;534;1500;1667
+D;535;1500;1667
+D;536;1500;1667
+D;537;1500;1667
+D;538;1500;1667
+D;539;1500;1667
+D;540;1500;1667
+D;541;1500;1667
+D;542;1500;1667
+D;543;1500;1667
+D;544;1500;1667
+D;545;1500;1667
+D;546;1500;1667
+D;547;1500;1667
+D;548;1500;1667
+D;549;1500;1667
+D;550;1500;1667
+D;551;1500;1667
+D;552;1500;1667
+D;553;1500;1667
+D;554;1500;1667
+D;555;1500;1667
+D;556;1500;1667
+D;557;1500;1667
+D;558;1500;1667
+D;559;1500;1667
+D;560;1500;1667
+D;561;1500;1667
+D;562;1500;1667
+D;563;1500;1667
+D;564;1500;1667
+D;565;1500;1667
+D;566;1500;1667
+D;567;1500;1667
+D;568;1500;1667
+D;569;1500;1667
+D;570;1500;1667
+D;571;1500;1667
+D;572;1500;1667
+D;573;1500;1667
+D;574;1500;1667
+D;575;1500;1667
+D;576;1500;1667
+D;577;1500;1667
+D;578;1500;1667
+D;579;1500;1667
+D;580;1500;1667
+D;581;1500;1667
+D;582;1500;1667
+D;583;1500;1667
+D;584;1500;1667
+D;585;1500;1667
+D;586;1500;1667
+D;587;1500;1667
+D;588;1500;1667
+D;589;1500;1667
+D;590;1500;1667
+D;591;1500;1667
+D;592;1500;1667
+D;593;1500;1667
+D;594;1500;1667
+D;595;1500;1667
+D;596;1500;1667
+D;597;1500;1667
+D;598;1500;1667
+D;599;1500;1667
+D;600;1500;1667
+D;601;1500;1667
+D;602;1500;1667
+D;603;1500;1667
+D;604;1500;1667
+D;605;1500;1667
+D;606;1500;1667
+D;607;1500;1667
+D;608;1500;1667
+D;609;1500;1667
+D;610;1500;1667
+D;611;1500;1667
+D;612;1500;1667
+D;613;1500;1667
+D;614;1500;1667
+D;615;1500;1667
+D;616;1500;1667
+D;617;1500;1667
+D;618;1500;1667
+D;619;1500;1667
+D;620;1500;1667
+D;621;1500;1667
+D;622;1500;1667
+D;623;1500;1667
+D;624;1500;1667
+D;625;1500;1667
+D;626;1500;1667
+D;627;1500;1667
+D;628;1500;1667
+D;629;1500;1667
+D;630;1500;1667
+D;631;1500;1667
+D;632;1500;1667
+D;633;1500;1667
+D;634;1500;1667
+D;635;1500;1667
+D;636;1500;1667
+D;637;1500;1667
+D;638;1500;1667
+D;639;1500;1667
+D;640;1500;1667
+D;641;1500;1667
+D;642;1500;1667
+D;643;1500;1667
+D;644;1500;1667
+D;645;1500;1667
+D;646;1500;1667
+D;647;1500;1667
+D;648;1500;1667
+D;649;1500;1667
+D;650;1500;1667
+D;651;1500;1667
+D;652;1500;1667
+D;653;1500;1667
+D;654;1500;1667
+D;655;1500;1667
+D;656;1500;1667
+D;657;1500;1667
+D;658;1500;1667
+D;659;1500;1667
+D;660;1500;1667
+D;661;1500;1667
+D;662;1500;1667
+D;663;1500;1667
+D;664;1500;1667
+D;665;1500;1667
+D;666;1500;1667
+D;667;1500;1667
+D;668;1500;1667
+D;669;1500;1667
+D;670;1500;1667
+D;671;1500;1667
+D;672;1500;1667
+D;673;1500;1667
+D;674;1500;1667
+D;675;1500;1667
+D;676;1500;1667
+D;677;1500;1667
+D;678;1500;1667
+D;679;1500;1667
+D;680;1500;1667
+D;681;1500;1667
+D;682;1500;1667
+D;683;1500;1667
+D;684;1500;1667
+D;685;1500;1667
+D;686;1500;1667
+D;687;1500;1667
+D;688;1500;1667
+D;689;1500;1667
+D;690;1500;1667
+D;691;1500;1667
+D;692;1500;1667
+D;693;1500;1667
+D;694;1500;1667
+D;695;1500;1667
+D;696;1500;1667
+D;697;1500;1667
+D;698;1500;1667
+D;699;1500;1667
+D;700;1500;1667
+D;701;1500;1667
+D;702;1500;1667
+D;703;1500;1667
+D;704;1500;1667
+D;705;1500;1667
+D;706;1500;1667
+D;707;1500;1667
+D;708;1500;1667
+D;709;1500;1667
+D;710;1500;1667
+D;711;1500;1667
+D;712;1500;1667
+D;713;1500;1667
+D;714;1500;1667
+D;715;1500;1667
+D;716;1500;1667
+D;717;1500;1667
+D;718;1500;1667
+D;719;1500;1667
+D;720;1500;1667
+D;721;1500;1667
+D;722;1500;1667
+D;723;1500;1667
+D;724;1500;1667
+D;725;1500;1667
+D;726;1500;1667
+D;727;1500;1667
+D;728;1500;1667
+D;729;1500;1667
+D;730;1500;1667
+D;731;1500;1667
+D;732;1500;1667
+D;733;1500;1667
+D;734;1500;1667
+D;735;1500;1667
+D;736;1500;1667
+D;737;1500;1667
+D;738;1500;1667
+D;739;1500;1667
+D;740;1500;1667
+D;741;1500;1667
+D;742;1500;1667
+D;743;1500;1667
+D;744;1500;1667
+D;745;1500;1667
+D;746;1500;1667
+D;747;1500;1667
+D;748;1500;1667
+D;749;1500;1667
+D;750;1500;1667
+D;751;1500;1667
+D;752;1500;1667
+D;753;1500;1667
+D;754;1500;1667
+D;755;1500;1667
+D;756;1500;1667
+D;757;1500;1667
+D;758;1500;1667
+D;759;1500;1667
+D;760;1500;1667
+D;761;1500;1667
+D;762;1500;1667
+D;763;1500;1667
+D;764;1500;1667
+D;765;1500;1667
+D;766;1500;1667
+D;767;1500;1667
+D;768;1500;1667
+D;769;1500;1667
+D;770;1500;1667
+D;771;1500;1667
+D;772;1500;1667
+D;773;1500;1667
+D;774;1500;1667
+D;775;1500;1667
+D;776;1500;1667
+D;777;1500;1667
+D;778;1500;1667
+D;779;1500;1667
+D;780;1500;1667
+D;781;1500;1667
+D;782;1500;1667
+D;783;1500;1667
+D;784;1500;1667
+D;785;1500;1667
+D;786;1500;1667
+D;787;1500;1667
+D;788;1500;1667
+D;789;1500;1667
+D;790;1500;1667
+D;791;1500;1667
+D;792;1500;1667
+D;793;1500;1667
+D;794;1500;1667
+D;795;1500;1667
+D;796;1500;1667
+D;797;1500;1667
+D;798;1500;1667
+D;799;1500;1667
+D;800;1500;1667
+D;801;1500;1667
+D;802;1500;1667
+D;803;1500;1667
+D;804;1500;1667
+TEL;411;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=100.0
+D;805;1500;1667
+D;806;1500;1667
+D;807;1500;1667
+D;808;1500;1667
+D;809;1500;1667
+D;810;1500;1667
+D;811;1500;1667
+D;812;1500;1667
+D;813;1500;1667
+D;814;1500;1667
+D;815;1500;1667
+D;816;1500;1667
+D;817;1500;1667
+D;818;1500;1667
+D;819;1500;1667
+D;820;1500;1667
+D;821;1500;1667
+D;822;1500;1667
+D;823;1500;1667
+D;824;1500;1667
+D;825;1500;1667
+D;826;1500;1667
+D;827;1500;1667
+D;828;1500;1667
+D;829;1500;1667
+D;830;1500;1667
+D;831;1500;1667
+D;832;1500;1667
+D;833;1500;1667
+D;834;1500;1667
+D;835;1500;1667
+D;836;1500;1667
+D;837;1500;1667
+D;838;1500;1667
+D;839;1500;1667
+D;840;1500;1667
+D;841;1500;1667
+D;842;1500;1667
+D;843;1500;1667
+D;844;1500;1667
+D;845;1500;1667
+D;846;1500;1667
+D;847;1500;1667
+D;848;1500;1667
+D;849;1500;1667
+D;850;1500;1667
+D;851;1500;1667
+D;852;1500;1667
+D;853;1500;1667
+D;854;1500;1667
+D;855;1500;1667
+D;856;1500;1667
+D;857;1500;1667
+D;858;1500;1667
+D;859;1500;1667
+D;860;1500;1667
+D;861;1500;1667
+D;862;1500;1667
+D;863;1500;1667
+D;864;1500;1667
+D;865;1500;1667
+D;866;1500;1667
+D;867;1500;1667
+D;868;1500;1667
+D;869;1500;1667
+D;870;1500;1667
+D;871;1500;1667
+D;872;1500;1667
+D;873;1500;1667
+D;874;1500;1667
+D;875;1500;1667
+D;876;1500;1667
+D;877;1500;1667
+D;878;1500;1667
+D;879;1500;1667
+D;880;1500;1667
+D;881;1500;1667
+D;882;1500;1667
+D;883;1500;1667
+D;884;1500;1667
+D;885;1500;1667
+D;886;1500;1667
+D;887;1500;1667
+D;888;1500;1667
+D;889;1500;1667
+D;890;1500;1667
+D;891;1500;1667
+# host_ms=51662 cmd: rec check
+D;892;1500;1667
+D;893;1500;1667
+D;894;1500;1667
+D;895;1500;1667
+D;896;1500;1667
+D;897;1500;1667
+D;898;1500;1667
+D;899;1500;1667
+D;900;1500;1667
+D;901;1500;1667
+D;902;1500;1667
+D;903;1500;1667
+D;904;1500;1667
+D;905;1500;1667
+OK
+D;906;1500;1667
+D;907;1500;1667
+D;908;1500;1667
+D;909;1500;1667
+D;910;1500;1667
+D;911;1500;1667
+D;912;1500;1667
+D;913;1500;1667
+D;914;1500;1667
+D;915;1500;1667
+D;916;1500;1667
+D;917;1500;1667
+D;918;1500;1667
+D;919;1500;1667
+D;920;1500;1667
+D;921;1500;1667
+D;922;1500;1667
+D;923;1500;1667
+D;924;1500;1667
+D;925;1500;1667
+D;926;1500;1667
+D;927;1500;1667
+D;928;1500;1667
+D;929;1500;1667
+D;930;1500;1667
+D;931;1500;1667
+D;932;1500;1667
+D;933;1500;1667
+D;934;1500;1667
+D;935;1500;1667
+D;936;1500;1667
+D;937;1500;1667
+D;938;1500;1667
+D;939;1500;1667
+D;940;1500;1667
+D;941;1500;1667
+D;942;1500;1667
+D;943;1500;1667
+D;944;1500;1667
+D;945;1500;1667
+D;946;1500;1667
+D;947;1500;1667
+D;948;1500;1667
+D;949;1500;1667
+D;950;1500;1667
+D;951;1500;1667
+D;952;1500;1667
+D;953;1500;1667
+D;954;1500;1667
+D;955;1500;1667
+D;956;1500;1667
+D;957;1500;1667
+D;958;1500;1667
+D;959;1500;1667
+D;960;1500;1667
+D;961;1500;1667
+D;962;1500;1667
+D;963;1500;1667
+D;964;1500;1667
+D;965;1500;1667
+D;966;1500;1667
+D;967;1500;1667
+D;968;1500;1667
+D;969;1500;1667
+D;970;1500;1667
+D;971;1500;1667
+D;972;1500;1667
+D;973;1500;1667
+D;974;1500;1667
+D;975;1500;1667
+D;976;1500;1667
+D;977;1500;1667
+D;978;1500;1667
+D;979;1500;1667
+D;980;1500;1667
+D;981;1500;1667
+D;982;1500;1667
+D;983;1500;1667
+D;984;1500;1667
+D;985;1500;1667
+D;986;1500;1667
+D;987;1500;1667
+D;988;1500;1667
+D;989;1500;1667
+D;990;1500;1667
+D;991;1500;1667
+D;992;1500;1667
+D;993;1500;1667
+D;994;1500;1667
+D;995;1500;1667
+D;996;1500;1667
+D;997;1500;1667
+D;998;1500;1667
+D;999;1500;1667
+D;1000;1500;1667
+D;1001;1500;1667
+D;1002;1500;1667
+D;1003;1500;1667
+D;1004;1500;1667
+D;1005;1500;1667
+D;1006;1500;1667
+D;1007;1500;1667
+D;1008;1500;1667
+D;1009;1500;1667
+D;1010;1500;1667
+D;1011;1500;1667
+D;1012;1500;1667
+D;1013;1500;1667
+D;1014;1500;1667
+D;1015;1500;1667
+D;1016;1500;1667
+D;1017;1500;1667
+D;1018;1500;1667
+D;1019;1500;1667
+D;1020;1500;1667
+D;1021;1500;1667
+D;1022;1500;1667
+D;1023;1500;1667
+D;1024;1500;1667
+D;1025;1500;1667
+D;1026;1500;1667
+D;1027;1500;1667
+D;1028;1500;1667
+D;1029;1500;1667
+D;1030;1500;1667
+D;1031;1500;1667
+D;1032;1500;1667
+D;1033;1500;1667
+D;1034;1500;1667
+D;1035;1500;1667
+D;1036;1500;1667
+D;1037;1500;1667
+D;1038;1500;1667
+D;1039;1500;1667
+D;1040;1500;1667
+D;1041;1500;1667
+D;1042;1500;1667
+D;1043;1500;1667
+D;1044;1500;1667
+D;1045;1500;1667
+D;1046;1500;1667
+D;1047;1500;1667
+D;1048;1500;1667
+D;1049;1500;1667
+D;1050;1500;1667
+D;1051;1500;1667
+D;1052;1500;1667
+D;1053;1500;1667
+D;1054;1500;1667
+D;1055;1500;1667
+D;1056;1500;1667
+D;1057;1500;1667
+D;1058;1500;1667
+D;1059;1500;1667
+D;1060;1500;1667
+D;1061;1500;1667
+D;1062;1500;1667
+D;1063;1500;1667
+D;1064;1500;1667
+D;1065;1500;1667
+D;1066;1500;1667
+D;1067;1500;1667
+D;1068;1500;1667
+D;1069;1500;1667
+D;1070;1500;1667
+D;1071;1500;1667
+D;1072;1500;1667
+D;1073;1500;1667
+D;1074;1500;1667
+D;1075;1500;1667
+D;1076;1500;1667
+D;1077;1500;1667
+D;1078;1500;1667
+D;1079;1500;1667
+D;1080;1500;1667
+D;1081;1500;1667
+# host_ms=52171 cmd: uart poll
+D;1082;1500;1667
+D;1083;1500;1667
+D;1084;1500;1667
+D;1085;1500;1667
+D;1086;1500;1667
+D;1087;1500;1667
+D;1088;1500;1667
+D;1089;1500;1667
+D;1090;1500;1667
+D;1091;1500;1667
+D;1092;1500;1667
+D;1093;1500;1667
+D;1094;1500;1667
+OK
+# host_ms=52685 cmd: stats reset
+# host_ms=52995 cmd: dump
+ERR;unknown command, try 'help'
+# host_ms=53058 flood 'ping' for 3000 ms
+PONG t_us=413408859
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=413436852
+PONG t_us=413447762
+PONG t_us=413458889
+ERR;unknown command, try 'help'
+PONG t_us=413475534
+PONG t_us=413486664
+PONG t_us=413497962
+ERR;unknown command, try 'help'
+PONG t_us=413531106
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=413564430
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=413658853
+PONG t_us=413664613
+PONG t_us=413675547
+PONG t_us=413678714
+ERR;unknown command, try 'help'
+PONG t_us=413696181
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=413731329
+PONG t_us=413734464
+ERR;unknown command, try 'help'
+PONG t_us=413765555
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=413807445
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=413875692
+ERR;unknown command, try 'help'
+PONG t_us=413897776
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=413964654
+PONG t_us=413975653
+ERR;unknown command, try 'help'
+PONG t_us=413997858
+PONG t_us=414003598
+PONG t_us=414014594
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=414068552
+ERR;unknown command, try 'help'
+PONG t_us=414098071
+PONG t_us=414114478
+PONG t_us=414117629
+ERR;unknown command, try 'help'
+PONG t_us=414135088
+ERR;unknown command, try 'help'
+PONG t_us=414159161
+ERR;unknown command, try 'help'
+PONG t_us=414179556
+PONG t_us=414192226
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=414308880
+PONG t_us=414312037
+PONG t_us=414315173
+ERR;unknown command, try 'help'
+PONG t_us=414347215
+PONG t_us=414375442
+PONG t_us=414378579
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=414451099
+PONG t_us=414470028
+PONG t_us=414473179
+PONG t_us=414476312
+ERR;unknown command, try 'help'
+PONG t_us=414495970
+PONG t_us=414499131
+PONG t_us=414514532
+PONG t_us=414517690
+PONG t_us=414536535
+PONG t_us=414539679
+PONG t_us=414558964
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=414608956
+PONG t_us=414612105
+ERR;unknown command, try 'help'
+PONG t_us=414647257
+PONG t_us=414650394
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=414707308
+PONG t_us=414731200
+PONG t_us=414734271
+PONG t_us=414737406
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=414769937
+PONG t_us=414773093
+ERR;unknown command, try 'help'
+PONG t_us=414796082
+PONG t_us=414808683
+PONG t_us=414811833
+PONG t_us=414814983
+PONG t_us=414831227
+PONG t_us=414834274
+PONG t_us=414858948
+PONG t_us=414864703
+PONG t_us=414886697
+PONG t_us=414889828
+PONG t_us=414892974
+ERR;unknown command, try 'help'
+PONG t_us=414926463
+PONG t_us=414947636
+PONG t_us=414950700
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=415007550
+ERR;unknown command, try 'help'
+PONG t_us=415029577
+PONG t_us=415032728
+PONG t_us=415047742
+PONG t_us=415050798
+PONG t_us=415053937
+PONG t_us=415070024
+PONG t_us=415073164
+ERR;unknown command, try 'help'
+PONG t_us=415092097
+PONG t_us=415095227
+PONG t_us=415098359
+PONG t_us=415119844
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=415164342
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=415187255
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=415230982
+ERR;unknown command, try 'help'
+PONG t_us=415258798
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=415308615
+PONG t_us=415311772
+PONG t_us=415319892
+PONG t_us=415331174
+PONG t_us=415334321
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=415397769
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=415436739
+PONG t_us=415439802
+PONG t_us=415453329
+PONG t_us=415456466
+PONG t_us=415470061
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=415564441
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=415697575
+ERR;unknown command, try 'help'
+PONG t_us=415714440
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=415734904
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=415768767
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=415812719
+PONG t_us=415831145
+PONG t_us=415834208
+# host_ms=56061 flood sent=1840
+# host_ms=56062 cmd: dump
+# host_ms=56124 flood 'ping' for 3000 ms
+PONG t_us=415847726
+PONG t_us=415850866
+PONG t_us=415864365
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=415922835
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=415975262
+PONG t_us=415997825
+PONG t_us=416019899
+PONG t_us=416025687
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=416070073
+PONG t_us=416073202
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=416104344
+PONG t_us=416122973
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=416272067
+ERR;unknown command, try 'help'
+PONG t_us=416290713
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=416336350
+PONG t_us=416339482
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=416373993
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=416407231
+PONG t_us=416414491
+PONG t_us=416417636
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=416525558
+PONG t_us=416528709
+PONG t_us=416531830
+PONG t_us=416553263
+PONG t_us=416556395
+ERR;unknown command, try 'help'
+PONG t_us=416586772
+PONG t_us=416589913
+ERR;unknown command, try 'help'
+PONG t_us=416626406
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=416694188
+ERR;unknown command, try 'help'
+PONG t_us=416726470
+PONG t_us=416729623
+PONG t_us=416753295
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=416819858
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=416857094
+PONG t_us=416886425
+PONG t_us=416889563
+PONG t_us=416892623
+PONG t_us=416895778
+PONG t_us=416914396
+ERR;unknown command, try 'help'
+PONG t_us=416936555
+PONG t_us=416939708
+PONG t_us=416964369
+PONG t_us=416967509
+ERR;unknown command, try 'help'
+PONG t_us=417004160
+ERR;unknown command, try 'help'
+PONG t_us=417034973
+PONG t_us=417038127
+PONG t_us=417064364
+PONG t_us=417067504
+PONG t_us=417070666
+PONG t_us=417073804
+PONG t_us=417097524
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=417129300
+PONG t_us=417132451
+ERR;unknown command, try 'help'
+PONG t_us=417175163
+PONG t_us=417178284
+PONG t_us=417197442
+ERR;unknown command, try 'help'
+PONG t_us=417219870
+PONG t_us=417225650
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=417253173
+PONG t_us=417256222
+PONG t_us=417269895
+PONG t_us=417273077
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=417314280
+ERR;unknown command, try 'help'
+PONG t_us=417325302
+PONG t_us=417328453
+ERR;unknown command, try 'help'
+PONG t_us=417358838
+ERR;unknown command, try 'help'
+PONG t_us=417386424
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=417430904
+PONG t_us=417434073
+PONG t_us=417437207
+PONG t_us=417453112
+PONG t_us=417456257
+PONG t_us=417459390
+PONG t_us=417475340
+PONG t_us=417478465
+PONG t_us=417497724
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=417547509
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=417607257
+PONG t_us=417636267
+PONG t_us=417639413
+PONG t_us=417669315
+PONG t_us=417672452
+PONG t_us=417675582
+PONG t_us=417678733
+ERR;unknown command, try 'help'
+PONG t_us=417704070
+PONG t_us=417707211
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=417752967
+PONG t_us=417756117
+PONG t_us=417759190
+PONG t_us=417783352
+PONG t_us=417786495
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=417829539
+ERR;unknown command, try 'help'
+PONG t_us=417847363
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=417890185
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=417930659
+PONG t_us=417947660
+PONG t_us=417950796
+PONG t_us=417964152
+PONG t_us=417967294
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=418016066
+PONG t_us=418019204
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=418085988
+PONG t_us=418089162
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=418136384
+PONG t_us=418139524
+ERR;unknown command, try 'help'
+PONG t_us=418165175
+PONG t_us=418183362
+PONG t_us=418186501
+ERR;unknown command, try 'help'
+PONG t_us=418204074
+PONG t_us=418219572
+PONG t_us=418243634
+PONG t_us=418246781
+PONG t_us=418264170
+PONG t_us=418267301
+PONG t_us=418291735
+PONG t_us=418294800
+PONG t_us=418319861
+ERR;unknown command, try 'help'
+PONG t_us=418353163
+PONG t_us=418356300
+PONG t_us=418359453
+PONG t_us=418386441
+ERR;unknown command, try 'help'
+PONG t_us=418393711
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=418452953
+PONG t_us=418486341
+PONG t_us=418489482
+PONG t_us=418492633
+# host_ms=59170 flood sent=1850
+# host_ms=59199 cmd: dump
+# host_ms=59263 flood 'ping' for 3000 ms
+PONG t_us=418519596
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=418553025
+PONG t_us=418556183
+PONG t_us=418559321
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=418619647
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=418655118
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=418703662
+PONG t_us=418706792
+PONG t_us=418709910
+PONG t_us=418730808
+PONG t_us=418733959
+PONG t_us=418737114
+PONG t_us=418753090
+PONG t_us=418756227
+PONG t_us=418759361
+ERR;unknown command, try 'help'
+PONG t_us=418779122
+ERR;unknown command, try 'help'
+PONG t_us=418814107
+PONG t_us=418817257
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=418847520
+PONG t_us=418850676
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=418897455
+PONG t_us=418919521
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=418997442
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=419034748
+PONG t_us=419037884
+PONG t_us=419063959
+PONG t_us=419067106
+ERR;unknown command, try 'help'
+PONG t_us=419103970
+PONG t_us=419125111
+PONG t_us=419128259
+PONG t_us=419131395
+ERR;unknown command, try 'help'
+PONG t_us=419156805
+PONG t_us=419159941
+PONG t_us=419183305
+PONG t_us=419186451
+PONG t_us=419189589
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=419216240
+PONG t_us=419230684
+PONG t_us=419233818
+PONG t_us=419236967
+ERR;unknown command, try 'help'
+PONG t_us=419256791
+PONG t_us=419259926
+PONG t_us=419275110
+PONG t_us=419278265
+PONG t_us=419291870
+PONG t_us=419295025
+PONG t_us=419298171
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=419325315
+PONG t_us=419328390
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=419364089
+PONG t_us=419367222
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=419397621
+ERR;unknown command, try 'help'
+PONG t_us=419412430
+PONG t_us=419425196
+PONG t_us=419428347
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=419467987
+ERR;unknown command, try 'help'
+PONG t_us=419490308
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=419534799
+PONG t_us=419552892
+PONG t_us=419556049
+PONG t_us=419575315
+PONG t_us=419578445
+PONG t_us=419591826
+PONG t_us=419594976
+PONG t_us=419598122
+PONG t_us=419603971
+PONG t_us=419607124
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=419669686
+PONG t_us=419672824
+PONG t_us=419683406
+PONG t_us=419691819
+PONG t_us=419694962
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=419730719
+PONG t_us=419733875
+ERR;unknown command, try 'help'
+PONG t_us=419753051
+PONG t_us=419756179
+PONG t_us=419764517
+PONG t_us=419767661
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=419818217
+PONG t_us=419830728
+PONG t_us=419833881
+ERR;unknown command, try 'help'
+PONG t_us=419853073
+PONG t_us=419864219
+PONG t_us=419867362
+PONG t_us=419875237
+PONG t_us=419878363
+PONG t_us=419884079
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=419914244
+PONG t_us=419917369
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=419958434
+ERR;unknown command, try 'help'
+PONG t_us=420008633
+PONG t_us=420011778
+PONG t_us=420014918
+PONG t_us=420036522
+PONG t_us=420039667
+PONG t_us=420064253
+ERR;unknown command, try 'help'
+PONG t_us=420091941
+PONG t_us=420095083
+PONG t_us=420098211
+PONG t_us=420114243
+PONG t_us=420117369
+ERR;unknown command, try 'help'
+PONG t_us=420143601
+ERR;unknown command, try 'help'
+PONG t_us=420164203
+PONG t_us=420167334
+PONG t_us=420170467
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=420208644
+PONG t_us=420211784
+PONG t_us=420214920
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=420268119
+PONG t_us=420271281
+PONG t_us=420286324
+PONG t_us=420289456
+PONG t_us=420292589
+PONG t_us=420303578
+PONG t_us=420306709
+PONG t_us=420309842
+ERR;unknown command, try 'help'
+PONG t_us=420330941
+PONG t_us=420334088
+ERR;unknown command, try 'help'
+PONG t_us=420353237
+PONG t_us=420356363
+PONG t_us=420364127
+PONG t_us=420375333
+PONG t_us=420378467
+PONG t_us=420392069
+ERR;unknown command, try 'help'
+PONG t_us=420408566
+PONG t_us=420411629
+ERR;unknown command, try 'help'
+PONG t_us=420430820
+PONG t_us=420433968
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=420463903
+PONG t_us=420467053
+PONG t_us=420475431
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=420514199
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=420565266
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=420653191
+PONG t_us=420656321
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=420679068
+PONG t_us=420697388
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=420726190
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=420758576
+PONG t_us=420764275
+ERR;unknown command, try 'help'
+PONG t_us=420779280
+PONG t_us=420791986
+PONG t_us=420795135
+PONG t_us=420808490
+PONG t_us=420811641
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=420891875
+PONG t_us=420895027
+PONG t_us=420908527
+PONG t_us=420911586
+PONG t_us=420925276
+PONG t_us=420928407
+ERR;unknown command, try 'help'
+PONG t_us=420958611
+ERR;unknown command, try 'help'
+PONG t_us=420979096
+PONG t_us=420991875
+PONG t_us=420995030
+ERR;unknown command, try 'help'
+PONG t_us=421012386
+ERR;unknown command, try 'help'
+PONG t_us=421028971
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=421075080
+PONG t_us=421078211
+ERR;unknown command, try 'help'
+PONG t_us=421095878
+PONG t_us=421108501
+PONG t_us=421111640
+PONG t_us=421125147
+ERR;unknown command, try 'help'
+PONG t_us=421136350
+ERR;unknown command, try 'help'
+PONG t_us=421153085
+PONG t_us=421156227
+PONG t_us=421175364
+PONG t_us=421178495
+PONG t_us=421197478
+ERR;unknown command, try 'help'
+PONG t_us=421225397
+PONG t_us=421228538
+PONG t_us=421231610
+PONG t_us=421253213
+PONG t_us=421256284
+PONG t_us=421259437
+PONG t_us=421283572
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+# host_ms=62273 flood sent=1700
+PONG t_us=421430908
+PONG t_us=421434066
+PONG t_us=421452856
+PONG t_us=421455987
+PONG t_us=421459137
+ERR;unknown command, try 'help'
+PONG t_us=421503653
+PONG t_us=421506778
+ERR;unknown command, try 'help'
+PONG t_us=421534775
+PONG t_us=421558648
+PONG t_us=421564442
+PONG t_us=421586413
+PONG t_us=421589552
+PONG t_us=421592627
+PONG t_us=421614048
+PONG t_us=421617180
+ERR;unknown command, try 'help'
+PONG t_us=421647544
+PONG t_us=421691851
+PONG t_us=421694982
+PONG t_us=421713950
+PONG t_us=421717102
+PONG t_us=421723141
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=421808577
+PONG t_us=421811720
+PONG t_us=421814872
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=421916252
+PONG t_us=421943587
+PONG t_us=421946741
+PONG t_us=421949875
+PONG t_us=421975362
+PONG t_us=421978497
+PONG t_us=422008240
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=422047320
+PONG t_us=422050455
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=422108593
+PONG t_us=422111737
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=422207368
+PONG t_us=422230685
+PONG t_us=422233838
+PONG t_us=422236956
+ERR;unknown command, try 'help'
+PONG t_us=422268100
+PONG t_us=422271223
+ERR;unknown command, try 'help'
+PONG t_us=422303777
+PONG t_us=422330346
+PONG t_us=422333483
+PONG t_us=422364038
+PONG t_us=422367173
+PONG t_us=422370304
+PONG t_us=422373377
+ERR;unknown command, try 'help'
+PONG t_us=422403963
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=422503874
+PONG t_us=422530594
+PONG t_us=422533736
+PONG t_us=422536883
+ERR;unknown command, try 'help'
+PONG t_us=422564979
+ERR;unknown command, try 'help'
+PONG t_us=422587279
+ERR;unknown command, try 'help'
+PONG t_us=422613739
+PONG t_us=422616889
+PONG t_us=422625201
+PONG t_us=422628346
+PONG t_us=422636196
+PONG t_us=422639347
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=422714029
+PONG t_us=422717167
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=422753100
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=422812491
+PONG t_us=422825249
+ERR;unknown command, try 'help'
+PONG t_us=422843428
+ERR;unknown command, try 'help'
+PONG t_us=422869687
+PONG t_us=422891512
+PONG t_us=422894661
+PONG t_us=422914126
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=422969569
+PONG t_us=422972725
+PONG t_us=422975875
+PONG t_us=422997224
+ERR;unknown command, try 'help'
+PONG t_us=423025232
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=423078895
+PONG t_us=423097395
+ERR;unknown command, try 'help'
+PONG t_us=423114058
+PONG t_us=423117178
+ERR;unknown command, try 'help'
+PONG t_us=423130691
+PONG t_us=423133826
+PONG t_us=423152874
+PONG t_us=423156030
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=423207674
+ERR;unknown command, try 'help'
+PONG t_us=423225968
+ERR;unknown command, try 'help'
+ERR;unknown command, try 'help'
+PONG t_us=423256808
+ERR;unknown command, try 'help'
+PONG t_us=423267868
+ERR;unknown command, try 'help'
+PONG t_us=423291895
+# host_ms=63286 cmd: stats
+STAT name=ctrl n=522 min_us=2544.1 avg_us=2616.3 max_us=2736.3
+STAT name=imu_read n=522 min_us=1986.2 avg_us=2036.7 max_us=2058.0
+STAT name=fusion n=523 min_us=345.8 avg_us=354.3 max_us=375.3
+STAT name=adc n=523 min_us=49.6 avg_us=51.2 max_us=51.7
+STAT name=cli n=899 min_us=2495.9 avg_us=3468.2 max_us=6461.2
+STAT name=cmd_latency n=899 min_us=392.8 avg_us=8875.9 max_us=299523.3
+JIT name=ctrl n=524 period_us=20000 min_us=-350.8 max_us=80.8 missed=0 over_tol=0 p99_le_us=100
+HIST name=ctrl le50=437 le100=87 le250=0 le500=1 le1000=0 le2000=0 le5000=0 le10000=0 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=100.0 max_pct=0.0
+CNT btn=115 btn_bounce=344 i2c_err=0 imu_bad=0 flash_err=0 rx=134392 ore=0 ring_ovf=65009 ring_max=127 ev=318 ev_drop=0 tick_fix=2440 os_heal=4
+STACK used=936 reserved=1536
+HEAP arena=0 used=0 free=0
+OSHEAP free=176 min_ever_free=176 total=7168
+CFG fw=lab3-10-g08b691f mode=MIRROR rate_hz=50 telp=1000 btn=test evlog=1 rtos=FreeRTOS-V11.1.0 tick_hz=1000
+# host_ms=64793 cmd: stats
+STAT name=ctrl n=597 min_us=2544.1 avg_us=2619.9 max_us=2736.3
+STAT name=imu_read n=597 min_us=1986.2 avg_us=2039.3 max_us=2058.0
+STAT name=fusion n=598 min_us=345.8 avg_us=354.8 max_us=375.3
+STAT name=adc n=599 min_us=49.6 avg_us=51.2 max_us=51.7
+STAT name=cli n=900 min_us=2495.9 avg_us=3625.9 max_us=145413.2
+STAT name=cmd_latency n=900 min_us=392.8 avg_us=10371.8 max_us=1355165.4
+JIT name=ctrl n=599 period_us=20000 min_us=-350.8 max_us=80.8 missed=0 over_tol=0 p99_le_us=100
+HIST name=ctrl le50=501 le100=98 le250=0 le500=1 le1000=0 le2000=0 le5000=0 le10000=0 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=100.0 max_pct=0.0
+CNT btn=115 btn_bounce=344 i2c_err=0 imu_bad=0 flash_err=0 rx=134399 ore=0 ring_ovf=65009 ring_max=127 ev=318 ev_drop=0 tick_fix=2590 os_heal=4
+STACK used=936 reserved=1536
+HEAP arena=0 used=0 free=0
+OSHEAP free=176 min_ever_free=176 total=7168
+CFG fw=lab3-10-g08b691f mode=MIRROR rate_hz=50 telp=1000 btn=test evlog=1 rtos=FreeRTOS-V11.1.0 tick_hz=1000
+# host_ms=66303 cmd: uart irq
+OK
+EVT t_us=412526410 name=uart_rx_mode arg=0
+EVT t_us=426486965 name=uart_rx_mode arg=1
+TEL;426;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=100.0
+D;1095;1500;1667
+D;1096;1500;1667
+D;1097;1500;1667
+D;1098;1500;1667
+D;1099;1500;1667
+D;1100;1500;1667
+D;1101;1500;1667
+D;1102;1500;1667
+D;1103;1500;1667
+D;1104;1500;1667
+D;1105;1500;1667
+D;1106;1500;1667
+D;1107;1500;1667
+D;1108;1500;1667
+D;1109;1500;1667
+D;1110;1500;1667
+D;1111;1500;1667
+D;1112;1500;1667
+D;1113;1500;1667
+D;1114;1500;1667
+D;1115;1500;1667
+D;1116;1500;1667
+D;1117;1500;1667
+D;1118;1500;1667
+D;1119;1500;1667
+D;1120;1500;1667
+D;1121;1500;1667
+D;1122;1500;1667
+D;1123;1500;1667
+D;1124;1500;1667
+D;1125;1500;1667
+D;1126;1500;1667
+D;1127;1500;1667
+D;1128;1500;1667
+D;1129;1500;1667
+D;1130;1500;1667
+D;1131;1500;1667
+D;1132;1500;1667
+D;1133;1500;1667
+D;1134;1500;1667
+D;1135;1500;1667
+D;1136;1500;1667
+D;1137;1500;1667
+D;1138;1500;1667
+D;1139;1500;1667
+D;1140;1500;1667
+D;1141;1500;1667
+D;1142;1500;1667
+D;1143;1500;1667
+D;1144;1500;1667
+D;1145;1500;1667
+D;1146;1500;1667
+D;1147;1500;1667
+D;1148;1500;1667
+D;1149;1500;1667
+D;1150;1500;1667
+D;1151;1500;1667
+D;1152;1500;1667
+D;1153;1500;1667
+D;1154;1500;1667
+D;1155;1500;1667
+D;1156;1500;1667
+D;1157;1500;1667
+D;1158;1500;1667
+D;1159;1500;1667
+D;1160;1500;1667
+D;1161;1500;1667
+D;1162;1500;1667
+D;1163;1500;1667
+D;1164;1500;1667
+D;1165;1500;1667
+D;1166;1500;1667
+D;1167;1500;1667
+D;1168;1500;1667
+D;1169;1500;1667
+D;1170;1500;1667
+D;1171;1500;1667
+D;1172;1500;1667
+D;1173;1500;1667
+D;1174;1500;1667
+D;1175;1500;1667
+D;1176;1500;1667
+D;1177;1500;1667
+D;1178;1500;1667
+D;1179;1500;1667
+D;1180;1500;1667
+D;1181;1500;1667
+D;1182;1500;1667
+D;1183;1500;1667
+D;1184;1500;1667
+D;1185;1500;1667
+D;1186;1500;1667
+D;1187;1500;1667
+D;1188;1500;1667
+D;1189;1500;1667
+D;1190;1500;1667
+D;1191;1500;1667
+D;1192;1500;1667
+D;1193;1500;1667
+D;1194;1500;1667
+D;1195;1500;1667
+D;1196;1500;1667
+D;1197;1500;1667
+D;1198;1500;1667
+D;1199;1500;1667
+D;1200;1500;1667
+D;1201;1500;1667
+D;1202;1500;1667
+D;1203;1500;1667
+D;1204;1500;1667
+D;1205;1500;1667
+D;1206;1500;1667
+D;1207;1500;1667
+D;1208;1500;1667
+D;1209;1500;1667
+D;1210;1500;1667
+D;1211;1500;1667
+D;1212;1500;1667
+D;1213;1500;1667
+D;1214;1500;1667
+D;1215;1500;1667
+D;1216;1500;1667
+D;1217;1500;1667
+D;1218;1500;1667
+D;1219;1500;1667
+D;1220;1500;1667
+D;1221;1500;1667
+D;1222;1500;1667
+D;1223;1500;1667
+D;1224;1500;1667
+D;1225;1500;1667
+D;1226;1500;1667
+D;1227;1500;1667
+D;1228;1500;1667
+D;1229;1500;1667
+D;1230;1500;1667
+D;1231;1500;1667
+D;1232;1500;1667
+D;1233;1500;1667
+D;1234;1500;1667
+D;1235;1500;1667
+D;1236;1500;1667
+D;1237;1500;1667
+D;1238;1500;1667
+D;1239;1500;1667
+D;1240;1500;1667
+D;1241;1500;1667
+D;1242;1500;1667
+D;1243;1500;1667
+D;1244;1500;1667
+D;1245;1500;1667
+D;1246;1500;1667
+D;1247;1500;1667
+D;1248;1500;1667
+D;1249;1500;1667
+D;1250;1500;1667
+D;1251;1500;1667
+D;1252;1500;1667
+D;1253;1500;1667
+D;1254;1500;1667
+D;1255;1500;1667
+D;1256;1500;1667
+D;1257;1500;1667
+D;1258;1500;1667
+D;1259;1500;1667
+# host_ms=66815 cmd: uart irq
+D;1260;1500;1667
+D;1261;1500;1667
+D;1262;1500;1667
+D;1263;1500;1667
+D;1264;1500;1667
+D;1265;1500;1667
+D;1266;1500;1667
+D;1267;1500;1667
+D;1268;1500;1667
+D;1269;1500;1667
+OK
+EVT t_us=426992750 name=uart_rx_mode arg=1
+D;1270;1500;1667
+D;1271;1500;1667
+D;1272;1500;1667
+D;1273;1500;1667
+D;1274;1500;1667
+D;1275;1500;1667
+D;1276;1500;1667
+D;1277;1500;1667
+D;1278;1500;1667
+D;1279;1500;1667
+D;1280;1500;1667
+D;1281;1500;1667
+D;1282;1500;1667
+D;1283;1500;1667
+D;1284;1500;1667
+D;1285;1500;1667
+D;1286;1500;1667
+D;1287;1500;1667
+D;1288;1500;1667
+D;1289;1500;1667
+D;1290;1500;1667
+D;1291;1500;1667
+D;1292;1500;1667
+D;1293;1500;1667
+D;1294;1500;1667
+D;1295;1500;1667
+D;1296;1500;1667
+D;1297;1500;1667
+D;1298;1500;1667
+D;1299;1500;1667
+D;1300;1500;1667
+D;1301;1500;1667
+D;1302;1500;1667
+D;1303;1500;1667
+D;1304;1500;1667
+D;1305;1500;1667
+D;1306;1500;1667
+D;1307;1500;1667
+D;1308;1500;1667
+D;1309;1500;1667
+D;1310;1500;1667
+D;1311;1500;1667
+D;1312;1500;1667
+D;1313;1500;1667
+D;1314;1500;1667
+D;1315;1500;1667
+D;1316;1500;1667
+D;1317;1500;1667
+D;1318;1500;1667
+D;1319;1500;1667
+D;1320;1500;1667
+D;1321;1500;1667
+D;1322;1500;1667
+D;1323;1500;1667
+D;1324;1500;1667
+D;1325;1500;1667
+D;1326;1500;1667
+D;1327;1500;1667
+D;1328;1500;1667
+D;1329;1500;1667
+D;1330;1500;1667
+D;1331;1500;1667
+D;1332;1500;1667
+D;1333;1500;1667
+D;1334;1500;1667
+D;1335;1500;1667
+D;1336;1500;1667
+D;1337;1500;1667
+D;1338;1500;1667
+D;1339;1500;1667
+D;1340;1500;1667
+D;1341;1500;1667
+D;1342;1500;1667
+D;1343;1500;1667
+D;1344;1500;1667
+D;1345;1500;1667
+D;1346;1500;1667
+D;1347;1500;1667
+D;1348;1500;1667
+D;1349;1500;1667
+D;1350;1500;1667
+D;1351;1500;1667
+D;1352;1500;1667
+D;1353;1500;1667
+D;1354;1500;1667
+D;1355;1500;1667
+D;1356;1500;1667
+D;1357;1500;1667
+D;1358;1500;1667
+D;1359;1500;1667
+D;1360;1500;1667
+D;1361;1500;1667
+D;1362;1500;1667
+D;1363;1500;1667
+D;1364;1500;1667
+D;1365;1500;1667
+D;1366;1500;1667
+D;1367;1500;1667
+D;1368;1500;1667
+D;1369;1500;1667
+D;1370;1500;1667
+D;1371;1500;1667
+D;1372;1500;1667
+D;1373;1500;1667
+D;1374;1500;1667
+D;1375;1500;1667
+D;1376;1500;1667
+D;1377;1500;1667
+D;1378;1500;1667
+D;1379;1500;1667
+D;1380;1500;1667
+D;1381;1500;1667
+D;1382;1500;1667
+D;1383;1500;1667
+D;1384;1500;1667
+D;1385;1500;1667
+D;1386;1500;1667
+D;1387;1500;1667
+D;1388;1500;1667
+D;1389;1500;1667
+D;1390;1500;1667
+D;1391;1500;1667
+D;1392;1500;1667
+D;1393;1500;1667
+D;1394;1500;1667
+D;1395;1500;1667
+D;1396;1500;1667
+D;1397;1500;1667
+D;1398;1500;1667
+D;1399;1500;1667
+D;1400;1500;1667
+D;1401;1500;1667
+D;1402;1500;1667
+D;1403;1500;1667
+D;1404;1500;1667
+D;1405;1500;1667
+D;1406;1500;1667
+D;1407;1500;1667
+D;1408;1500;1667
+D;1409;1500;1667
+D;1410;1500;1667
+D;1411;1500;1667
+D;1412;1500;1667
+D;1413;1500;1667
+D;1414;1500;1667
+D;1415;1500;1667
+D;1416;1500;1667
+D;1417;1500;1667
+D;1418;1500;1667
+D;1419;1500;1667
+D;1420;1500;1667
+D;1421;1500;1667
+D;1422;1500;1667
+D;1423;1500;1667
+D;1424;1500;1667
+D;1425;1500;1667
+D;1426;1500;1667
+D;1427;1500;1667
+D;1428;1500;1667
+D;1429;1500;1667
+D;1430;1500;1667
+D;1431;1500;1667
+D;1432;1500;1667
+D;1433;1500;1667
+D;1434;1500;1667
+D;1435;1500;1667
+D;1436;1500;1667
+D;1437;1500;1667
+D;1438;1500;1667
+D;1439;1500;1667
+D;1440;1500;1667
+D;1441;1500;1667
+# host_ms=67326 cmd: stats
+D;1442;1500;1667
+D;1443;1500;1667
+D;1444;1500;1667
+D;1445;1500;1667
+D;1446;1500;1667
+D;1447;1500;1667
+D;1448;1500;1667
+D;1449;1500;1667
+D;1450;1500;1667
+TEL;427;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=100.0
+STAT name=ctrl n=724 min_us=2544.1 avg_us=2623.8 max_us=2736.3
+STAT name=imu_read n=725 min_us=1986.2 avg_us=2042.6 max_us=2058.0
+STAT name=fusion n=725 min_us=345.8 avg_us=355.4 max_us=375.3
+STAT name=adc n=726 min_us=49.6 avg_us=51.3 max_us=51.7
+STAT name=cli n=903 min_us=874.3 avg_us=3777.6 max_us=145715.6
+STAT name=tel n=1 min_us=12564.0 avg_us=12564.0 max_us=12564.0
+STAT name=evlog n=3 min_us=4926.6 avg_us=4932.3 max_us=4942.0
+STAT name=cmd_latency n=903 min_us=252.3 avg_us=11856.2 max_us=1371012.8
+JIT name=ctrl n=727 period_us=20000 min_us=-350.8 max_us=80.8 missed=0 over_tol=0 p99_le_us=100
+HIST name=ctrl le50=614 le100=113 le250=0 le500=1 le1000=0 le2000=0 le5000=0 le10000=0 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=100.0 max_pct=100.0
+CNT btn=115 btn_bounce=344 i2c_err=0 imu_bad=0 flash_err=0 rx=134427 ore=0 ring_ovf=65009 ring_max=127 ev=320 ev_drop=0 tick_fix=2729 os_heal=4
+STACK used=936 reserved=1536
+HEAP arena=0 used=0 free=0
+OSHEAP free=176 min_ever_free=176 total=7168
+CFG fw=lab3-10-g08b691f mode=MIRROR rate_hz=50 telp=1000 btn=test evlog=1 rtos=FreeRTOS-V11.1.0 tick_hz=1000
+D;1451;1500;1667
+D;1452;1500;1667
+D;1453;1500;1667
+D;1454;1500;1667
+D;1455;1500;1667
+D;1456;1500;1667
+D;1457;1500;1667
+D;1458;1500;1667
+D;1459;1500;1667
+D;1460;1500;1667
+D;1461;1500;1667
+D;1462;1500;1667
+D;1463;1500;1667
+D;1464;1500;1667
+D;1465;1500;1667
+D;1466;1500;1667
+D;1467;1500;1667
+D;1468;1500;1667
+D;1469;1500;1667
+D;1470;1500;1667
+D;1471;1500;1667
+D;1472;1500;1667
+D;1473;1500;1667
+D;1474;1500;1667
+D;1475;1500;1667
+D;1476;1500;1667
+D;1477;1500;1667
+D;1478;1500;1667
+D;1479;1500;1667
+D;1480;1500;1667
+D;1481;1500;1667
+D;1482;1500;1667
+D;1483;1500;1667
+D;1484;1500;1667
+D;1485;1500;1667
+D;1486;1500;1667
+D;1487;1500;1667
+D;1488;1500;1667
+D;1489;1500;1667
+D;1490;1500;1667
+D;1491;1500;1667
+D;1492;1500;1667
+D;1493;1500;1667
+D;1494;1500;1667
+D;1495;1500;1667
+D;1496;1500;1667
+D;1497;1500;1667
+D;1498;1500;1667
+D;1499;1500;1667
+DUMP lines=1500 pages=25 ms=27389
+EVT t_us=427824089 name=dump_done arg=1500
+EVT t_us=427829524 name=dump_start arg=0
+D;0;1500;1667
+D;1;1500;1667
+D;2;1500;1667
+D;3;1500;1667
+D;4;1500;1667
+D;5;1500;1667
+D;6;1500;1667
+D;7;1500;1667
+D;8;1500;1667
+D;9;1500;1667
+D;10;1500;1667
+D;11;1500;1667
+D;12;1500;1667
+D;13;1500;1667
+D;14;1500;1667
+D;15;1500;1667
+D;16;1500;1667
+D;17;1500;1667
+D;18;1500;1667
+D;19;1500;1667
+D;20;1500;1667
+D;21;1500;1667
+D;22;1500;1667
+D;23;1500;1667
+D;24;1500;1667
+D;25;1500;1667
+D;26;1500;1667
+D;27;1500;1667
+D;28;1500;1667
+D;29;1500;1667
+D;30;1500;1667
+D;31;1500;1667
+D;32;1500;1667
+D;33;1500;1667
+D;34;1500;1667
+D;35;1500;1667
+D;36;1500;1667
+D;37;1500;1667
+D;38;1500;1667
+D;39;1500;1667
+D;40;1500;1667
+D;41;1500;1667
+D;42;1500;1667
+D;43;1500;1667
+D;44;1500;1667
+D;45;1500;1667
+D;46;1500;1667
+D;47;1500;1667
+D;48;1500;1667
+D;49;1500;1667
+D;50;1500;1667
+D;51;1500;1667
+D;52;1500;1667
+D;53;1500;1667
+D;54;1500;1667
+D;55;1500;1667
+D;56;1500;1667
+D;57;1500;1667
+D;58;1500;1667
+D;59;1500;1667
+D;60;1500;1667
+D;61;1500;1667
+D;62;1500;1667
+D;63;1500;1667
+D;64;1500;1667
+D;65;1500;1667
+D;66;1500;1667
+D;67;1500;1667
+D;68;1500;1667
+D;69;1500;1667
+D;70;1500;1667
+D;71;1500;1667
+D;72;1500;1667
+D;73;1500;1667
+D;74;1500;1667
+D;75;1500;1667
+D;76;1500;1667
+D;77;1500;1667
+D;78;1500;1667
+D;79;1500;1667
+D;80;1500;1667
+D;81;1500;1667
+D;82;1500;1667
+D;83;1500;1667
+D;84;1500;1667
+D;85;1500;1667
+D;86;1500;1667
+D;87;1500;1667
+D;88;1500;1667
+D;89;1500;1667
+D;90;1500;1667
+D;91;1500;1667
+D;92;1500;1667
+D;93;1500;1667
+D;94;1500;1667
+D;95;1500;1667
+D;96;1500;1667
+D;97;1500;1667
+D;98;1500;1667
+D;99;1500;1667
+D;100;1500;1667
+D;101;1500;1667
+D;102;1500;1667
+D;103;1500;1667
+D;104;1500;1667
+D;105;1500;1667
+D;106;1500;1667
+D;107;1500;1667
+D;108;1500;1667
+D;109;1500;1667
+D;110;1500;1667
+D;111;1500;1667
+D;112;1500;1667
+D;113;1500;1667
+D;114;1500;1667
+D;115;1500;1667
+D;116;1500;1667
+D;117;1500;1667
+D;118;1500;1667
+D;119;1500;1667
+D;120;1500;1667
+D;121;1500;1667
+D;122;1500;1667
+D;123;1500;1667
+D;124;1500;1667
+D;125;1500;1667
+D;126;1500;1667
+D;127;1500;1667
+D;128;1500;1667
+D;129;1500;1667
+D;130;1500;1667
+D;131;1500;1667
+D;132;1500;1667
+D;133;1500;1667
+D;134;1500;1667
+D;135;1500;1667
+D;136;1500;1667
+D;137;1500;1667
+D;138;1500;1667
+D;139;1500;1667
+D;140;1500;1667
+D;141;1500;1667
+D;142;1500;1667
+D;143;1500;1667
+D;144;1500;1667
+D;145;1500;1667
+D;146;1500;1667
+D;147;1500;1667
+D;148;1500;1667
+D;149;1500;1667
+D;150;1500;1667
+D;151;1500;1667
+D;152;1500;1667
+D;153;1500;1667
+D;154;1500;1667
+D;155;1500;1667
+D;156;1500;1667
+D;157;1500;1667
+D;158;1500;1667
+D;159;1500;1667
+D;160;1500;1667
+D;161;1500;1667
+D;162;1500;1667
+D;163;1500;1667
+D;164;1500;1667
+D;165;1500;1667
+D;166;1500;1667
+D;167;1500;1667
+D;168;1500;1667
+D;169;1500;1667
+D;170;1500;1667
+D;171;1500;1667
+D;172;1500;1667
+D;173;1500;1667
+D;174;1500;1667
+D;175;1500;1667
+D;176;1500;1667
+D;177;1500;1667
+D;178;1500;1667
+D;179;1500;1667
+D;180;1500;1667
+D;181;1500;1667
+D;182;1500;1667
+D;183;1500;1667
+D;184;1500;1667
+D;185;1500;1667
+D;186;1500;1667
+D;187;1500;1667
+D;188;1500;1667
+D;189;1500;1667
+D;190;1500;1667
+D;191;1500;1667
+D;192;1500;1667
+D;193;1500;1667
+D;194;1500;1667
+D;195;1500;1667
+D;196;1500;1667
+D;197;1500;1667
+D;198;1500;1667
+D;199;1500;1667
+D;200;1500;1667
+D;201;1500;1667
+D;202;1500;1667
+D;203;1500;1667
+D;204;1500;1667
+D;205;1500;1667
+D;206;1500;1667
+D;207;1500;1667
+D;208;1500;1667
+D;209;1500;1667
+D;210;1500;1667
+D;211;1500;1667
+D;212;1500;1667
+D;213;1500;1667
+D;214;1500;1667
+D;215;1500;1667
+D;216;1500;1667
+D;217;1500;1667
+D;218;1500;1667
+D;219;1500;1667
+D;220;1500;1667
+D;221;1500;1667
+D;222;1500;1667
+D;223;1500;1667
+D;224;1500;1667
+D;225;1500;1667
+D;226;1500;1667
+D;227;1500;1667
+D;228;1500;1667
+D;229;1500;1667
+D;230;1500;1667
+D;231;1500;1667
+D;232;1500;1667
+D;233;1500;1667
+D;234;1500;1667
+D;235;1500;1667
+D;236;1500;1667
+D;237;1500;1667
+D;238;1500;1667
+D;239;1500;1667
+D;240;1500;1667
+D;241;1500;1667
+D;242;1500;1667
+D;243;1500;1667
+D;244;1500;1667
+D;245;1500;1667
+D;246;1500;1667
+D;247;1500;1667
+D;248;1500;1667
+D;249;1500;1667
+D;250;1500;1667
+D;251;1500;1667
+D;252;1500;1667
+D;253;1500;1667
+D;254;1500;1667
+D;255;1500;1667
+TEL;428;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=100.0
+D;256;1500;1667
+D;257;1500;1667
+D;258;1500;1667
+D;259;1500;1667
+D;260;1500;1667
+D;261;1500;1667
+D;262;1500;1667
+D;263;1500;1667
+D;264;1500;1667
+D;265;1500;1667
+D;266;1500;1667
+D;267;1500;1667
+D;268;1500;1667
+D;269;1500;1667
+D;270;1500;1667
+D;271;1500;1667
+D;272;1500;1667
+D;273;1500;1667
+D;274;1500;1667
+D;275;1500;1667
+D;276;1500;1667
+D;277;1500;1667
+D;278;1500;1667
+D;279;1500;1667
+D;280;1500;1667
+D;281;1500;1667
+D;282;1500;1667
+D;283;1500;1667
+D;284;1500;1667
+D;285;1500;1667
+D;286;1500;1667
+D;287;1500;1667
+D;288;1500;1667
+D;289;1500;1667
+D;290;1500;1667
+D;291;1500;1667
+D;292;1500;1667
+D;293;1500;1667
+D;294;1500;1667
+D;295;1500;1667
+D;296;1500;1667
+D;297;1500;1667
+D;298;1500;1667
+D;299;1500;1667
+D;300;1500;1667
+D;301;1500;1667
+D;302;1500;1667
+D;303;1500;1667
+D;304;1500;1667
+D;305;1500;1667
+D;306;1500;1667
+D;307;1500;1667
+D;308;1500;1667
+D;309;1500;1667
+D;310;1500;1667
+D;311;1500;1667
+D;312;1500;1667
+D;313;1500;1667
+D;314;1500;1667
+D;315;1500;1667
+D;316;1500;1667
+D;317;1500;1667
+D;318;1500;1667
+D;319;1500;1667
+D;320;1500;1667
+D;321;1500;1667
+D;322;1500;1667
+D;323;1500;1667
+D;324;1500;1667
+D;325;1500;1667
+D;326;1500;1667
+D;327;1500;1667
+D;328;1500;1667
+D;329;1500;1667
+D;330;1500;1667
+D;331;1500;1667
+D;332;1500;1667
+D;333;1500;1667
+D;334;1500;1667
+D;335;1500;1667
+D;336;1500;1667
+D;337;1500;1667
+D;338;1500;1667
+D;339;1500;1667
+D;340;1500;1667
+D;341;1500;1667
+D;342;1500;1667
+D;343;1500;1667
+D;344;1500;1667
+D;345;1500;1667
+D;346;1500;1667
+D;347;1500;1667
+D;348;1500;1667
+D;349;1500;1667
+D;350;1500;1667
+D;351;1500;1667
+D;352;1500;1667
+D;353;1500;1667
+D;354;1500;1667
+D;355;1500;1667
+D;356;1500;1667
+D;357;1500;1667
+D;358;1500;1667
+D;359;1500;1667
+D;360;1500;1667
+D;361;1500;1667
+D;362;1500;1667
+D;363;1500;1667
+D;364;1500;1667
+D;365;1500;1667
+D;366;1500;1667
+D;367;1500;1667
+D;368;1500;1667
+D;369;1500;1667
+D;370;1500;1667
+D;371;1500;1667
+D;372;1500;1667
+D;373;1500;1667
+D;374;1500;1667
+D;375;1500;1667
+D;376;1500;1667
+D;377;1500;1667
+D;378;1500;1667
+D;379;1500;1667
+D;380;1500;1667
+D;381;1500;1667
+D;382;1500;1667
+D;383;1500;1667
+D;384;1500;1667
+D;385;1500;1667
+D;386;1500;1667
+D;387;1500;1667
+D;388;1500;1667
+D;389;1500;1667
+D;390;1500;1667
+D;391;1500;1667
+D;392;1500;1667
+D;393;1500;1667
+D;394;1500;1667
+D;395;1500;1667
+D;396;1500;1667
+D;397;1500;1667
+D;398;1500;1667
+D;399;1500;1667
+D;400;1500;1667
+D;401;1500;1667
+D;402;1500;1667
+D;403;1500;1667
+D;404;1500;1667
+D;405;1500;1667
+D;406;1500;1667
+D;407;1500;1667
+D;408;1500;1667
+D;409;1500;1667
+D;410;1500;1667
+D;411;1500;1667
+D;412;1500;1667
+D;413;1500;1667
+D;414;1500;1667
+D;415;1500;1667
+D;416;1500;1667
+D;417;1500;1667
+D;418;1500;1667
+D;419;1500;1667
+D;420;1500;1667
+D;421;1500;1667
+D;422;1500;1667
+D;423;1500;1667
+D;424;1500;1667
+D;425;1500;1667
+D;426;1500;1667
+D;427;1500;1667
+D;428;1500;1667
+D;429;1500;1667
+D;430;1500;1667
+D;431;1500;1667
+D;432;1500;1667
+D;433;1500;1667
+D;434;1500;1667
+# host_ms=68831 done lines=5580

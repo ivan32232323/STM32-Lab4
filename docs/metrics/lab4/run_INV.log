@@ -1,0 +1,134 @@
+# host_ms=5 scenario=INV started=2026-12-03T21:14:01 port=4000
+# host_ms=564 cmd: stats
+STAT name=ctrl n=1042 min_us=1658.3 avg_us=2663.4 max_us=3803.7
+STAT name=imu_read n=1042 min_us=1059.9 avg_us=2073.8 max_us=2236.6
+STAT name=fusion n=1043 min_us=358.0 avg_us=358.9 max_us=471.7
+STAT name=adc n=1043 min_us=46.4 avg_us=51.8 max_us=53.9
+STAT name=cli n=13 min_us=509.6 avg_us=189574.6 max_us=1037514.6
+STAT name=tel n=21 min_us=9426.3 avg_us=11300.2 max_us=46975.3
+STAT name=evlog n=4 min_us=3996.4 avg_us=5103.6 max_us=7726.9
+STAT name=cmd_latency n=13 min_us=194.3 avg_us=540.2 max_us=2804.6
+STAT name=erase_sector n=4 min_us=45504.2 avg_us=45841.9 max_us=46099.6
+STAT name=os_tick n=2000 min_us=47.8 avg_us=51.5 max_us=89.5
+STAT name=ctxsw n=200 min_us=134.0 avg_us=151.1 max_us=3086.5
+JIT name=ctrl n=1046 period_us=20000 min_us=-1090.5 max_us=269794.9 missed=13 over_tol=6 p99_le_us=50
+HIST name=ctrl le50=1038 le100=3 le250=0 le500=0 le1000=0 le2000=4 le5000=1 le10000=0 le20000=0 le50000=0 le100000=0 inf=1
+LOAD pct=34.0 max_pct=34.0
+CNT btn=0 btn_bounce=0 i2c_err=0 imu_bad=0 flash_err=0 rx=272 ore=0 ring_ovf=0 ring_max=13 ev=43 ev_drop=0 tick_fix=3819 os_heal=0
+STACK used=936 reserved=1536
+HEAP arena=0 used=0 free=0
+OSHEAP free=176 min_ever_free=176 total=7168
+CFG fw=lab3-10-g08b691f mode=MIRROR rate_hz=50 telp=1000 btn=test evlog=1 rtos=FreeRTOS-V11.1.0 tick_hz=1000
+TEL;67;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=32.3
+TEL;68;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+# host_ms=2102 cmd: evlog on
+OK
+# host_ms=2407 cmd: stim off
+OK
+EVT t_us=68837407 name=stim arg=0
+# host_ms=2714 cmd: fault off
+OK
+EVT t_us=69142334 name=fault_sda arg=0
+TEL;69;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.3
+# host_ms=3024 cmd: uart irq
+OK
+EVT t_us=69453374 name=uart_rx_mode arg=1
+# host_ms=3336 cmd: btn test
+OK
+# host_ms=3647 cmd: rate 50
+OK
+EVT t_us=70077566 name=rate arg=50
+# host_ms=3957 cmd: tel on
+TEL;70;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.4
+OK
+# host_ms=4281 cmd: telp 1000
+OK
+# host_ms=4612 cmd: mode mirror
+OK
+MODE;MIRROR
+EVT t_us=71134201 name=mode arg=1
+TEL;71;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.0
+TEL;72;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+TEL;73;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+# host_ms=6989 cmd: stats reset
+# host_ms=7301 cmd: tasks reset
+# host_ms=7409 cmd: inv mutex
+OK
+INV lock=mutex wait_us=30466 hold_us=30518 got=1
+TEL;74;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=27.6
+# host_ms=8219 cmd: inv sem
+OK
+INV lock=semaphore wait_us=133670 hold_us=130788 got=1
+TEL;75;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=27.3
+# host_ms=9027 cmd: inv mutex
+OK
+INV lock=mutex wait_us=33358 hold_us=33408 got=1
+# host_ms=9832 cmd: inv sem
+OK
+TEL;76;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=36.2
+INV lock=semaphore wait_us=130702 hold_us=130787 got=1
+# host_ms=10640 cmd: inv mutex
+OK
+INV lock=mutex wait_us=31952 hold_us=32005 got=1
+TEL;77;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=29.4
+# host_ms=11449 cmd: inv sem
+OK
+INV lock=semaphore wait_us=130750 hold_us=130819 got=1
+TEL;78;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=27.0
+# host_ms=12258 cmd: inv mutex
+OK
+INV lock=mutex wait_us=30501 hold_us=30537 got=1
+TEL;79;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=27.2
+# host_ms=13061 cmd: inv sem
+OK
+INV lock=semaphore wait_us=130734 hold_us=130803 got=1
+# host_ms=13872 cmd: inv mutex
+OK
+TEL;80;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=33.1
+INV lock=mutex wait_us=30479 hold_us=33457 got=1
+# host_ms=14678 cmd: inv sem
+OK
+INV lock=semaphore wait_us=130730 hold_us=130799 got=1
+TEL;81;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=32.6
+# host_ms=15486 cmd: stats
+STAT name=ctrl n=425 min_us=2635.5 avg_us=2636.5 max_us=2758.7
+STAT name=imu_read n=425 min_us=2057.6 avg_us=2058.1 max_us=2176.4
+STAT name=fusion n=426 min_us=358.0 avg_us=358.3 max_us=358.5
+STAT name=adc n=426 min_us=46.5 avg_us=51.6 max_us=51.7
+STAT name=cli n=12 min_us=755.1 avg_us=1137.2 max_us=3360.5
+STAT name=tel n=8 min_us=9456.4 avg_us=11277.7 max_us=24019.0
+STAT name=cmd_latency n=12 min_us=229.3 avg_us=486.1 max_us=2799.2
+JIT name=ctrl n=427 period_us=20000 min_us=-81.0 max_us=81.0 missed=0 over_tol=0 p99_le_us=50
+HIST name=ctrl le50=426 le100=2 le250=0 le500=0 le1000=0 le2000=0 le5000=0 le10000=0 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=32.6 max_pct=36.2
+CNT btn=0 btn_bounce=0 i2c_err=0 imu_bad=0 flash_err=0 rx=497 ore=0 ring_ovf=0 ring_max=13 ev=48 ev_drop=0 tick_fix=3971 os_heal=0
+STACK used=936 reserved=1536
+HEAP arena=0 used=0 free=0
+OSHEAP free=176 min_ever_free=176 total=7168
+CFG fw=lab3-10-g08b691f mode=MIRROR rate_hz=50 telp=1000 btn=test evlog=1 rtos=FreeRTOS-V11.1.0 tick_hz=1000
+TEL;82;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=28.4
+TEL;83;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+# host_ms=17003 cmd: tasks
+TASK name=cmd prio=3 state=X run_us=146577 pct=1.5
+STACK task=cmd free_min_words=38 size_words=320
+TASK name=IDLE prio=0 state=R run_us=6903408 pct=71.2
+STACK task=IDLE free_min_words=43 size_words=64
+TASK name=ctrl prio=4 state=B run_us=1363453 pct=14.0
+STACK task=ctrl free_min_words=59 size_words=128
+TASK name=log prio=2 state=B run_us=99213 pct=1.0
+STACK task=log free_min_words=52 size_words=232
+TASK name=btn prio=5 state=B run_us=0 pct=0.0
+STACK task=btn free_min_words=62 size_words=96
+TASK name=hog prio=2 state=B run_us=850591 pct=8.7
+STACK task=hog free_min_words=11 size_words=48
+TASK name=store prio=3 state=B run_us=5252 pct=0.0
+STACK task=store free_min_words=53 size_words=112
+TASK name=long prio=1 state=B run_us=320489 pct=3.3
+STACK task=long free_min_words=18 size_words=256
+TASKS n=8 window_ms=9688
+TEL;84;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=24.7
+# host_ms=18506 cmd: rec check
+OK
+REC pages=25 samples=1500 end=erased_end seconds_x10=300
+TEL;85;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=34.0
+# host_ms=19030 done lines=107

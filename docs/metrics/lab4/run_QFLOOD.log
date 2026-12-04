@@ -1,0 +1,165 @@
+# host_ms=7 scenario=QFLOOD started=2026-12-03T21:14:47 port=4000
+# host_ms=581 cmd: stats
+STAT name=ctrl n=1010 min_us=2626.7 avg_us=2636.3 max_us=2745.6
+STAT name=imu_read n=1010 min_us=2049.3 avg_us=2057.9 max_us=2118.3
+STAT name=fusion n=1011 min_us=354.2 avg_us=358.2 max_us=358.5
+STAT name=adc n=1011 min_us=51.5 avg_us=51.6 max_us=51.7
+STAT name=cli n=12 min_us=678.4 avg_us=33259.3 max_us=163642.1
+STAT name=tel n=20 min_us=9433.0 avg_us=14640.5 max_us=24222.8
+STAT name=evlog n=2 min_us=4018.4 avg_us=4069.3 max_us=4120.3
+STAT name=cmd_latency n=12 min_us=245.8 avg_us=434.8 max_us=1971.4
+JIT name=ctrl n=1013 period_us=20000 min_us=-2.8 max_us=2.5 missed=0 over_tol=0 p99_le_us=50
+HIST name=ctrl le50=1013 le100=0 le250=0 le500=0 le1000=0 le2000=0 le5000=0 le10000=0 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=28.6 max_pct=100.0
+CNT btn=0 btn_bounce=0 i2c_err=0 imu_bad=0 flash_err=0 rx=747 ore=0 ring_ovf=0 ring_max=13 ev=55 ev_drop=0 tick_fix=3974 os_heal=0
+STACK used=936 reserved=1536
+HEAP arena=0 used=0 free=0
+OSHEAP free=176 min_ever_free=176 total=7168
+CFG fw=lab3-10-g08b691f mode=MIRROR rate_hz=50 telp=1000 btn=test evlog=1 rtos=FreeRTOS-V11.1.0 tick_hz=1000
+TEL;113;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=29.4
+TEL;114;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+# host_ms=2133 cmd: evlog on
+OK
+# host_ms=2436 cmd: stim off
+OK
+EVT t_us=114872176 name=stim arg=0
+# host_ms=2746 cmd: fault off
+OK
+EVT t_us=115183956 name=fault_sda arg=0
+TEL;115;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.4
+# host_ms=3058 cmd: uart irq
+OK
+EVT t_us=115489668 name=uart_rx_mode arg=1
+# host_ms=3369 cmd: btn test
+OK
+# host_ms=3683 cmd: rate 50
+OK
+EVT t_us=116117569 name=rate arg=50
+TEL;116;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.5
+# host_ms=3993 cmd: tel on
+OK
+# host_ms=4301 cmd: telp 1000
+OK
+# host_ms=4614 cmd: mode mirror
+OK
+MODE;MIRROR
+EVT t_us=117074201 name=mode arg=1
+TEL;117;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=16.1
+TEL;118;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+# host_ms=6928 cmd: stats reset
+TEL;119;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+# host_ms=7239 cmd: tasks reset
+# host_ms=7347 cmd: evflood 20
+EVFLOOD sent=20 ev_drop=0
+OK
+EVT t_us=119779200 name=flood arg=0
+EVT t_us=119779306 name=flood arg=1
+EVT t_us=119779400 name=flood arg=2
+EVT t_us=119779495 name=flood arg=3
+EVT t_us=119779591 name=flood arg=4
+EVT t_us=119779686 name=flood arg=5
+EVT t_us=119779782 name=flood arg=6
+EVT t_us=119779877 name=flood arg=7
+EVT t_us=119779973 name=flood arg=8
+EVT t_us=119780086 name=flood arg=9
+EVT t_us=119780175 name=flood arg=10
+EVT t_us=119780265 name=flood arg=11
+EVT t_us=119780359 name=flood arg=12
+EVT t_us=119780454 name=flood arg=13
+EVT t_us=119780549 name=flood arg=14
+EVT t_us=119780643 name=flood arg=15
+EVT t_us=119780737 name=flood arg=16
+EVT t_us=119780832 name=flood arg=17
+EVT t_us=119780926 name=flood arg=18
+EVT t_us=119781039 name=flood arg=19
+TEL;120;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=25.2
+# host_ms=8851 cmd: evflood 200
+EVFLOOD sent=200 ev_drop=168
+OK
+EVT t_us=121284943 name=flood arg=0
+EVT t_us=121285072 name=flood arg=1
+EVT t_us=121285161 name=flood arg=2
+EVT t_us=121285249 name=flood arg=3
+EVT t_us=121285339 name=flood arg=4
+EVT t_us=121285434 name=flood arg=5
+EVT t_us=121285529 name=flood arg=6
+EVT t_us=121285623 name=flood arg=7
+EVT t_us=121285718 name=flood arg=8
+EVT t_us=121285814 name=flood arg=9
+EVT t_us=121285910 name=flood arg=10
+EVT t_us=121286023 name=flood arg=11
+EVT t_us=121286112 name=flood arg=12
+EVT t_us=121286201 name=flood arg=13
+EVT t_us=121286290 name=flood arg=14
+EVT t_us=121286384 name=flood arg=15
+EVT t_us=121286479 name=flood arg=16
+EVT t_us=121286575 name=flood arg=17
+EVT t_us=121286670 name=flood arg=18
+EVT t_us=121286766 name=flood arg=19
+EVT t_us=121286863 name=flood arg=20
+EVT t_us=121286959 name=flood arg=21
+EVT t_us=121287072 name=flood arg=22
+EVT t_us=121287161 name=flood arg=23
+EVT t_us=121287250 name=flood arg=24
+EVT t_us=121287340 name=flood arg=25
+EVT t_us=121287435 name=flood arg=26
+EVT t_us=121287530 name=flood arg=27
+EVT t_us=121287624 name=flood arg=28
+EVT t_us=121287719 name=flood arg=29
+EVT t_us=121287815 name=flood arg=30
+EVT t_us=121287910 name=flood arg=31
+TEL;121;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=29.4
+TEL;122;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.4
+TEL;123;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+# host_ms=11868 cmd: evlog off
+OK
+TEL;124;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.2
+# host_ms=12178 cmd: evflood 200
+EVFLOOD sent=200 ev_drop=336
+OK
+TEL;125;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=17.6
+# host_ms=13694 cmd: evlog on
+OK
+TEL;126;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.2
+# host_ms=14006 cmd: stats
+STAT name=ctrl n=354 min_us=2635.3 avg_us=2636.5 max_us=2720.3
+STAT name=imu_read n=354 min_us=2057.8 avg_us=2057.8 max_us=2058.0
+STAT name=fusion n=355 min_us=358.0 avg_us=358.3 max_us=375.5
+STAT name=adc n=355 min_us=51.7 avg_us=51.7 max_us=51.7
+STAT name=cli n=7 min_us=624.9 avg_us=9603.8 max_us=25778.6
+STAT name=tel n=7 min_us=9529.2 avg_us=9958.2 max_us=12409.3
+STAT name=evlog n=84 min_us=40.5 avg_us=3113.8 max_us=7247.3
+STAT name=cmd_latency n=7 min_us=245.8 avg_us=285.8 max_us=315.5
+JIT name=ctrl n=356 period_us=20000 min_us=-1634.0 max_us=1634.0 missed=0 over_tol=2 p99_le_us=50
+HIST name=ctrl le50=355 le100=0 le250=0 le500=0 le1000=0 le2000=2 le5000=0 le10000=0 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=15.2 max_pct=29.4
+CNT btn=0 btn_bounce=0 i2c_err=0 imu_bad=0 flash_err=0 rx=931 ore=0 ring_ovf=0 ring_max=13 ev=480 ev_drop=336 tick_fix=3976 os_heal=0
+STACK used=936 reserved=1536
+HEAP arena=0 used=0 free=0
+OSHEAP free=176 min_ever_free=176 total=7168
+CFG fw=lab3-10-g08b691f mode=MIRROR rate_hz=50 telp=1000 btn=test evlog=1 rtos=FreeRTOS-V11.1.0 tick_hz=1000
+TEL;127;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=29.3
+# host_ms=15521 cmd: tasks
+TASK name=cmd prio=3 state=X run_us=193802 pct=2.3
+STACK task=cmd free_min_words=38 size_words=320
+TASK name=IDLE prio=0 state=R run_us=6606148 pct=79.8
+STACK task=IDLE free_min_words=43 size_words=64
+TASK name=ctrl prio=4 state=B run_us=1166228 pct=14.0
+STACK task=ctrl free_min_words=59 size_words=128
+TASK name=log prio=2 state=B run_us=311646 pct=3.7
+STACK task=log free_min_words=45 size_words=232
+TASK name=btn prio=5 state=B run_us=0 pct=0.0
+STACK task=btn free_min_words=62 size_words=96
+TASK name=store prio=3 state=B run_us=0 pct=0.0
+STACK task=store free_min_words=53 size_words=112
+TASK name=hog prio=2 state=B run_us=0 pct=0.0
+STACK task=hog free_min_words=11 size_words=48
+TASK name=long prio=1 state=B run_us=0 pct=0.0
+STACK task=long free_min_words=18 size_words=256
+TASKS n=8 window_ms=8277
+TEL;128;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=24.5
+TEL;129;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=15.1
+# host_ms=17033 cmd: rec check
+OK
+REC pages=25 samples=1500 end=erased_end seconds_x10=300
+# host_ms=17549 done lines=143
