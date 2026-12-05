@@ -90,7 +90,7 @@ def st(b, name, key='max_us'):
 
 
 def evt_args(r, name):
-    return [e['arg'] for e in r['evt'] if e.get('name') == name]
+    return [e['arg'] for e in r['evt'] if e.get('name') == name and 'arg' in e]
 
 
 def metrics(r):
