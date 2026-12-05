@@ -1,0 +1,124 @@
+# host_ms=5 scenario=E4 started=2026-12-03T20:06:18 port=4000
+TEL;419;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=559 cmd: stats
+STAT name=loop n=113814 min_us=50.9 avg_us=123.1 max_us=3419320.9
+STAT name=ctrl n=612 min_us=3681.4 avg_us=3807.6 max_us=3882.0
+STAT name=imu_read n=612 min_us=1928.7 avg_us=1990.5 max_us=2065.8
+STAT name=fusion n=612 min_us=619.8 avg_us=1668.7 max_us=1689.0
+STAT name=adc n=612 min_us=54.0 avg_us=55.9 max_us=56.2
+STAT name=cli n=504 min_us=634.3 avg_us=10713.6 max_us=3401086.3
+STAT name=tel n=14 min_us=9351.4 avg_us=9458.6 max_us=9475.5
+STAT name=evlog n=4 min_us=4646.5 avg_us=4792.2 max_us=4845.1
+STAT name=cmd_latency n=504 min_us=24.8 avg_us=23007.8 max_us=3430257.3
+STAT name=dump n=1 min_us=3396639.2 avg_us=3396639.2 max_us=3396639.2
+JIT name=ctrl n=611 period_us=20000 min_us=-8457.1 max_us=3389582.8 missed=189 over_tol=152 p99_le_us=10000
+HIST name=ctrl le50=369 le100=42 le250=16 le500=15 le1000=17 le2000=56 le5000=78 le10000=14 le20000=0 le50000=0 le100000=0 inf=4
+LOAD pct=20.0 max_pct=98.3
+CNT btn=404 btn_bounce=1588 i2c_err=0 imu_bad=0 flash_err=0 rx=130367 ore=0 ring_ovf=55293 ring_max=127 ev=603 ev_drop=0 tick_fix=15716
+STACK used=1264 reserved=4096
+HEAP arena=0 used=0 free=0
+CFG fw=lab3 mode=MIRROR rate_hz=50 telp=1000 btn=test evlog=1
+TEL;420;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=2072 cmd: evlog on
+OK
+TEL;421;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=32.7
+# host_ms=2378 cmd: stim off
+OK
+EVT t_us=421208242 name=stim arg=0
+# host_ms=2689 cmd: fault off
+OK
+EVT t_us=421515677 name=fault_sda arg=0
+# host_ms=3000 cmd: uart irq
+OK
+EVT t_us=421832285 name=uart_rx_mode arg=1
+TEL;422;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=3309 cmd: btn test
+OK
+# host_ms=3621 cmd: rate 50
+OK
+EVT t_us=422449195 name=rate arg=50
+# host_ms=3932 cmd: tel on
+OK
+# host_ms=4243 cmd: telp 1000
+TEL;423;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=21.5
+OK
+# host_ms=4556 cmd: mode mirror
+MODE;MIRROR
+OK
+EVT t_us=423382672 name=mode arg=1
+TEL;424;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.3
+TEL;425;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.6
+# host_ms=6875 cmd: stats reset
+# host_ms=7188 cmd: tasks reset
+ERR;unknown command, try 'help'
+TEL;426;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=7301 wait 5000 ms
+TEL;427;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.3
+TEL;428;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;429;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;430;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;431;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=12311 cmd: fault on
+OK
+EVT t_us=431133345 name=fault_sda arg=1
+ALARM;imu_lost;servo=neutral
+# host_ms=12622 wait 3000 ms
+TEL;432;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1500;imu=lost;load=20.0
+TEL;433;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1500;imu=lost;load=95.2
+TEL;434;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1500;imu=lost;load=99.5
+# host_ms=15628 cmd: fault off
+OK
+EVT t_us=431174035 name=imu_fail arg=-2
+EVT t_us=431274111 name=imu_lost arg=124792
+EVT t_us=434457434 name=fault_sda arg=0
+EVT t_us=434461749 name=imu_back arg=3312433
+# host_ms=15939 wait 5000 ms
+TEL;435;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=99.5
+TEL;436;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=48.2
+TEL;437;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.3
+TEL;438;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;439;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=20940 cmd: fault on
+OK
+EVT t_us=439800043 name=fault_sda arg=1
+ALARM;imu_lost;servo=neutral
+# host_ms=21282 wait 1000 ms
+TEL;440;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1500;imu=lost;load=20.0
+# host_ms=22288 cmd: fault off
+OK
+EVT t_us=439837036 name=imu_fail arg=-2
+EVT t_us=439937111 name=imu_lost arg=124713
+TEL;441;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1533;imu=ok;load=46.1
+EVT t_us=441100432 name=fault_sda arg=0
+EVT t_us=441104747 name=imu_back arg=1292352
+# host_ms=22601 wait 3000 ms
+TEL;442;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=98.6
+TEL;443;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;444;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=25615 cmd: stats
+STAT name=loop n=158399 min_us=51.0 avg_us=100.1 max_us=34669.1
+STAT name=ctrl n=888 min_us=3794.4 avg_us=8145.1 max_us=27773.0
+STAT name=imu_read n=888 min_us=1998.8 avg_us=6655.0 max_us=25022.9
+STAT name=fusion n=706 min_us=678.0 avg_us=1672.9 max_us=1764.0
+STAT name=adc n=888 min_us=54.4 avg_us=56.1 max_us=56.2
+STAT name=cli n=6 min_us=162.6 avg_us=967.0 max_us=3394.2
+STAT name=tel n=19 min_us=9470.5 avg_us=9514.1 max_us=9665.1
+STAT name=evlog n=10 min_us=4553.8 avg_us=4767.8 max_us=5162.4
+STAT name=cmd_latency n=6 min_us=52.1 avg_us=3337.3 max_us=13345.0
+STAT name=imu_lost_react n=2 min_us=124713.3 avg_us=124752.8 max_us=124792.3
+JIT name=ctrl n=887 period_us=20000 min_us=-9518.0 max_us=14687.4 missed=0 over_tol=203 p99_le_us=10000
+HIST name=ctrl le50=664 le100=20 le250=0 le500=0 le1000=0 le2000=0 le5000=111 le10000=88 le20000=4 le50000=0 le100000=0 inf=0
+LOAD pct=20.0 max_pct=99.5
+CNT btn=404 btn_bounce=1588 i2c_err=182 imu_bad=0 flash_err=0 rx=130534 ore=0 ring_ovf=55293 ring_max=127 ev=618 ev_drop=0 tick_fix=16279
+STACK used=1264 reserved=4096
+HEAP arena=0 used=0 free=0
+CFG fw=lab3 mode=MIRROR rate_hz=50 telp=1000 btn=test evlog=1
+TEL;445;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=27126 cmd: tasks
+ERR;unknown command, try 'help'
+TEL;446;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=32.6
+TEL;447;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.2
+# host_ms=28633 cmd: rec check
+REC pages=25 samples=1500 end=erased_end seconds_x10=300
+OK
+# host_ms=29145 done lines=98

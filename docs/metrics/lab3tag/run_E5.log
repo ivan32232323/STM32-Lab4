@@ -1,0 +1,315 @@
+# host_ms=5 scenario=E5 started=2026-12-03T20:06:48 port=4000
+# host_ms=564 cmd: stats
+STAT name=loop n=204774 min_us=50.9 avg_us=95.4 max_us=259486.8
+STAT name=ctrl n=1095 min_us=3794.4 avg_us=7327.8 max_us=27773.0
+STAT name=imu_read n=1095 min_us=1998.8 avg_us=5774.8 max_us=25022.9
+STAT name=fusion n=913 min_us=678.0 avg_us=1674.1 max_us=1764.0
+STAT name=adc n=1095 min_us=54.4 avg_us=56.2 max_us=57.3
+STAT name=cli n=9 min_us=162.6 avg_us=46297.8 max_us=255507.5
+STAT name=tel n=23 min_us=9470.5 avg_us=9507.2 max_us=9665.1
+STAT name=evlog n=10 min_us=4553.8 avg_us=4767.8 max_us=5162.4
+STAT name=cmd_latency n=9 min_us=52.1 avg_us=2432.5 max_us=13345.0
+STAT name=imu_lost_react n=2 min_us=124713.3 avg_us=124752.8 max_us=124792.3
+JIT name=ctrl n=1094 period_us=20000 min_us=-9518.0 max_us=239497.8 missed=18 over_tol=211 p99_le_us=10000
+HIST name=ctrl le50=857 le100=26 le250=0 le500=0 le1000=0 le2000=0 le5000=111 le10000=94 le20000=4 le50000=0 le100000=0 inf=2
+LOAD pct=41.0 max_pct=99.5
+CNT btn=404 btn_bounce=1588 i2c_err=182 imu_bad=0 flash_err=0 rx=130559 ore=0 ring_ovf=55293 ring_max=127 ev=618 ev_drop=0 tick_fix=16375
+STACK used=1264 reserved=4096
+HEAP arena=0 used=0 free=0
+CFG fw=lab3 mode=MIRROR rate_hz=50 telp=1000 btn=test evlog=1
+TEL;449;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=41.0
+TEL;450;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=32.8
+# host_ms=2091 cmd: evlog on
+OK
+# host_ms=2408 cmd: stim off
+OK
+EVT t_us=450789729 name=stim arg=0
+# host_ms=2715 cmd: fault off
+OK
+EVT t_us=451095455 name=fault_sda arg=0
+TEL;451;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=3022 cmd: uart irq
+OK
+EVT t_us=451408933 name=uart_rx_mode arg=1
+# host_ms=3331 cmd: btn test
+OK
+# host_ms=3643 cmd: rate 50
+OK
+EVT t_us=452023331 name=rate arg=50
+TEL;452;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=21.0
+# host_ms=3953 cmd: tel on
+OK
+# host_ms=4265 cmd: telp 1000
+OK
+# host_ms=4573 cmd: mode mirror
+MODE;MIRROR
+OK
+EVT t_us=452956820 name=mode arg=1
+TEL;453;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.7
+TEL;454;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.6
+TEL;455;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=6887 cmd: stats reset
+# host_ms=7200 cmd: tasks reset
+ERR;unknown command, try 'help'
+# host_ms=7310 cmd: rate 50
+OK
+EVT t_us=455690159 name=rate arg=50
+# host_ms=7621 cmd: stats reset
+TEL;456;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=7935 wait 10000 ms
+TEL;457;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.9
+TEL;458;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;459;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;460;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;461;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;462;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;463;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;464;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;465;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+TEL;466;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=17938 cmd: stats
+STAT name=loop n=116446 min_us=50.9 avg_us=70.7 max_us=9546.7
+STAT name=ctrl n=517 min_us=3794.5 avg_us=3818.6 max_us=3825.1
+STAT name=imu_read n=517 min_us=1996.0 avg_us=1998.8 max_us=1998.8
+STAT name=fusion n=517 min_us=1676.4 avg_us=1676.5 max_us=1685.9
+STAT name=adc n=517 min_us=56.2 avg_us=56.2 max_us=56.2
+STAT name=cli n=1 min_us=139.3 avg_us=139.3 max_us=139.3
+STAT name=tel n=11 min_us=9473.0 avg_us=9474.4 max_us=9475.7
+STAT name=cmd_latency n=1 min_us=31.5 avg_us=31.5 max_us=31.5
+JIT name=ctrl n=516 period_us=20000 min_us=-53.3 max_us=53.8 missed=0 over_tol=0 p99_le_us=100
+HIST name=ctrl le50=499 le100=17 le250=0 le500=0 le1000=0 le2000=0 le5000=0 le10000=0 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=20.0 max_pct=20.9
+CNT btn=404 btn_bounce=1588 i2c_err=182 imu_bad=0 flash_err=0 rx=130706 ore=0 ring_ovf=55293 ring_max=127 ev=624 ev_drop=0 tick_fix=17359
+STACK used=1264 reserved=4096
+HEAP arena=0 used=0 free=0
+CFG fw=lab3 mode=MIRROR rate_hz=50 telp=1000 btn=test evlog=1
+TEL;467;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=19461 cmd: rate 100
+OK
+EVT t_us=467841072 name=rate arg=100
+# host_ms=19770 cmd: stats reset
+TEL;468;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=30.8
+# host_ms=20082 wait 10000 ms
+TEL;469;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=26.2
+TEL;470;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=39.1
+TEL;471;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=39.1
+TEL;472;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=39.1
+TEL;473;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=39.1
+TEL;474;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=39.1
+TEL;475;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=39.1
+TEL;476;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=39.1
+TEL;477;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=39.1
+TEL;478;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=39.1
+# host_ms=30085 cmd: stats
+STAT name=loop n=88426 min_us=51.0 avg_us=98.4 max_us=9546.0
+STAT name=ctrl n=1030 min_us=3794.5 avg_us=3817.9 max_us=3848.5
+STAT name=imu_read n=1030 min_us=1998.8 avg_us=1999.0 max_us=1999.3
+STAT name=fusion n=1030 min_us=1676.3 avg_us=1676.7 max_us=1678.3
+STAT name=adc n=1030 min_us=56.0 avg_us=56.3 max_us=58.2
+STAT name=cli n=1 min_us=164.5 avg_us=164.5 max_us=164.5
+STAT name=tel n=10 min_us=9474.0 avg_us=9474.5 max_us=9475.3
+STAT name=cmd_latency n=1 min_us=34.0 avg_us=34.0 max_us=34.0
+JIT name=ctrl n=1029 period_us=10000 min_us=-6078.3 max_us=6641.5 missed=0 over_tol=20 p99_le_us=10000
+HIST name=ctrl le50=819 le100=180 le250=0 le500=6 le1000=4 le2000=0 le5000=0 le10000=20 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=39.1 max_pct=39.1
+CNT btn=404 btn_bounce=1588 i2c_err=182 imu_bad=0 flash_err=0 rx=130736 ore=0 ring_ovf=55293 ring_max=127 ev=625 ev_drop=0 tick_fix=17640
+STACK used=1264 reserved=4096
+HEAP arena=0 used=0 free=0
+CFG fw=lab3 mode=MIRROR rate_hz=100 telp=1000 btn=test evlog=1
+TEL;479;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=39.1
+# host_ms=31587 cmd: rate 125
+OK
+EVT t_us=479953332 name=rate arg=125
+TEL;480;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=47.3
+# host_ms=31900 cmd: stats reset
+# host_ms=32209 wait 10000 ms
+TEL;481;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=41.4
+TEL;482;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=48.5
+TEL;483;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=48.5
+TEL;484;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=48.5
+TEL;485;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=48.5
+TEL;486;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=48.5
+TEL;487;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=48.5
+TEL;488;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=48.5
+TEL;489;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=48.5
+TEL;490;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=48.5
+# host_ms=42218 cmd: stats
+STAT name=loop n=75105 min_us=50.9 avg_us=119.8 max_us=9545.0
+STAT name=ctrl n=1294 min_us=3800.0 avg_us=3806.3 max_us=3836.5
+STAT name=imu_read n=1294 min_us=1998.7 avg_us=1999.1 max_us=1999.3
+STAT name=fusion n=1294 min_us=1667.5 avg_us=1667.7 max_us=1688.0
+STAT name=adc n=1294 min_us=56.0 avg_us=56.1 max_us=56.2
+STAT name=cli n=1 min_us=140.5 avg_us=140.5 max_us=140.5
+STAT name=tel n=10 min_us=9472.0 avg_us=9473.0 max_us=9474.0
+STAT name=cmd_latency n=1 min_us=42.5 avg_us=42.5 max_us=42.5
+JIT name=ctrl n=1293 period_us=8000 min_us=-4089.0 max_us=6363.8 missed=0 over_tol=30 p99_le_us=5000
+HIST name=ctrl le50=1107 le100=156 le250=0 le500=0 le1000=0 le2000=0 le5000=20 le10000=10 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=48.5 max_pct=48.5
+CNT btn=404 btn_bounce=1588 i2c_err=182 imu_bad=0 flash_err=0 rx=130766 ore=0 ring_ovf=55293 ring_max=127 ev=626 ev_drop=0 tick_fix=17864
+STACK used=1264 reserved=4096
+HEAP arena=0 used=0 free=0
+CFG fw=lab3 mode=MIRROR rate_hz=125 telp=1000 btn=test evlog=1
+TEL;491;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=48.5
+# host_ms=43786 cmd: rate 200
+TEL;492;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=55.6
+OK
+# host_ms=44095 cmd: stats reset
+# host_ms=44408 wait 10000 ms
+TEL;493;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=48.8
+TEL;494;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=76.6
+TEL;495;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=76.4
+TEL;496;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=76.5
+TEL;497;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=76.3
+TEL;498;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=76.5
+TEL;499;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=76.3
+TEL;500;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=76.5
+TEL;501;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=76.3
+TEL;502;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=76.5
+# host_ms=54421 cmd: stats
+STAT name=loop n=23476 min_us=70.0 avg_us=421.9 max_us=13402.6
+STAT name=ctrl n=2048 min_us=3786.5 avg_us=3810.6 max_us=3877.5
+STAT name=imu_read n=2048 min_us=1998.7 avg_us=1999.1 max_us=2005.5
+STAT name=fusion n=2048 min_us=1667.0 avg_us=1667.9 max_us=1735.8
+STAT name=adc n=2048 min_us=56.0 avg_us=56.1 max_us=56.2
+STAT name=cli n=1 min_us=1159.4 avg_us=1159.4 max_us=1159.4
+STAT name=tel n=10 min_us=9474.0 avg_us=9474.8 max_us=9476.5
+STAT name=cmd_latency n=1 min_us=917.5 avg_us=917.5 max_us=917.5
+JIT name=ctrl n=2047 period_us=5000 min_us=-810.5 max_us=9555.6 missed=10 over_tol=10 p99_le_us=100
+HIST name=ctrl le50=1935 le100=101 le250=0 le500=0 le1000=1 le2000=0 le5000=0 le10000=10 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=76.3 max_pct=76.6
+CNT btn=404 btn_bounce=1588 i2c_err=182 imu_bad=0 flash_err=0 rx=130796 ore=0 ring_ovf=55293 ring_max=127 ev=627 ev_drop=0 tick_fix=17908
+STACK used=1264 reserved=4096
+HEAP arena=0 used=0 free=0
+CFG fw=lab3 mode=MIRROR rate_hz=200 telp=1000 btn=test evlog=1
+TEL;503;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=76.3
+TEL;504;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=79.8
+# host_ms=55926 cmd: rate 250
+OK
+# host_ms=56238 cmd: stats reset
+# host_ms=56546 wait 10000 ms
+TEL;505;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=76.3
+TEL;506;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=93.2
+TEL;507;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=95.1
+TEL;508;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=95.1
+TEL;509;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=95.1
+TEL;510;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=95.1
+TEL;511;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=95.1
+TEL;512;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=95.1
+TEL;513;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=95.1
+TEL;514;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=95.1
+# host_ms=66562 cmd: stats
+STAT name=loop n=5066 min_us=70.0 avg_us=2019.5 max_us=13395.9
+STAT name=ctrl n=2557 min_us=3786.3 avg_us=3804.1 max_us=3857.0
+STAT name=imu_read n=2557 min_us=1998.8 avg_us=1999.1 max_us=2006.6
+STAT name=fusion n=2557 min_us=1666.6 avg_us=1667.7 max_us=1713.5
+STAT name=adc n=2557 min_us=56.0 avg_us=56.3 max_us=57.5
+STAT name=cli n=1 min_us=1137.5 avg_us=1137.5 max_us=1137.5
+STAT name=tel n=10 min_us=9473.5 avg_us=9475.9 max_us=9478.0
+STAT name=cmd_latency n=1 min_us=1382.9 avg_us=1382.9 max_us=1382.9
+JIT name=ctrl n=2556 period_us=4000 min_us=-97.8 max_us=9414.1 missed=20 over_tol=10 p99_le_us=100
+HIST name=ctrl le50=2519 le100=27 le250=0 le500=0 le1000=0 le2000=0 le5000=0 le10000=10 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=95.1 max_pct=95.1
+CNT btn=404 btn_bounce=1588 i2c_err=182 imu_bad=0 flash_err=0 rx=130826 ore=0 ring_ovf=55293 ring_max=127 ev=628 ev_drop=0 tick_fix=17923
+STACK used=1264 reserved=4096
+HEAP arena=0 used=0 free=0
+CFG fw=lab3 mode=MIRROR rate_hz=250 telp=1000 btn=test evlog=1
+TEL;515;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=95.1
+TEL;516;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=95.7
+# host_ms=68072 cmd: rate 500
+OK
+# host_ms=68383 cmd: stats reset
+# host_ms=68705 wait 10000 ms
+TEL;517;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=95.1
+TEL;518;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=96.4
+TEL;519;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.0
+TEL;520;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.0
+TEL;521;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.0
+TEL;522;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.0
+TEL;523;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.0
+TEL;524;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.0
+TEL;525;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.0
+TEL;526;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.0
+# host_ms=78745 cmd: stats
+STAT name=loop n=2598 min_us=3923.1 avg_us=3963.1 max_us=13414.6
+STAT name=ctrl n=2598 min_us=3785.5 avg_us=3826.2 max_us=3866.5
+STAT name=imu_read n=2598 min_us=1998.8 avg_us=1999.1 max_us=2040.6
+STAT name=fusion n=2598 min_us=666.8 avg_us=1664.8 max_us=1698.5
+STAT name=adc n=2598 min_us=55.9 avg_us=56.2 max_us=58.2
+STAT name=cli n=1 min_us=1137.5 avg_us=1137.5 max_us=1137.5
+STAT name=tel n=10 min_us=9471.5 avg_us=9472.7 max_us=9473.7
+STAT name=cmd_latency n=1 min_us=3708.1 avg_us=3708.1 max_us=3708.1
+JIT name=ctrl n=2597 period_us=2000 min_us=1901.0 max_us=11432.9 missed=51 over_tol=2597 p99_le_us=2000
+HIST name=ctrl le50=0 le100=0 le250=0 le500=0 le1000=0 le2000=2586 le5000=1 le10000=0 le20000=10 le50000=0 le100000=0 inf=0
+LOAD pct=97.0 max_pct=97.0
+CNT btn=404 btn_bounce=1588 i2c_err=182 imu_bad=0 flash_err=0 rx=130856 ore=0 ring_ovf=55293 ring_max=127 ev=629 ev_drop=0 tick_fix=17936
+STACK used=1264 reserved=4096
+HEAP arena=0 used=0 free=0
+CFG fw=lab3 mode=MIRROR rate_hz=500 telp=1000 btn=test evlog=1
+TEL;527;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.0
+TEL;528;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.4
+# host_ms=80260 cmd: rate 1000
+OK
+# host_ms=80571 cmd: stats reset
+# host_ms=80888 wait 10000 ms
+TEL;529;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.0
+TEL;530;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=96.9
+TEL;531;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.0
+TEL;532;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.0
+TEL;533;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.0
+TEL;534;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.0
+TEL;535;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.0
+TEL;536;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.0
+TEL;537;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.0
+TEL;538;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.0
+# host_ms=90918 cmd: stats
+TEL;539;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.0
+STAT name=loop n=2597 min_us=3923.3 avg_us=3967.1 max_us=13417.2
+STAT name=ctrl n=2597 min_us=3777.3 avg_us=3827.8 max_us=3895.8
+STAT name=imu_read n=2597 min_us=1998.7 avg_us=1999.1 max_us=2005.3
+STAT name=fusion n=2597 min_us=658.3 avg_us=1657.0 max_us=1725.5
+STAT name=adc n=2597 min_us=56.0 avg_us=56.2 max_us=58.2
+STAT name=cli n=1 min_us=1137.5 avg_us=1137.5 max_us=1137.5
+STAT name=tel n=11 min_us=9471.5 avg_us=9472.6 max_us=9473.6
+STAT name=cmd_latency n=1 min_us=965.3 avg_us=965.3 max_us=965.3
+JIT name=ctrl n=2596 period_us=1000 min_us=2894.0 max_us=12436.0 missed=5302 over_tol=2596 p99_le_us=5000
+HIST name=ctrl le50=0 le100=0 le250=0 le500=0 le1000=0 le2000=0 le5000=2585 le10000=0 le20000=11 le50000=0 le100000=0 inf=0
+LOAD pct=97.0 max_pct=97.0
+CNT btn=404 btn_bounce=1588 i2c_err=182 imu_bad=0 flash_err=0 rx=130887 ore=0 ring_ovf=55293 ring_max=127 ev=630 ev_drop=0 tick_fix=17949
+STACK used=1264 reserved=4096
+HEAP arena=0 used=0 free=0
+CFG fw=lab3 mode=MIRROR rate_hz=1000 telp=1000 btn=test evlog=1
+TEL;540;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.4
+# host_ms=92422 cmd: rate 50
+OK
+EVT t_us=492132215 name=rate arg=200
+EVT t_us=504271160 name=rate arg=250
+EVT t_us=516422519 name=rate arg=500
+EVT t_us=528593398 name=rate arg=1000
+EVT t_us=540752541 name=rate arg=50
+# host_ms=92745 cmd: stats
+STAT name=loop n=6954 min_us=51.0 avg_us=1740.1 max_us=137948.8
+STAT name=ctrl n=2959 min_us=3777.3 avg_us=3827.7 max_us=3907.0
+STAT name=imu_read n=2959 min_us=1998.7 avg_us=1999.1 max_us=2005.6
+STAT name=fusion n=2959 min_us=658.3 avg_us=1657.3 max_us=1737.0
+STAT name=adc n=2959 min_us=56.0 avg_us=56.2 max_us=58.2
+STAT name=cli n=3 min_us=818.3 avg_us=45272.8 max_us=133862.5
+STAT name=tel n=12 min_us=9471.5 avg_us=9472.8 max_us=9474.3
+STAT name=evlog n=5 min_us=4172.5 avg_us=4282.8 max_us=4381.6
+STAT name=cmd_latency n=3 min_us=34.0 avg_us=746.1 max_us=1239.2
+JIT name=ctrl n=17 period_us=20000 min_us=-28.3 max_us=49.5 missed=0 over_tol=0 p99_le_us=50
+HIST name=ctrl le50=17 le100=0 le250=0 le500=0 le1000=0 le2000=0 le5000=0 le10000=0 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=97.0 max_pct=97.4
+CNT btn=404 btn_bounce=1588 i2c_err=182 imu_bad=0 flash_err=0 rx=130903 ore=0 ring_ovf=55293 ring_max=127 ev=631 ev_drop=0 tick_fix=17961
+STACK used=1264 reserved=4096
+HEAP arena=0 used=0 free=0
+CFG fw=lab3 mode=MIRROR rate_hz=50 telp=1000 btn=test evlog=1
+TEL;541;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=97.0
+TEL;542;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=61.6
+# host_ms=94283 cmd: tasks
+ERR;unknown command, try 'help'
+TEL;543;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.0
+# host_ms=95792 cmd: rec check
+REC pages=25 samples=1500 end=erased_end seconds_x10=300
+OK
+TEL;544;mode=MIRROR;pot=2050;pitch=30;roll=0;pwm1=1500;pwm2=1667;imu=ok;load=20.3
+# host_ms=96303 done lines=269
