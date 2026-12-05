@@ -1,34 +1,38 @@
-# STM32 · ЛР3 — super loop: вимоги PRD у прошивці без ОС, вимірювання, межі підходу (форма B, Wokwi)
+# STM32 · ЛР4 — той самий продукт на FreeRTOS і порівняння з super loop (форма B, Wokwi)
 
 Продукт **Motion-Mirroring Teleoperator** (`docs/PRD.md`) на **Nucleo-C031C6** у Wokwi: MPU-6050 (I²C), W25Q64 (SPI,
-власна модель), потенціометр, 2 серво, кнопка MODE, UART. Прошивка — **super loop з мітками часу** і вимірюванням
-кожної задачі; сценарії S1–S3 і 6.2 запускаються з VS Code; реєстр обмежень і базова лінія для ЛР4.
+власна модель), потенціометр, 2 серво, кнопка MODE, UART. Прошивка — **FreeRTOS-Kernel V11.1.0** (порт ARM_CM0,
+`firmware/Middlewares/FreeRTOS`), 7 задач з пріоритетами, черги, сповіщення, м'ютекси. Super loop ЛР3 — тег `lab3`
+і `make SUPERLOOP=1` (той самий цикл на драйверах ЛР4).
 
-* Звіт: `docs/lab3-report.md` (`.docx`, `.pdf`)
-* Відеозвіт: https://drive.google.com/file/d/1i3IGxFZq4kdqQ7noJttFxO817AJAEeEf/view?usp=sharing
-* Результати: `docs/metrics/results.md` (згенеровано з логів `docs/metrics/run_*.log`)
-* Реєстр обмежень: `docs/limitations.md` · Базова лінія ЛР4: `docs/baseline-lab4.md` · Задачі: `docs/tasks.md`
+* Звіт: `docs/lab4-report.md` (`.docx`, `.pdf`) · Задачі, пріоритети, взаємодія: `docs/rtos-design.md`
+* Порівняльна таблиця і перевірка гіпотез ЛР3: `docs/comparison.md` (`python3 tools/compare_lab4.py`)
+* Логи: `docs/metrics/lab4/` (FreeRTOS), `docs/metrics/superloop/`, `docs/metrics/lab3tag/`; записи LA — `docs/captures/lab4/`
+* ЛР3 (super loop): `docs/lab3-report.md`, реєстр обмежень `docs/limitations.md`, базова лінія `docs/baseline-lab4.md`
 
 ## Швидкий старт
 
 ```bash
-make -C firmware            # або make build (Docker, тулчейн з docker/Dockerfile) -> firmware/build/firmware.{elf,hex}
-make -C tests run           # хостові тести (Unity), плата не потрібна
-make -C chips CLANG=<clang з wasm32>   # моделі Wokwi: w25q64, bench-fixture (готові .wasm у репозиторії)
+make -C firmware                         # FreeRTOS -> firmware/build/firmware.{elf,hex}
+make -C firmware SUPERLOOP=1 BUILD_DIR=../build-superloop   # super loop ЛР3 на тих самих драйверах
+make -C firmware STK_LOG=40 | OS_HEAP=4096 | TICK_HZ=100 | STACK_CHECK=0   # збірки для сценаріїв п. 7.2
+make -C tests run                        # хостові тести (Unity)
 ```
 VS Code: відкрити `diagram.json` → ▶ (Wokwi). Далі `Terminal → Run Task`:
-* `LR3: all scenarios (S1-S3, E1-E8, ~12 min)` або окремі `LR3: S1 idle`, `LR3: E4 I2C fault`, …;
-* `LR3: LA logic analyzer capture` → зупинити симуляцію → `wokwi.vcd` → `python3 tools/la_lab3.py wokwi.vcd`;
-* `LR3: screenshot VS Code window (4 s)` — скріншот без панелі задач у `docs/lab_3/img/`.
+* `LR4: FreeRTOS - all scenarios S1-S3, E1-E8 + OS (~15 min)`, `LR4: FreeRTOS - OS scenarios`, `LR4: FreeRTOS - E6 long run 65 min`;
+* `LR4: super loop (same tree)`, `LR4: tag lab3 firmware` — ті самі сценарії для super loop;
+* `LR4: FreeRTOS - boot of a special build` (спершу задача, потім ▶), `LR4: FreeRTOS - S3 (tick 100 Hz build)`;
+* `LR4: FreeRTOS - LA capture` → зупинити симуляцію → `wokwi.vcd` → `python3 tools/la_plot_lab4.py wokwi.vcd docs/lab_4/img`;
+* `LR4: screenshot VS Code window (4 s)` — скріншот без панелі задач у `docs/lab_4/img/`.
 
-Після прогонів: `python3 tools/make_results.py` (таблиці), `sh tools/mem_report.sh` (пам'ять),
-`make -C firmware stackinfo && python3 tools/stack_static.py firmware/build-su` (стек), `python3 tools/make_report3.py` (звіт).
+Після прогонів: `python3 tools/compare_lab4.py`, `python3 tools/make_report4.py` (звіт).
 
 ## Команди прошивки (UART 115200)
 
 `help`, `st`, `mode [manual|mirror|record|play]`, `tel on|off`, `telp <мс>`, `rate <Гц>`, `stats`, `stats reset`, `ping`,
 `dump [sm]`, `erase <n> [sm]`, `rec check`, `fault on|off`, `stim on|off`, `btn mode|test`, `uart irq|poll`,
-`evlog on|off`, `i2c hw|sw`, `reset`. Формати виводу — `docs/baseline-lab4.md` §3.
+`evlog on|off`, `i2c hw|sw`, `reset`; ЛР4: `tasks [reset]`, `trace on|off`, `ctxsw`, `inv mutex|sem`, `starve on|off`,
+`evflood <n>`. Формати виводу — `docs/baseline-lab4.md` §3, `docs/rtos-design.md`.
 
 ## Розводка (повна — docs/pinout.md; нове в ЛР3 — жирним)
 

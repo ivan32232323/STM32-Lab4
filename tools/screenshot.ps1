@@ -1,11 +1,11 @@
 ﻿<#
- screenshot.ps1 - LR3 screenshots WITHOUT the Windows taskbar.
+ screenshot.ps1 - LR3-LR4 screenshots WITHOUT the Windows taskbar.
 
  Default: capture the main window of a process (VS Code, PulseView, GitHub Desktop) with
  PrintWindow(PW_RENDERFULLCONTENT): only that window's own pixels are taken, so neither the
  taskbar nor windows lying on top of it get into the picture. -Mode screen captures
  Screen.WorkingArea (the whole screen minus the taskbar) instead.
- Saves docs/lab_3/img/<Name>.png (default shot_<yyyyMMdd_HHmmss>.png).
+ Saves docs/lab_4/img/<Name>.png (default shot_<yyyyMMdd_HHmmss>.png).
 
    powershell -ExecutionPolicy Bypass -File tools\screenshot.ps1 -Delay 4 -Process Code -Title STM32-Lab3
 #>
@@ -26,7 +26,7 @@ public static class W {
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 Start-Sleep -Seconds $Delay
 
-$dir = Join-Path (Split-Path -Parent $PSScriptRoot) 'docs\lab_3\img'
+$dir = Join-Path (Split-Path -Parent $PSScriptRoot) 'docs\lab_4\img'
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 if (-not $Name) { $Name = 'shot_' + (Get-Date -Format 'yyyyMMdd_HHmmss') }
 $out = Join-Path $dir ($Name + '.png')

@@ -538,7 +538,7 @@
       }
     },
     {
-      "label": "LR3: screenshot VS Code window (4 s)",
+      "label": "LR4: screenshot VS Code window (4 s)",
       "type": "shell",
       "command": "powershell",
       "args": [
@@ -552,7 +552,7 @@
         "-Process",
         "Code",
         "-Title",
-        "STM32-Lab3"
+        "STM32-Lab4"
       ],
       "problemMatcher": [],
       "presentation": {
@@ -561,7 +561,7 @@
       }
     },
     {
-      "label": "LR3: screenshot PulseView window (10 s)",
+      "label": "LR4: screenshot PulseView window (10 s)",
       "type": "shell",
       "command": "powershell",
       "args": [
@@ -582,7 +582,7 @@
       }
     },
     {
-      "label": "LR3: screenshot GitHub Desktop window (10 s)",
+      "label": "LR4: screenshot GitHub Desktop window (10 s)",
       "type": "shell",
       "command": "powershell",
       "args": [
@@ -603,7 +603,7 @@
       }
     },
     {
-      "label": "LR3: screenshot whole screen without taskbar (10 s)",
+      "label": "LR4: screenshot whole screen without taskbar (10 s)",
       "type": "shell",
       "command": "powershell",
       "args": [
