@@ -6,6 +6,7 @@
 і `make SUPERLOOP=1` (той самий цикл на драйверах ЛР4).
 
 * Звіт: `docs/lab4-report.md` (`.docx`, `.pdf`) · Задачі, пріоритети, взаємодія: `docs/rtos-design.md`
+* Відеозвіт: https://drive.google.com/file/d/1Zx-qZJVvRERvreXEdaYTF0dVuuUheMXQ/view?usp=sharing
 * Порівняльна таблиця і перевірка гіпотез ЛР3: `docs/comparison.md` (`python3 tools/compare_lab4.py`)
 * Логи: `docs/metrics/lab4/` (FreeRTOS), `docs/metrics/superloop/`, `docs/metrics/lab3tag/`; записи LA — `docs/captures/lab4/`
 * ЛР3 (super loop): `docs/lab3-report.md`, реєстр обмежень `docs/limitations.md`, базова лінія `docs/baseline-lab4.md`
