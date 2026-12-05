@@ -1,0 +1,264 @@
+{
+ "file": "docs/captures/lab4/lab4_LA_session.vcd",
+ "duration_s": 65.086,
+ "ctrl_period_us": {
+  "n": 3200,
+  "min": 19451.075,
+  "max": 45185.95,
+  "median": 19999.575,
+  "mean": 20226.098453125524
+ },
+ "ctrl_jitter_us": {
+  "min": -548.9,
+  "max": 25185.9,
+  "over_1ms": 29,
+  "n": 3200,
+  "missed": 29
+ },
+ "ctrl_width_us": {
+  "n": 3201,
+  "min": 123.925,
+  "max": 25295.5,
+  "median": 2578.2,
+  "mean": 2676.7781162136503
+ },
+ "btn_to_evt_us": {
+  "n": 24,
+  "min": 183.7,
+  "median": 188.0,
+  "p99": 2123.1,
+  "max": 2123.1
+ },
+ "btn_presses": 24,
+ "long_ops": [
+  {
+   "t_s": 5.988,
+   "width_ms": 91.837,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 7.308,
+   "width_ms": 8.967,
+   "ctrl_max_gap_ms": 20.03
+  },
+  {
+   "t_s": 8.548,
+   "width_ms": 8.968,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 9.788,
+   "width_ms": 8.967,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 11.028,
+   "width_ms": 8.967,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 12.268,
+   "width_ms": 8.968,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 13.508,
+   "width_ms": 8.968,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 14.748,
+   "width_ms": 8.967,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 15.988,
+   "width_ms": 8.967,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 17.228,
+   "width_ms": 8.968,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 18.468,
+   "width_ms": 8.968,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 19.708,
+   "width_ms": 8.967,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 20.947,
+   "width_ms": 8.967,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 22.187,
+   "width_ms": 8.968,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 23.427,
+   "width_ms": 8.968,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 24.667,
+   "width_ms": 8.967,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 25.907,
+   "width_ms": 8.967,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 27.147,
+   "width_ms": 8.968,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 28.387,
+   "width_ms": 8.968,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 29.627,
+   "width_ms": 8.967,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 30.867,
+   "width_ms": 8.967,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 32.107,
+   "width_ms": 8.968,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 33.347,
+   "width_ms": 8.959,
+   "ctrl_max_gap_ms": 19.99
+  },
+  {
+   "t_s": 34.587,
+   "width_ms": 8.967,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 35.827,
+   "width_ms": 8.967,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 36.067,
+   "width_ms": 8.856,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 38.25,
+   "width_ms": 45.948,
+   "ctrl_max_gap_ms": 20.01
+  },
+  {
+   "t_s": 38.296,
+   "width_ms": 45.916,
+   "ctrl_max_gap_ms": 20.03
+  },
+  {
+   "t_s": 38.342,
+   "width_ms": 45.915,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 38.388,
+   "width_ms": 45.915,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 38.434,
+   "width_ms": 45.915,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 38.48,
+   "width_ms": 47.123,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 38.527,
+   "width_ms": 45.707,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 38.573,
+   "width_ms": 45.915,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 39.25,
+   "width_ms": 4308.484,
+   "ctrl_max_gap_ms": 20.24
+  },
+  {
+   "t_s": 43.577,
+   "width_ms": 45.217,
+   "ctrl_max_gap_ms": 20.02
+  },
+  {
+   "t_s": 43.622,
+   "width_ms": 46.057,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 43.668,
+   "width_ms": 45.773,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 43.714,
+   "width_ms": 45.915,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 43.76,
+   "width_ms": 46.772,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 43.807,
+   "width_ms": 45.78,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 43.853,
+   "width_ms": 45.337,
+   "ctrl_max_gap_ms": 20.0
+  },
+  {
+   "t_s": 43.898,
+   "width_ms": 48.852,
+   "ctrl_max_gap_ms": 20.0
+  }
+ ],
+ "fault_sda": [
+  {
+   "sda_low_at_s": 44.775,
+   "hold_ms": 1322.36,
+   "pwm_before_us": 1500.0,
+   "pwm_1500_after_ms": 11.113
+  }
+ ],
+ "rx_end_to_tx_us": {
+  "n": 42,
+  "min": 418.2,
+  "median": 5447.7,
+  "max": 423373.2
+ }
+}

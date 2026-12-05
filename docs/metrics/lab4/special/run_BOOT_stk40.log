@@ -1,0 +1,31 @@
+# host_ms=5 scenario=BOOT started=2026-12-05T14:38:56 port=4000
+# host_ms=555 cmd: stats
+
+=== LR4 Motion-Mirroring Teleoperator: FreeRTOS V11.1.0 ===
+BUILD fw=lab3-14-g05dbc04 cc=10.3.1 20210824 (release)
+ST;BEGIN;lab3;INFO;sysclk=48000000;fmt=v1
+ST;I2C1;bus;INFO;soft-i2c;BOARD_I2C_HAL=0
+ST;MPU6050;who_am_i;PASS;0x68;0x68
+ST;MPU6050;init;PASS;ok;ok
+ST;MPU6050;burst14;PASS;ok;ok
+ST;MPU6050;accel_mg;INFO;-500,0,865;
+ST;MPU6050;accel_norm_mg;PASS;999;1000+-5%
+ST;MPU6050;temp_c;PASS;24.00;15..35
+ST;MPU6050;gyro_mdps;PASS;0,0,0;|w|<5dps
+ST;W25Q64;jedec_id;PASS;0xEF4017;0xEF4017
+ST;W25Q64;sector_erase;PASS;ok;ok
+ST;W25Q64;blank_check;PASS;all_FF;all_FF
+ST;W25Q64;page_program;PASS;ok;ok
+ST;W25Q64;readback;PASS;0/16_diff;0_diff
+ST;POT;adc_two_reads;PASS;2050,2050;|d|<=8LSB
+ST;SERVO_PAN;ccr_1000;PASS;1000;1000us
+ST;SERVO_PAN;ccr_2000;PASS;2000;2000us
+ST;BTN;idle_level;PASS;released;released
+ST;SUMMARY;all;PASS;pass=15 fail=0 warn=0;
+REC pages=0 samples=0 end=erased_end seconds_x10=0
+type 'help' for commands
+FATAL stack overflow in log
+# host_ms=10081 cmd: stats
+# host_ms=11586 cmd: tasks
+# host_ms=13101 wait 3000 ms
+# host_ms=16103 done lines=25

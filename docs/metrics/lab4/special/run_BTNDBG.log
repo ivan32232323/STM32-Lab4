@@ -1,0 +1,320 @@
+# host_ms=6 scenario=BTNDBG started=2026-12-03T20:59:08 port=4000
+TEL;11;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.9
+# host_ms=625 cmd: stats
+STAT name=ctrl n=560 min_us=193.4 avg_us=193.9 max_us=287.9
+STAT name=adc n=560 min_us=51.7 avg_us=51.7 max_us=51.7
+STAT name=tel n=11 min_us=9102.9 avg_us=9141.8 max_us=9219.7
+STAT name=evlog n=4 min_us=3669.0 avg_us=4264.6 max_us=4826.2
+STAT name=cmd_latency n=1 min_us=271.5 avg_us=271.5 max_us=271.5
+STAT name=perf_cost n=64 min_us=37.3 avg_us=37.7 max_us=37.8
+JIT name=ctrl n=562 period_us=20000 min_us=-17.8 max_us=17.8 missed=0 over_tol=0 p99_le_us=50
+HIST name=ctrl le50=562 le100=0 le250=0 le500=0 le1000=0 le2000=0 le5000=0 le10000=0 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=2.9 max_pct=3.7
+CNT btn=0 btn_bounce=0 i2c_err=0 imu_bad=0 flash_err=0 rx=7 ore=0 ring_ovf=0 ring_max=7 ev=4 ev_drop=0 tick_fix=0 os_heal=0
+STACK used=936 reserved=1536
+HEAP arena=0 used=0 free=0
+OSHEAP free=176 min_ever_free=176 total=7168
+CFG fw=lab3-9-g674bd63-dirty mode=MANUAL rate_hz=50 telp=1000 btn=mode evlog=1 rtos=FreeRTOS-V11.1.0 tick_hz=1000
+TEL;12;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=15.0
+# host_ms=2176 cmd: evlog on
+OK
+# host_ms=2483 cmd: stim off
+TEL;13;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=3.0
+OK
+EVT t_us=13353091 name=stim arg=0
+# host_ms=2795 cmd: fault off
+OK
+EVT t_us=13653241 name=fault_sda arg=0
+# host_ms=3121 cmd: uart irq
+OK
+EVT t_us=13981107 name=uart_rx_mode arg=1
+# host_ms=3450 cmd: btn test
+TEL;14;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.6
+OK
+# host_ms=3760 cmd: rate 50
+OK
+EVT t_us=14620501 name=rate arg=50
+# host_ms=4071 cmd: tel on
+OK
+# host_ms=4395 cmd: telp 1000
+OK
+TEL;15;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=3.8
+# host_ms=4705 cmd: mode manual
+OK
+MODE;MANUAL
+EVT t_us=15580190 name=mode arg=0
+TEL;16;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=3.6
+TEL;17;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=2.9
+# host_ms=7023 cmd: stats reset
+# host_ms=7336 cmd: tasks reset
+# host_ms=7445 cmd: stim on
+OK
+EVT t_us=18303394 name=stim arg=1
+TEL;18;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.3
+# host_ms=7761 wait 45000 ms
+EVT t_us=18608217 name=btn_press arg=159
+EVT t_us=19287893 name=btn_press arg=141
+TEL;19;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=19915485 name=btn_press arg=141
+TEL;20;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=3.5
+EVT t_us=20506747 name=btn_press arg=141
+EVT t_us=20837827 name=btn_press arg=141
+TEL;21;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=21375369 name=btn_press arg=141
+EVT t_us=22034348 name=btn_press arg=141
+EVT t_us=22283150 name=btn_press arg=158
+TEL;22;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.7
+EVT t_us=22609210 name=btn_press arg=159
+EVT t_us=23230238 name=btn_press arg=141
+TEL;23;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=23757611 name=btn_press arg=141
+EVT t_us=24006598 name=btn_press arg=141
+EVT t_us=24220481 name=btn_press arg=141
+TEL;24;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.7
+EVT t_us=24472747 name=btn_press arg=141
+EVT t_us=24730682 name=btn_press arg=141
+EVT t_us=25151602 name=btn_press arg=141
+TEL;25;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.8
+EVT t_us=25579990 name=btn_press arg=141
+EVT t_us=25905980 name=btn_press arg=141
+EVT t_us=26294418 name=btn_press arg=141
+TEL;26;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.7
+EVT t_us=26751349 name=btn_press arg=141
+TEL;27;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=3.5
+EVT t_us=27417649 name=btn_press arg=141
+EVT t_us=27658463 name=btn_press arg=141
+EVT t_us=27909531 name=btn_press arg=141
+EVT t_us=28175474 name=btn_press arg=141
+TEL;28;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=5.4
+EVT t_us=28840624 name=btn_press arg=141
+TEL;29;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=3.5
+EVT t_us=29451145 name=btn_press arg=158
+EVT t_us=29856381 name=btn_press arg=141
+TEL;30;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=30387664 name=btn_press arg=141
+EVT t_us=30665649 name=btn_press arg=141
+EVT t_us=31283952 name=btn_press arg=140
+TEL;31;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.7
+EVT t_us=31550510 name=btn_press arg=141
+EVT t_us=32050538 name=btn_press arg=141
+TEL;32;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=32529715 name=btn_press arg=141
+EVT t_us=33004056 name=btn_press arg=140
+TEL;33;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=33329553 name=btn_press arg=138
+EVT t_us=33598373 name=btn_press arg=141
+EVT t_us=34264524 name=btn_press arg=141
+TEL;34;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.7
+EVT t_us=34685490 name=btn_press arg=141
+EVT t_us=35181098 name=btn_press arg=158
+TEL;35;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=35392853 name=btn_press arg=141
+EVT t_us=35699732 name=btn_press arg=141
+TEL;36;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=36369746 name=btn_press arg=141
+EVT t_us=36910682 name=btn_press arg=141
+EVT t_us=37204509 name=btn_press arg=141
+TEL;37;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.8
+EVT t_us=37665068 name=btn_press arg=141
+EVT t_us=37951951 name=btn_press arg=141
+TEL;38;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=38571810 name=btn_press arg=141
+EVT t_us=38828300 name=btn_press arg=141
+TEL;39;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=39400405 name=btn_press arg=141
+EVT t_us=39930472 name=btn_press arg=141
+TEL;40;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=40459784 name=btn_press arg=141
+EVT t_us=40996734 name=btn_press arg=145
+EVT t_us=41258840 name=btn_press arg=141
+TEL;41;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.7
+EVT t_us=41781188 name=btn_press arg=159
+EVT t_us=42261463 name=btn_press arg=141
+TEL;42;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=42458251 name=btn_press arg=141
+EVT t_us=42848767 name=btn_press arg=141
+EVT t_us=43198973 name=btn_press arg=141
+TEL;43;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.7
+EVT t_us=43433342 name=btn_press arg=141
+EVT t_us=44095271 name=btn_press arg=141
+TEL;44;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=44557936 name=btn_press arg=141
+EVT t_us=44956755 name=btn_press arg=141
+EVT t_us=45269575 name=btn_press arg=141
+TEL;45;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.7
+EVT t_us=45854174 name=btn_press arg=159
+TEL;46;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=3.5
+EVT t_us=46485079 name=btn_press arg=141
+EVT t_us=47115771 name=btn_press arg=141
+TEL;47;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=47792920 name=btn_press arg=141
+EVT t_us=48320182 name=btn_press arg=193
+TEL;48;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.0
+EVT t_us=48874411 name=btn_press arg=141
+TEL;49;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=3.5
+EVT t_us=49456260 name=btn_press arg=141
+EVT t_us=49836791 name=btn_press arg=141
+TEL;50;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.2
+EVT t_us=50355995 name=btn_press arg=141
+EVT t_us=50822402 name=btn_press arg=141
+EVT t_us=51174329 name=btn_press arg=141
+TEL;51;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.7
+EVT t_us=51808960 name=btn_press arg=141
+TEL;52;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=3.5
+EVT t_us=52342398 name=btn_press arg=141
+EVT t_us=52647617 name=btn_press arg=141
+EVT t_us=53129467 name=btn_press arg=141
+TEL;53;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.8
+EVT t_us=53377727 name=btn_press arg=141
+EVT t_us=53872359 name=btn_press arg=141
+TEL;54;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=54527104 name=btn_press arg=158
+EVT t_us=54998731 name=btn_press arg=141
+TEL;55;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=55371741 name=btn_press arg=141
+EVT t_us=56018235 name=btn_press arg=146
+TEL;56;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=56437605 name=btn_press arg=141
+EVT t_us=56745033 name=btn_press arg=141
+EVT t_us=57086380 name=btn_press arg=141
+TEL;57;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.7
+EVT t_us=57657374 name=btn_press arg=141
+EVT t_us=58306965 name=btn_press arg=141
+TEL;58;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=58724690 name=btn_press arg=141
+EVT t_us=59117893 name=btn_press arg=141
+TEL;59;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=59753358 name=btn_press arg=141
+EVT t_us=60241723 name=btn_press arg=141
+TEL;60;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=60781546 name=btn_press arg=141
+EVT t_us=61117709 name=btn_press arg=141
+TEL;61;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=61477427 name=btn_press arg=141
+EVT t_us=61671218 name=btn_press arg=159
+EVT t_us=61960253 name=btn_press arg=173
+EVT t_us=62153683 name=btn_press arg=141
+TEL;62;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=5.3
+EVT t_us=62700560 name=btn_press arg=141
+EVT t_us=63317880 name=btn_press arg=141
+TEL;63;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=63555201 name=btn_press arg=159
+# host_ms=52779 cmd: stats
+STAT name=ctrl n=2290 min_us=193.2 avg_us=195.0 max_us=992.8
+STAT name=adc n=2291 min_us=51.7 avg_us=52.0 max_us=847.2
+STAT name=cli n=3 min_us=703.6 avg_us=3084.2 max_us=4400.0
+STAT name=tel n=46 min_us=9217.9 avg_us=9249.2 max_us=10499.8
+STAT name=evlog n=103 min_us=3986.0 avg_us=5369.9 max_us=5812.5
+STAT name=btn_latency n=102 min_us=138.7 avg_us=143.6 max_us=193.3
+STAT name=btn_task n=102 min_us=159.5 avg_us=182.3 max_us=217.4
+STAT name=cmd_latency n=3 min_us=252.5 avg_us=281.5 max_us=305.0
+JIT name=ctrl n=2293 period_us=20000 min_us=-1176.3 max_us=1176.3 missed=0 over_tol=2 p99_le_us=50
+HIST name=ctrl le50=2272 le100=4 le250=6 le500=10 le1000=0 le2000=2 le5000=0 le10000=0 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=4.1 max_pct=5.4
+CNT btn=102 btn_bounce=306 i2c_err=0 imu_bad=0 flash_err=0 rx=141 ore=0 ring_ovf=0 ring_max=13 ev=112 ev_drop=0 tick_fix=14 os_heal=8
+STACK used=936 reserved=1536
+HEAP arena=0 used=0 free=0
+OSHEAP free=176 min_ever_free=176 total=7168
+CFG fw=lab3-9-g674bd63-dirty mode=MANUAL rate_hz=50 telp=1000 btn=test evlog=1 rtos=FreeRTOS-V11.1.0 tick_hz=1000
+EVT t_us=64245159 name=btn_press arg=158
+TEL;64;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=18.4
+EVT t_us=64451205 name=btn_press arg=159
+EVT t_us=64947369 name=btn_press arg=141
+# host_ms=54321 cmd: tasks
+TASK name=cmd prio=3 state=X run_us=147551 pct=0.3
+STACK task=cmd free_min_words=38 size_words=320
+TASK name=IDLE prio=0 state=R run_us=44888906 pct=95.4
+STACK task=IDLE free_min_words=43 size_words=64
+TASK name=ctrl prio=4 state=B run_us=882719 pct=1.8
+STACK task=ctrl free_min_words=69 size_words=128
+TASK name=log prio=2 state=B run_us=1016881 pct=2.1
+STACK task=log free_min_words=43 size_words=232
+TASK name=store prio=3 state=B run_us=0 pct=0.0
+STACK task=store free_min_words=71 size_words=112
+TASK name=hog prio=2 state=B run_us=0 pct=0.0
+STACK task=hog free_min_words=21 size_words=48
+TASK name=long prio=1 state=B run_us=0 pct=0.0
+STACK task=long free_min_words=189 size_words=256
+TASK name=btn prio=5 state=B run_us=83601 pct=0.1
+STACK task=btn free_min_words=52 size_words=96
+TASKS n=8 window_ms=47019
+EVT t_us=65252412 name=btn_press arg=140
+TEL;65;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=14.3
+EVT t_us=65629091 name=btn_press arg=158
+EVT t_us=66043594 name=btn_press arg=141
+TEL;66;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+# host_ms=55853 cmd: ctxsw
+EVT t_us=66721647 name=btn_press arg=141
+EVT t_us=67149318 name=btn_press arg=245
+TEL;67;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=7.3
+EVT t_us=67523329 name=btn_press arg=1184
+OK
+EVT t_us=68192572 name=btn_press arg=141
+TEL;68;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.2
+EVT t_us=68487496 name=btn_press arg=141
+EVT t_us=68863057 name=btn_press arg=141
+EVT t_us=69111225 name=btn_press arg=159
+# host_ms=58372 wait 5000 ms
+TEL;69;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.7
+EVT t_us=69503683 name=btn_press arg=141
+EVT t_us=69911651 name=btn_press arg=141
+TEL;70;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=70341191 name=btn_press arg=159
+EVT t_us=70965147 name=btn_press arg=158
+TEL;71;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=71547678 name=btn_press arg=141
+EVT t_us=72229383 name=btn_press arg=141
+TEL;72;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=72525173 name=btn_press arg=159
+EVT t_us=73096089 name=btn_press arg=158
+TEL;73;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.1
+EVT t_us=73784784 name=btn_press arg=140
+EVT t_us=74179275 name=btn_press arg=141
+# host_ms=63377 cmd: stats
+STAT name=ctrl n=2817 min_us=193.2 avg_us=194.8 max_us=992.8
+STAT name=adc n=2818 min_us=51.7 avg_us=51.9 max_us=847.2
+STAT name=cli n=6 min_us=703.6 avg_us=214194.6 max_us=1032614.7
+STAT name=tel n=56 min_us=9217.9 avg_us=9261.4 max_us=10499.8
+STAT name=evlog n=126 min_us=3986.0 avg_us=5360.5 max_us=5812.5
+STAT name=btn_latency n=125 min_us=138.7 avg_us=153.5 max_us=1184.3
+STAT name=btn_task n=125 min_us=159.5 avg_us=181.8 max_us=217.4
+STAT name=cmd_latency n=6 min_us=252.5 avg_us=270.7 max_us=305.0
+STAT name=os_tick n=999 min_us=44.8 avg_us=50.7 max_us=1048.8 bad=1
+STAT name=ctxsw n=100 min_us=134.0 avg_us=159.8 max_us=1134.0
+JIT name=ctrl n=2821 period_us=20000 min_us=-1176.3 max_us=1176.3 missed=0 over_tol=4 p99_le_us=100
+HIST name=ctrl le50=2793 le100=5 le250=8 le500=10 le1000=2 le2000=4 le5000=0 le10000=0 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=4.1 max_pct=18.4
+CNT btn=125 btn_bounce=375 i2c_err=0 imu_bad=0 flash_err=0 rx=162 ore=0 ring_ovf=0 ring_max=13 ev=135 ev_drop=0 tick_fix=307 os_heal=8
+STACK used=936 reserved=1536
+HEAP arena=0 used=0 free=0
+OSHEAP free=176 min_ever_free=176 total=7168
+CFG fw=lab3-9-g674bd63-dirty mode=MANUAL rate_hz=50 telp=1000 btn=test evlog=1 rtos=FreeRTOS-V11.1.0 tick_hz=1000
+TEL;74;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=19.0
+EVT t_us=74602966 name=btn_press arg=141
+EVT t_us=74854619 name=btn_press arg=141
+TEL;75;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=4.4
+EVT t_us=75494100 name=btn_press arg=158
+# host_ms=64880 cmd: tasks
+TASK name=cmd prio=3 state=X run_us=423084 pct=0.7
+STACK task=cmd free_min_words=38 size_words=320
+TASK name=IDLE prio=0 state=R run_us=54676326 pct=95.0
+STACK task=IDLE free_min_words=43 size_words=64
+TASK name=ctrl prio=4 state=B run_us=1080405 pct=1.8
+STACK task=ctrl free_min_words=69 size_words=128
+TASK name=log prio=2 state=B run_us=1246280 pct=2.1
+STACK task=log free_min_words=43 size_words=232
+TASK name=store prio=3 state=B run_us=0 pct=0.0
+STACK task=store free_min_words=71 size_words=112
+TASK name=hog prio=2 state=B run_us=0 pct=0.0
+STACK task=hog free_min_words=21 size_words=48
+TASK name=long prio=1 state=B run_us=0 pct=0.0
+STACK task=long free_min_words=189 size_words=256
+TASK name=btn prio=5 state=B run_us=119411 pct=0.2
+STACK task=btn free_min_words=52 size_words=96
+TASKS n=8 window_ms=57542
+EVT t_us=75870451 name=btn_press arg=141
+EVT t_us=76191418 name=btn_press arg=141
+TEL;76;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=14.3
+EVT t_us=76723528 name=btn_press arg=141
+EVT t_us=77002434 name=btn_press arg=141
+# host_ms=66388 done lines=298

@@ -1,0 +1,58 @@
+# host_ms=4 scenario=BOOT started=2026-12-05T14:41:04 port=4000
+# host_ms=629 cmd: stats
+
+=== LR4 Motion-Mirroring Teleoperator: FreeRTOS V11.1.0 ===
+BUILD fw=lab3-14-g05dbc04 cc=10.3.1 20210824 (release)
+ST;BEGIN;lab3;INFO;sysclk=48000000;fmt=v1
+ST;I2C1;bus;INFO;soft-i2c;BOARD_I2C_HAL=0
+ST;MPU6050;who_am_i;PASS;0x68;0x68
+ST;MPU6050;init;PASS;ok;ok
+ST;MPU6050;burst14;PASS;ok;ok
+ST;MPU6050;accel_mg;INFO;-500,0,865;
+ST;MPU6050;accel_norm_mg;PASS;999;1000+-5%
+ST;MPU6050;temp_c;PASS;24.00;15..35
+ST;MPU6050;gyro_mdps;PASS;0,0,0;|w|<5dps
+ST;W25Q64;jedec_id;PASS;0xEF4017;0xEF4017
+ST;W25Q64;sector_erase;PASS;ok;ok
+ST;W25Q64;blank_check;PASS;all_FF;all_FF
+ST;W25Q64;page_program;PASS;ok;ok
+ST;W25Q64;readback;PASS;0/16_diff;0_diff
+ST;POT;adc_two_reads;PASS;2050,2050;|d|<=8LSB
+ST;SERVO_PAN;ccr_1000;PASS;1000;1000us
+ST;SERVO_PAN;ccr_2000;PASS;2000;2000us
+ST;BTN;idle_level;PASS;released;released
+ST;SUMMARY;all;PASS;pass=15 fail=0 warn=0;
+REC pages=0 samples=0 end=erased_end seconds_x10=0
+type 'help' for commands
+EVT t_us=2289 name=boot arg=2
+EVT t_us=301588 name=selftest_done arg=301
+EVT t_us=311860 name=rate arg=50
+EVT t_us=339406 name=adc_first_ok arg=339
+TEL;1;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=6.1
+TEL;2;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=5.3
+TEL;3;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=5.3
+TEL;4;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=5.3
+TEL;5;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=5.3
+TEL;6;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=5.3
+TEL;7;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=5.3
+TEL;8;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=5.3
+# host_ms=10176 cmd: stats
+STAT name=ctrl n=432 min_us=193.9 avg_us=194.5 max_us=288.9
+STAT name=adc n=432 min_us=51.7 avg_us=51.7 max_us=51.7
+STAT name=tel n=8 min_us=9442.1 avg_us=9444.2 max_us=9445.4
+STAT name=evlog n=4 min_us=3677.0 avg_us=4335.6 max_us=4826.2
+STAT name=cmd_latency n=1 min_us=236.0 avg_us=236.0 max_us=236.0
+STAT name=perf_cost n=64 min_us=37.3 avg_us=37.7 max_us=37.8
+JIT name=ctrl n=434 period_us=20000 min_us=-17.8 max_us=17.8 missed=0 over_tol=0 p99_le_us=50
+HIST name=ctrl le50=434 le100=0 le250=0 le500=0 le1000=0 le2000=0 le5000=0 le10000=0 le20000=0 le50000=0 le100000=0 inf=0
+LOAD pct=5.3 max_pct=6.1
+CNT btn=0 btn_bounce=0 i2c_err=0 imu_bad=0 flash_err=0 rx=7 ore=0 ring_ovf=0 ring_max=6 ev=4 ev_drop=0 tick_fix=0 os_heal=0 isr_masked=0
+STACK used=936 reserved=1536
+HEAP arena=0 used=0 free=0
+OSHEAP free=936 min_ever_free=936 total=7168
+CFG fw=lab3-14-g05dbc04 mode=MANUAL rate_hz=50 telp=1000 btn=mode evlog=1 rtos=FreeRTOS-V11.1.0 tick_hz=1000
+TEL;9;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=17.4
+TEL;10;mode=MANUAL;pot=2050;pitch=0;roll=0;pwm1=1501;pwm2=1500;imu=ok;load=5.3
+# host_ms=11683 cmd: tasks
+# host_ms=13202 wait 3000 ms
+# host_ms=16204 done lines=52
